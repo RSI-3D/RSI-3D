@@ -15,7 +15,7 @@
   <a href="https://rsi-3d.github.io/" title="Website"><img height="27" src=".github/navigation/website.svg" alt="Website"></a>
   <a href="https://discord.gg/C3SHp3W97" title="Join RSI-3D on Discord"><img height="27" src=".github/community/discord.svg" alt="Discord"></a>
   <a href="https://www.reddit.com/r/RSI_3D/" title="Reddit · r/RSI_3D"><img height="27" src=".github/community/reddit.svg" alt="Reddit · r/RSI_3D"></a>
-  <a href=".github/community/wechat.png" title="WeChat QR code · valid before 6 January 2027"><img height="27" src=".github/community/wechat.svg" alt="WeChat"></a>
+  <a href=".github/community/wechat.jpg" title="WeChat QR code · valid before 6 January 2027"><img height="27" src=".github/community/wechat.svg" alt="WeChat"></a>
   <a href=".github/community/xiaohongshu.png" title="Xiaohongshu QR code · valid before 27 January 2027"><img height="27" src=".github/community/xiaohongshu.svg" alt="Xiaohongshu"></a>
 </p>
 
@@ -244,7 +244,7 @@ This project uses a separate [measurement protocol](open-research/agentic-gs/doc
 
 The [RSI-3D Team](open-research/CONTRIBUTORS.md#rsi-3d-team) developed and evaluated Agentic GS. We welcome new projects, independent replications and negative results. Each project credits its contributors and describes their roles.
 
-Discuss your experiments on [Discord](https://discord.gg/C3SHp3W97) or [Reddit](https://www.reddit.com/r/RSI_3D/), or scan a group QR code for [WeChat](.github/community/wechat.png) (before 6 January 2027) or [Xiaohongshu](.github/community/xiaohongshu.png) (before 27 January 2027).
+Discuss your experiments on [Discord](https://discord.gg/C3SHp3W97) or [Reddit](https://www.reddit.com/r/RSI_3D/), or scan a group QR code for [WeChat](.github/community/wechat.jpg) (before 6 January 2027) or [Xiaohongshu](.github/community/xiaohongshu.png) (before 27 January 2027).
 
 [Share a project](open-research/submissions/README.md) · [Contributor directory](open-research/CONTRIBUTORS.md) · [Contribution guide](CONTRIBUTING.md)
 

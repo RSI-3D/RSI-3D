@@ -15,7 +15,7 @@
   <a href="https://rsi-3d.github.io/?lang=zh" title="官网"><img height="27" src=".github/navigation/website-zh.svg" alt="官网"></a>
   <a href="https://discord.gg/C3SHp3W97" title="加入 RSI-3D Discord"><img height="27" src=".github/community/discord.svg" alt="Discord"></a>
   <a href="https://www.reddit.com/r/RSI_3D/" title="Reddit · r/RSI_3D"><img height="27" src=".github/community/reddit.svg" alt="Reddit · r/RSI_3D"></a>
-  <a href=".github/community/wechat.png" title="微信扫码，2027 年 1 月 6 日前有效"><img height="27" src=".github/community/wechat-zh.svg" alt="微信群"></a>
+  <a href=".github/community/wechat.jpg" title="微信扫码，2027 年 1 月 6 日前有效"><img height="27" src=".github/community/wechat-zh.svg" alt="微信群"></a>
   <a href=".github/community/xiaohongshu.png" title="小红书扫码，2027 年 1 月 27 日前有效"><img height="27" src=".github/community/xiaohongshu-zh.svg" alt="小红书群"></a>
 </p>
 
@@ -244,7 +244,7 @@ AI Agent 能否自主改进三维视觉算法，并让改进在未见场景上�
 
 [RSI-3D Team](open-research/CONTRIBUTORS.md#rsi-3d-team) 开发并评测了 Agentic GS。欢迎分享新项目、独立复现和负结果。每个项目都会列出贡献者及其分工。
 
-欢迎在 [Discord](https://discord.gg/C3SHp3W97) 或 [Reddit](https://www.reddit.com/r/RSI_3D/) 交流实验，也可以扫码加入[微信群](.github/community/wechat.png)（2027 年 1 月 6 日前有效）或[小红书群](.github/community/xiaohongshu.png)（2027 年 1 月 27 日前有效）。
+欢迎在 [Discord](https://discord.gg/C3SHp3W97) 或 [Reddit](https://www.reddit.com/r/RSI_3D/) 交流实验，也可以扫码加入[微信群](.github/community/wechat.jpg)（2027 年 1 月 6 日前有效）或[小红书群](.github/community/xiaohongshu.png)（2027 年 1 月 27 日前有效）。
 
 [分享研究项目](open-research/submissions/README.zh-CN.md) · [贡献者名录](open-research/CONTRIBUTORS.md) · [参与指南](CONTRIBUTING.zh-CN.md)
 
