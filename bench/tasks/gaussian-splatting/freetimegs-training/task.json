@@ -1,0 +1,30 @@
+{
+  "id": "freetimegs-training",
+  "name": "FreeTimeGS training",
+  "hours": 6,
+  "metric": "Training speedup",
+  "unit": "x",
+  "test_scenes": 2,
+  "baseline_source_sha256": "747b0a85b398d4f7c08269c5754bf354be76f3732b3d61cdd39845588e530a5f",
+  "version": "v1",
+  "source": "dynamic/freetimegs/source/ftgspp/train",
+  "artifacts": [
+    "coffee",
+    "beef"
+  ],
+  "dev_seed": 0,
+  "calibration_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "final_seeds": [
+    1,
+    2,
+    3
+  ],
+  "gpu": "1 × GeForce RTX 4090 (24 GiB)",
+  "archived_source_sha256": "7c330031a9ff718f4cee1ee24d7dcaa3a08a135a15a09a99e83a6898b6ff0ce2"
+}

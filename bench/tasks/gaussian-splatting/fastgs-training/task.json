@@ -1,0 +1,28 @@
+{
+  "id": "fastgs-training",
+  "name": "FastGS training",
+  "hours": 3,
+  "metric": "Training speedup",
+  "unit": "x",
+  "test_scenes": 2,
+  "baseline_source_sha256": "4d476b21d35ca9a4c29466f3c3ce9702477f73e9d5238ca261345a749a8e9049",
+  "version": "v1",
+  "source": "fastgs-train",
+  "artifacts": [
+    "static"
+  ],
+  "dev_seed": 0,
+  "calibration_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "final_seeds": [
+    1,
+    2,
+    3
+  ],
+  "gpu": "1 × GeForce RTX 4090 (24 GiB)"
+}

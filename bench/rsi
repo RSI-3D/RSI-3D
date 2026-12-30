@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+base="$(cd -- "$(dirname -- "$0")" && pwd -P)"
+track=gaussian-splatting
+if [[ ${1:-} == tracks ]]; then
+    printf '%s\n' 'gaussian-splatting    Track 01 · Gaussian Splatting (default)'
+    exit 0
+fi
+if [[ ${1:-} == --track ]]; then
+    if [[ ${2:-} != gaussian-splatting ]]; then
+        echo "Unknown or missing track. Run ./rsi tracks." >&2
+        exit 2
+    fi
+    track="$2"
+    shift 2
+fi
+umask 077
+export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
+unset PYTHONPATH PYTHONHOME
+export RSI_HOME="$(realpath -m -- "${RSI_HOME:-$HOME/.local/share/rsi-3d/v1}")"
+if [[ ${1:-} == setup ]]; then
+    shift
+    exec /usr/bin/python3 -IB "$base/tools/$track/build_runtime.py" "$@"
+fi
+if [[ ${1:-} == custom ]]; then
+    shift
+    exec /usr/bin/python3 -IB "$base/custom/main.py" "$@"
+fi
+exec /usr/bin/python3 -IB "$base/harness/$track/cli.py" "$@"

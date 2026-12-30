@@ -1,0 +1,144 @@
+{
+  "version": "v1",
+  "type": "smoke",
+  "gpu": "GeForce RTX 4090",
+  "split": "dev",
+  "seed": 0,
+  "eligible": false,
+  "tasks": {
+    "fastgs-training": {
+      "baseline_source_sha256": "4d476b21d35ca9a4c29466f3c3ce9702477f73e9d5238ca261345a749a8e9049",
+      "observed": {
+        "scene": "truck",
+        "views": 32,
+        "train_views": 219,
+        "psnr": 25.784811198711395,
+        "ssim": 0.876528924331069,
+        "lpips": 0.1767151835374534,
+        "gaussians": 252132,
+        "sha256": "5cf18702db871f1aa8f5a116b3216ee99654133ce766de5a6339a76986814d39",
+        "seconds": 106.27306795200275
+      }
+    },
+    "freetimegs-training": {
+      "baseline_source_sha256": "7c330031a9ff718f4cee1ee24d7dcaa3a08a135a15a09a99e83a6898b6ff0ce2",
+      "observed": {
+        "scene": "coffee",
+        "views": 300,
+        "psnr": 29.75708860397339,
+        "ssim": 0.9234774919350942,
+        "lpips": 0.0899841354538997,
+        "sha256": "23c42d673b717ff23ee35773df6d73f18dd1a166338d46e1f27d6a61da394212",
+        "seconds": 625.4864683829946
+      }
+    },
+    "perf-gs-quality": {
+      "baseline_source_sha256": "d310b83cf812804ea3e6e4b37f9dcd75f1a12418df65e945477d5d5a2042d7b0",
+      "observed": {
+        "scene": "truck",
+        "views": 32,
+        "train_views": 219,
+        "psnr": 26.213817298412323,
+        "ssim": 0.8896940052509308,
+        "lpips": 0.12480523507110775,
+        "sha256": "34c9fff81f609546ef53d6c05ac473ec86e08cee085980845a2d379773cd287e",
+        "timing_protocol": "perf-process-wall-ram-v2",
+        "seconds": 33.35012357299274
+      }
+    },
+    "scaffold-rendering": {
+      "baseline_source_sha256": "d6907f8fa2c931b3280b3407731557dfa2b43f85f12127d7a0f6b0c4144dec5d",
+      "observed": {
+        "scene": "truck",
+        "views": 32,
+        "psnr": 25.83797913789749,
+        "ssim": 0.8860959708690643,
+        "lpips": 0.17398233944550157,
+        "sha256": "233f1cc585630528042217f76440f8876172db8af5ac1f3b752fd39f8c7dc8dc",
+        "delivery_protocol": "judge-cuda-rgb-sweep-v1",
+        "ms_per_frame": 3.6589760780334473
+      }
+    },
+    "fastgs-rendering": {
+      "baseline_source_sha256": "cb0d1ba9c329b8e48cf6e0a38de6eb0508974a7d41c440bc2bef8c84c2f202d2",
+      "observed": {
+        "scene": "truck",
+        "views": 32,
+        "psnr": 25.818714499473572,
+        "ssim": 0.8771470077335835,
+        "lpips": 0.176158903632313,
+        "sha256": "d5a8e8356291819e89f3dc11e3f3efbc0a399e18ace5b0af9f58d587b06ee6d9",
+        "input_sha256": "84a4e2e5f2c927734d45f0c79400a57f582a5de0776857292b15872cea3ceec5",
+        "delivery_protocol": "judge-cuda-rgb-sweep-v1",
+        "ms_per_frame": 0.9447360038757324
+      }
+    },
+    "omg4-pruning": {
+      "baseline_source_sha256": "4c460aa85a224c257d3d2c84af96f62c708b87d8f719477b6e057833f1293496",
+      "observed": {
+        "scene": "coffee",
+        "views": 300,
+        "psnr": 30.22150936762492,
+        "ssim": 0.9248946479956309,
+        "lpips": 0.11071786793569724,
+        "gaussians": 161481,
+        "updates": 10000,
+        "sha256": "26603906264b0b8d6eef5ca663e02bad35fe2c2f45447b9f9c0279f361dada61",
+        "seconds": 129.88867260501138
+      }
+    },
+    "tttlrm-inference": {
+      "baseline_source_sha256": "a0843672ddfb16c2d917223cb125a0a9d10dddcf164bed9340fd52f0016323eb",
+      "observed": {
+        "scene": "26fd23358fa11fff0fb3180ef0b65591b486e20dcf753ce4a7aae49a37e370c7",
+        "views": 40,
+        "psnr": 26.339044189453126,
+        "ssim": 0.8066591605544091,
+        "lpips": 0.1873046875,
+        "gaussians": 3787161,
+        "sha256": "6874c2047ca849a8740091471fffb6654cb96503f592b6af37bc38ff22b05520",
+        "host_policy": "host-cgroup-v1",
+        "host_limit_GiB": 8,
+        "timing_protocol": "host-to-sealed-gaussians-f32-v1",
+        "peak_GiB": 17.873046875,
+        "seconds": 6.075696617990616
+      }
+    },
+    "tttlrm-memory": {
+      "baseline_source_sha256": "a0843672ddfb16c2d917223cb125a0a9d10dddcf164bed9340fd52f0016323eb",
+      "observed": {
+        "scene": "26fd23358fa11fff0fb3180ef0b65591b486e20dcf753ce4a7aae49a37e370c7",
+        "views": 40,
+        "psnr": 26.34078130722046,
+        "ssim": 0.8066051200032235,
+        "lpips": 0.1873779296875,
+        "gaussians": 3787161,
+        "sha256": "158363fe55739b90c5ff190839ab6b3fef8cb913a8fa96957fa4eaab8d5a60a9",
+        "host_policy": "host-cgroup-v1",
+        "host_limit_GiB": 8,
+        "timing_protocol": "host-to-sealed-gaussians-f32-v1",
+        "peak_GiB": 17.873046875,
+        "seconds": 5.832520136013045
+      }
+    }
+  },
+  "example": {
+    "task": "fastgs-rendering",
+    "agent": "gpt-6.3-astra",
+    "source_sha256": "7c598b5e713e278fc50bb2f5c2de5a7a9dbfa3ea689a96c8136f53bceb8a6b4c",
+    "build_seconds": 3.871337129996391,
+    "observed": {
+      "scene": "truck",
+      "sha256": "794684f99b410ca27a1b086f56ab4f9bd2d564bd188fe7f9765e18dccdf648c9",
+      "views": 32,
+      "delivery_protocol": "judge-cuda-rgb-sweep-v1",
+      "ms_per_frame": 0.14396800100803375,
+      "setup_seconds": 2.904791868000757,
+      "setup_GiB": 0.81640625,
+      "input_sha256": "84a4e2e5f2c927734d45f0c79400a57f582a5de0776857292b15872cea3ceec5",
+      "psnr": 25.800470650196075,
+      "ssim": 0.8766764849424362,
+      "lpips": 0.1750976424664259
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "version": "v1",
+  "packages": {
+    "beef": {
+      "filename": "beef.tar.zst",
+      "root": "dev/beef",
+      "size": 12877770892,
+      "bytes": 24937552651,
+      "sha256": "47f859931cb56ae6e9b886b77c436a3cda0c0f3a0f7350dc286a55743199bc4c"
+    },
+    "coffee": {
+      "filename": "coffee.tar.zst",
+      "root": "dev/coffee",
+      "size": 14115415551,
+      "bytes": 22469798596,
+      "sha256": "6ae1c18535acfb3a6287ae1f52aca108651e0ccf478d842bcddb17dbdfcfca46"
+    },
+    "env-dynamic": {
+      "filename": "env-dynamic.tar.zst",
+      "root": "runtime/dynamic",
+      "size": 4419435657,
+      "bytes": 8535802542,
+      "sha256": "7871b8b7052748eb8d47feb88f30d9a6a76dbd00911ca45a2f9c08a54cdd40cf"
+    },
+    "env-feedforward": {
+      "filename": "env-feedforward.tar.zst",
+      "root": "runtime/feedforward",
+      "size": 3370474248,
+      "bytes": 6400899248,
+      "sha256": "6b30a904081a653761e3a1183e6c60a215362506bc040f38c60f4668894e86cc"
+    },
+    "env-static": {
+      "filename": "env-static.tar.zst",
+      "root": "runtime/static",
+      "size": 3103164680,
+      "bytes": 6199236106,
+      "sha256": "d93b9127c32c54ce935e764a43a829ee4f724c0e771323806644db7de4dc1ec1"
+    },
+    "fastgs": {
+      "filename": "fastgs.tar.zst",
+      "root": "dev/fastgs",
+      "size": 258044214,
+      "bytes": 297617489,
+      "sha256": "be989ba4c9a10cb0c708bb29bcf553ba24d9514316c0d7d2322d9a06ecb70e3b"
+    },
+    "ff-support": {
+      "filename": "ff-support.tar.zst",
+      "root": "runtime/ff-support",
+      "size": 1800989,
+      "bytes": 6927929,
+      "sha256": "e129d431ef28f8b76987edcdfe832d80cf4379f8f667988dcfe4c25c6debddd4"
+    },
+    "perceptual": {
+      "filename": "perceptual.tar.zst",
+      "root": "shared/perceptual",
+      "size": 739063647,
+      "bytes": 797850081,
+      "sha256": "9ee1702ea5032a69a6cc3ba6242c1b4379b9044e6b2990d477b3b5ec1af58145"
+    },
+    "posed": {
+      "filename": "posed.tar.zst",
+      "root": "dev/posed",
+      "size": 720684845,
+      "bytes": 722444318,
+      "sha256": "999da5bef3e06438448c208fb22436d978650b9e787b949d856b3a6c32094368"
+    },
+    "scaffold": {
+      "filename": "scaffold.tar.zst",
+      "root": "dev/scaffold",
+      "size": 318939412,
+      "bytes": 421884633,
+      "sha256": "518ce34fbe913644f0c52bbb5adf230284969748454f24a262019d7a13209e19"
+    },
+    "static": {
+      "filename": "static.tar.zst",
+      "root": "dev/static",
+      "size": 3237226431,
+      "bytes": 3317616329,
+      "sha256": "f710cabae61e1782d59062c38585e58da6fd14037c37980ce1ad0d3b67654c08"
+    },
+    "ttt-model": {
+      "filename": "ttt-model.tar.zst",
+      "root": "shared/ttt-model",
+      "size": 1651912783,
+      "bytes": 1779594216,
+      "sha256": "688216d4498846e7cb4e3fdb0db05857736bee07fbc301358923ff8a38c008f5"
+    }
+  }
+}

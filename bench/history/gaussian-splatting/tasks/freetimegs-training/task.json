@@ -1,0 +1,10 @@
+{
+  "id": "freetimegs-training",
+  "name": "FreeTimeGS training",
+  "hours": 6,
+  "metric": "Training speedup",
+  "unit": "x",
+  "test_scenes": 2,
+  "test_edition": "3d-rsi-v3.2",
+  "baseline_source_sha256": "7c330031a9ff718f4cee1ee24d7dcaa3a08a135a15a09a99e83a6898b6ff0ce2"
+}

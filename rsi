@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+base="$(cd -- "$(dirname -- "$0")" && pwd -P)"
+case "${1:-}" in
+    ""|-h|--help|help)
+        cat <<'HELP'
+RSI-3D · Autonomous research in 3D vision
+
+  ./rsi list                      Official benchmark tasks
+  ./rsi leaderboard               Reproduce the leaderboard offline
+  ./rsi findings                  Recompute the benchmark findings
+  ./rsi bench --help              Full benchmark CLI, including development and evaluation
+  ./rsi setup --help              Check or build GPU runtimes for chosen tasks
+  ./rsi custom --help             Define and run a local research task
+  ./rsi open-research             Research projects and open problems
+  ./rsi open-research agentic-gs --help
+                                  Reconstruction, rendering and compression
+  ./rsi open-research agentic-gs build
+                                  Compile Agentic GS in the active Python environment
+  ./rsi open-research agentic-gs --reference
+                                  Tabulate the 13-scene study offline
+  ./rsi verify                    Check code, benchmark records and project evidence
+
+Existing benchmark commands also work directly, e.g. ./rsi download --plan.
+HELP
+        ;;
+    bench)
+        shift
+        exec "$base/bench/rsi" "$@"
+        ;;
+    open-research|cases|case)
+        if [[ "$1" == cases || ( "$1" == open-research && "${2:-}" != agentic-gs ) ]]; then
+            shift
+            exec /usr/bin/python3 -IB "$base/open-research/tools/catalog.py" "$@"
+        fi
+        if [[ ${2:-} != agentic-gs ]]; then
+            echo "Usage: ./rsi open-research agentic-gs [--reference | build [ARGS] | benchmark [ARGS] | COMMAND]" >&2
+            exit 2
+        fi
+        shift 2
+        study="$base/open-research/agentic-gs"
+        case "${1:-}" in
+            build) shift; exec python3 -B "$study/build.py" "$@" ;;
+            --reference) exec /usr/bin/python3 -B "$study/benchmark.py" "$@" ;;
+            benchmark) shift; exec python3 -B "$study/benchmark.py" "$@" ;;
+            *) exec python3 -B "$study/agentic_gs.py" "$@" ;;
+        esac
+        ;;
+    verify)
+        "$base/bench/rsi" "$@"
+        if [[ ${2:-} != --help && ${2:-} != -h ]]; then
+            exec /usr/bin/python3 -IB "$base/open-research/tools/verify.py"
+        fi
+        ;;
+    *) exec "$base/bench/rsi" "$@" ;;
+esac

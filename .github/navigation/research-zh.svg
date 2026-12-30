@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="115" height="32" viewBox="0 0 115 32" role="img" aria-label="开放研究">
+  <title>开放研究</title>
+  <rect x=".5" y=".5" width="114" height="31" rx="8" fill="#FFF0F1" stroke="#FBCDD1"/>
+  <g transform="translate(8 6)" color="#DE485F"><path fill="currentColor" d="m10 .7 8.1 4.6L10 10 1.9 5.3zM1.6 6.9l7.6 4.4V20l-7.6-4.5zm16.8 0-7.6 4.4V20l7.6-4.5z"/><path fill="white" fill-opacity=".4" d="m10 .7 8.1 4.6L10 10 1.9 5.3z"/></g>
+  <text x="33" y="20.8" font-family="Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="14" font-weight="600" fill="#AC3247">开放研究</text>
+  <g transform="translate(93 9)" color="#DE485F"><path d="M7 1.8v10.4m-4.4-4.5L7 12.2l4.4-4.5" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

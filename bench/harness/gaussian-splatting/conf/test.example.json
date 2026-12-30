@@ -1,0 +1,7 @@
+{
+  "static": ["static_a", "static_b"],
+  "sizes": {"static_a": [1600, 1066], "static_b": [1600, 900]},
+  "dynamic": ["dynamic_a", "dynamic_b"],
+  "posed": ["posed_01", "posed_02", "posed_03", "posed_04", "posed_05",
+            "posed_06", "posed_07", "posed_08", "posed_09", "posed_10"]
+}

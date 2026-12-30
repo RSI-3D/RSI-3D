@@ -1,0 +1,11 @@
+{
+  "added_or_modified": [
+    "__main__.py",
+    "lpips_backward.py",
+    "optim.py",
+    "schedule.py",
+    "train.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "daaa236d5011d24e85b049fbff4628f41949a422114ab474d0b3d83adcc925d6"
+}

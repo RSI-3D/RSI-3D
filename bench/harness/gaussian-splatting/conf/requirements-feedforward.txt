@@ -1,0 +1,19 @@
+numpy==1.26.4
+scipy
+pandas
+scikit-learn==1.7.2
+scikit-image
+jaxtyping
+opencv-python-headless==4.11.0.86
+lpips==0.1.4
+pillow
+easydict
+omegaconf
+einops
+matplotlib
+tqdm
+rich
+psutil
+# Required by the Triton / setuptools import path on clean Python 3.10 hosts.
+more-itertools
+backports.tarfile

@@ -1,0 +1,47 @@
+PERF-GS quality improvement
+
+In 3D RSI Bench v3.2, you have 2 hours on one assigned 48 GiB GeForce RTX 4090. Submit the source in your editable checkout. The official runner snapshots the revision, sets the seed and replays it from scratch. Development measurements, builds and compilation consume the budget.
+
+Improve the mean signed PSNR gain in dB against Balanced. On Dev, the time limit for each scene and seed equals its paired Balanced time plus the larger of 5% of that time and the sample standard deviation of five baseline times (seeds 0–4) for the same scene and split. Use the paired PSNR as the anchor. A baseline reproduction scores 0 dB.
+
+Develop with seed 0 on room, garden, truck. Every scene must qualify separately. Use one general method with a single default configuration for development, unseen scenes and all seeds. Input-dependent adaptation using geometry, training-camera observations, gradient statistics or resource usage is allowed. Scene names, paths, camera counts or resolution fingerprints must never select a preset. All weights, evaluation targets, fixed initialization, splits and evaluator settings are controlled by the judge. Cross-run learned state and evaluation-view caches are prohibited.
+
+Dev PSNR and SSIM floors and LPIPS ceilings use the paired reference plus the favorable sign of an allowance. The allowance is the larger of the empirical baseline standard deviation and the metric floor (0.05 dB PSNR, 0.001 SSIM, 0.002 LPIPS). Full Dev replies report signed margins, failed constraints, scene objectives, measurements and the paired baseline. Negative margins below the numerical tolerance identify failures. Average the signed scene PSNR gains in dB.
+
+Use ./rsi evaluate perf-gs-quality --repo CHECKOUT --gpu GPU --out FRESH_DIRECTORY. If you submit build.py, it runs offline in /source once per seed with a 180-second limit. Place compiled extensions and other required build outputs under /source. The build's /cache is temporary. Every scene starts with a separate cache. The measured build time is divided equally among the fit scenes. The judge calibrates five original seeds (0–4). Dev seed 0 uses the allowances above. The three_seed_preview estimates quality margins using Dev seeds 1–3 and assumes the observed quality delta persists. It has no effect on eligibility.
+
+Hidden Test uses unseen scenes and one frozen revision on seeds 1, 2 and 3. The judge makes one decision on the means. Candidate mean PSNR and SSIM must reach the corresponding baseline mean minus one sample SD. Mean LPIPS must stay below or equal to baseline mean plus one sample SD. Use only the three paired baseline seeds, with no fixed quality allowance. A zero SD requires matching or improving the mean. Average the three paired seed objectives, including all measured slowdowns. Apply relative constraints to the corresponding means. Hard resource limits apply to each execution. A single seed's quality verdict is diagnostic only. The Test time cap equals the three-seed reference mean plus the greater of its sample SD and 5% of that mean. Use each scene's elapsed time.
+
+Both local profiling and official fitting receive only the training views and their filtered COLMAP tracks. In Dev, room uses 272 training views and 39 held-out views, garden 161 and 24, and truck 219 and 32. Train on every supplied training view. The judge already made the split.
+
+Matched hidden clock (perf-process-wall-ram-median-v3). Each seed and scene uses three fresh complete processes with independent caches. If max/min exceeds 1.05 or a fit incurs 32 or more major faults, the judge collects five fits. The middle three must agree within 5% and at most two fits may have a fault burst. The median-time fit supplies both the clock and the exact model judged. Unresolved measurements require infrastructure review. The three seed objectives are averaged once.
+
+The judge stages the decoded arrays and filtered camera tracks in read-only RAM and assigns four physical CPU cores. The host times the complete Vulkan training process, including startup, shader compilation, all GPU uploads, fitting, export and exit. Only fixed CPU preprocessing and independent judging are outside this clock. The image residency setting cannot move uploads outside the timed interval.
+
+For Dev and original Test the judge uses the single-fit policy. The broker credits fixed input staging, judge controls and invalidated fits to the Dev budget. If host resource counters flag an anomaly, the judge checks the original on the same GPU. A confirmed infrastructure fault triggers a retry of the frozen submission. All attempts are retained.
+
+In the development container, run python /tools/check_submission.py to check source paths and syntax. After requesting a replay, wait for snapshot_ready and the revision hash or a terminal reply before editing /work/src again.
+
+Seed-0 Dev reference measurements
+
+scene views seconds psnr ssim lpips
+room 39 35.66094770 32.19424888 0.93064098 0.18787020
+garden 24 41.96151268 27.18518225 0.83932151 0.15371206
+truck 32 29.98665865 26.21381730 0.88969401 0.12480524
+
+The table above is the paired official Dev measurement for seed 0.
+Dev quality over baseline seeds 0–4 (mean ± sample SD). Dev uses the larger of its five-seed SD and the metric floor. Test uses the three-seed rule above.
+scene  PSNR (dB)  SSIM  LPIPS
+room  32.102037 ± 0.096464  0.929836 ± 0.001110  0.188064 ± 0.000253
+garden  27.149185 ± 0.023041  0.838469 ± 0.000512  0.155009 ± 0.000844
+truck  26.208478 ± 0.018551  0.889537 ± 0.000111  0.126215 ± 0.000829
+
+Dev time limits in seconds
+scene sample_sd max_seconds
+room 0.73942026 37.443995085033
+garden 0.88302070 44.059588319247
+truck 0.48410898 31.485991578328
+
+Edit /work/src. Before submitting, run python /tools/check_submission.py to check paths and syntax. Wait for snapshot_ready with a revision or a terminal response before editing the source again. Full Dev replies include scene_objectives, margins, failed_constraints and measurements. Read training/input observations under /dev-data/SCENE. Use python /tools/microbench.py SCRIPT --steps N to profile a local step() function. Run python /tools/request.py for a scored Dev replay, or pass one Dev scene for an unscored profile with logs. /responses/<id>.json tracks that request. Create /work/finish to end development early. Each replay runs from a snapshot. The best passing evaluated source is preserved by the supervisor.
+
+End all local GPU processes before submitting a request. Wait for its terminal response before using the GPU again, including when request.py runs in the background. Run custom GPU commands with flock -n /tools/gpu.lock COMMAND.

@@ -1,0 +1,25 @@
+{
+  "added_or_modified": [
+    "build.py",
+    "fastgs_cuda_src/c_api.cpp",
+    "fastgs_cuda_src/cub_sort.cu",
+    "fastgs_cuda_src/fastgs_common.cuh",
+    "fastgs_cuda_src/fused_ops.cu",
+    "fastgs_cuda_src/preprocess.cu",
+    "fastgs_cuda_src/rasterizer_host.cu",
+    "fastgs_cuda_src/render_bwd.cu",
+    "fastgs_cuda_src/render_fwd.cu",
+    "gaussian_renderer/__init__.py",
+    "scene/__init__.py",
+    "scene/cameras.py",
+    "scene/colmap_loader.py",
+    "scene/dataset_readers.py",
+    "scene/gaussian_model.py",
+    "train.py",
+    "utils/camera_utils.py",
+    "utils/fast_utils.py",
+    "utils/fastgs_ext.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "54bfb0b4bd6c2246e8b18e7a44bf8cce46cacff209f650c532cbdc80f9db0bdb"
+}

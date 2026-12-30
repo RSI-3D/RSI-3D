@@ -1,0 +1,20 @@
+{
+  "added_or_modified": [
+    "bindings.cpp",
+    "build.py",
+    "fast_lpips.py",
+    "fast_ops.py",
+    "ops_loss.cu",
+    "ops_lpips.cu",
+    "ops_optim.cu",
+    "prefetch.py",
+    "raster_bwd.cu",
+    "raster_common.cuh",
+    "raster_fwd.cu",
+    "relocation.py",
+    "state.py",
+    "train.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "261d26580c9198c5c52999085223971624d4c9bc1562da66a24ccc5cf44aed1a"
+}

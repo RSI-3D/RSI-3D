@@ -1,0 +1,139 @@
+{
+  "task": "scaffold-rendering",
+  "agent": "gemini-4-neon-xhigh",
+  "source_sha256": "ed39a562aa3c8e3f3732a27c7db5ff2f9cb1e2bd6656d72bd82875bbeebe3b72",
+  "seeds": [
+    {
+      "seed": 1,
+      "source_sha256": "ed39a562aa3c8e3f3732a27c7db5ff2f9cb1e2bd6656d72bd82875bbeebe3b72",
+      "pairs": [
+        {
+          "scene": 1,
+          "baseline": {
+            "ms_per_frame": 6.977773803710938,
+            "setup_seconds": 4.9432338161976075,
+            "setup_GiB": 1.751953125,
+            "psnr": 25.168343811035157,
+            "ssim": 0.7464848446846009,
+            "lpips": 0.2921118152141571
+          },
+          "candidate": {
+            "ms_per_frame": 1.0046259307861327,
+            "setup_seconds": 3.7901204899535514,
+            "setup_GiB": 1.26171875,
+            "psnr": 25.168203887939452,
+            "ssim": 0.7464810204505921,
+            "lpips": 0.2921304315328598
+          }
+        },
+        {
+          "scene": 2,
+          "baseline": {
+            "ms_per_frame": 5.594098510742188,
+            "setup_seconds": 2.693838957592379,
+            "setup_GiB": 1.224609375,
+            "psnr": 29.648908424377442,
+            "ssim": 0.9190991520881653,
+            "lpips": 0.2469685822725296
+          },
+          "candidate": {
+            "ms_per_frame": 0.9633792241414388,
+            "setup_seconds": 2.1173857810208574,
+            "setup_GiB": 0.91015625,
+            "psnr": 29.649036916097007,
+            "ssim": 0.9190954784552257,
+            "lpips": 0.24697863509257634
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "source_sha256": "ed39a562aa3c8e3f3732a27c7db5ff2f9cb1e2bd6656d72bd82875bbeebe3b72",
+      "pairs": [
+        {
+          "scene": 1,
+          "baseline": {
+            "ms_per_frame": 6.942835693359375,
+            "setup_seconds": 4.018649149185512,
+            "setup_GiB": 1.751953125,
+            "psnr": 25.168343811035157,
+            "ssim": 0.7464848446846009,
+            "lpips": 0.2921118152141571
+          },
+          "candidate": {
+            "ms_per_frame": 0.9983590698242187,
+            "setup_seconds": 3.7651799420127645,
+            "setup_GiB": 1.51953125,
+            "psnr": 25.168203887939452,
+            "ssim": 0.7464810204505921,
+            "lpips": 0.2921304315328598
+          }
+        },
+        {
+          "scene": 2,
+          "baseline": {
+            "ms_per_frame": 5.57338623046875,
+            "setup_seconds": 2.568021336395759,
+            "setup_GiB": 1.224609375,
+            "psnr": 29.648908424377442,
+            "ssim": 0.9190991520881653,
+            "lpips": 0.2469685822725296
+          },
+          "candidate": {
+            "ms_per_frame": 0.9611263910929362,
+            "setup_seconds": 2.4132764489622787,
+            "setup_GiB": 0.91015625,
+            "psnr": 29.649036916097007,
+            "ssim": 0.9190954784552257,
+            "lpips": 0.24697863509257634
+          }
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "source_sha256": "ed39a562aa3c8e3f3732a27c7db5ff2f9cb1e2bd6656d72bd82875bbeebe3b72",
+      "pairs": [
+        {
+          "scene": 1,
+          "baseline": {
+            "ms_per_frame": 7.018799072265625,
+            "setup_seconds": 4.036525040015112,
+            "setup_GiB": 1.751953125,
+            "psnr": 25.168343811035157,
+            "ssim": 0.7464848446846009,
+            "lpips": 0.2921118152141571
+          },
+          "candidate": {
+            "ms_per_frame": 0.9972940826416016,
+            "setup_seconds": 3.2524759019725025,
+            "setup_GiB": 1.478515625,
+            "psnr": 25.168203887939452,
+            "ssim": 0.7464810204505921,
+            "lpips": 0.2921304315328598
+          }
+        },
+        {
+          "scene": 2,
+          "baseline": {
+            "ms_per_frame": 5.622040710449219,
+            "setup_seconds": 2.629701711598318,
+            "setup_GiB": 1.224609375,
+            "psnr": 29.648908424377442,
+            "ssim": 0.9190991520881653,
+            "lpips": 0.2469685822725296
+          },
+          "candidate": {
+            "ms_per_frame": 0.9812650680541992,
+            "setup_seconds": 1.8902549259946682,
+            "setup_GiB": 0.91015625,
+            "psnr": 29.649036916097007,
+            "ssim": 0.9190954784552257,
+            "lpips": 0.24697863509257634
+          }
+        }
+      ]
+    }
+  ]
+}

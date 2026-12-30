@@ -1,0 +1,556 @@
+{
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/run_seeded.py": {
+    "original": "aca828d496ecb32e6c676cf1191705a5158a77297b9dd7b7cedf85d0e1234fef",
+    "distributed": "b9617135cbce99e692fe39bd3c77f07fa6d0673cf89b724dd055d3c9d143f23d"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/evaluate_rgb.py": {
+    "original": "741f86b1b604ad41d7d64fde4882b6ad7ed7c2bb31291f9ff163b0875dead050",
+    "distributed": "ed3dcaa93801c4b25ba0754abbe6be2ff4701a4218c8e5cd78adad5ff4849ab4"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/models/fast_rgb.py": {
+    "original": "b815534905983891ebba6ff1126b59bb14946724047fb284dd3bb0d5081ffa47",
+    "distributed": "ef2cdccff83787381a2d0e9f10f933a1c367a5775eafe0c119c822b33a284990"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/models/bootstrap.py": {
+    "original": "4f13cc0155891a510c249ed375daf4af390be1ae8d34f2e90dc930913f654028",
+    "distributed": "b9cca89c5b21090040117d3155abe0dee3ec9e00416be96ab675704dcd2f971f"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/models/chunk_motion.py": {
+    "original": "866fb0eb912e03ed3cf41b5f4ce54564a95c5f739c606b9e368b8fe5e819ec55",
+    "distributed": "961820c4d5d7c14493ad028db25a08cf9312c8387c43d5d0c35e9cdec645780b"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/models/colorcorrect.py": {
+    "original": "8b5ce93f4b300edbd8d47eeaade60ef4581178e4c47292a91f907ca5928a52e2",
+    "distributed": "a2654f6678b133b7cf402e279c291f88619f5d39f2c78605743643b079be5637"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/models/velocity.py": {
+    "original": "2102ca037e108559258f475f1d3a6525311795c1ff7da200c4d26c67c9b91634",
+    "distributed": "d4b8df2fcd02bcfeaf77efba8d7993b4e5aaeacdf20460112137fdf49da050a0"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/models/gaussians.py": {
+    "original": "1fcaf4c175dcc2f07cea0f97fe8c464d529ec7d0e2036bcc507ebad9d4bd25a7",
+    "distributed": "ba99804bbb17365f663746ed4ebe401645952f008cd014bab5a000ed070c6e3e"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/init/temporal.py": {
+    "original": "4ffab6db5865ab978031fc151c8a2a70c69108ec97aafb384873a32c882d321a",
+    "distributed": "ee36347925a5fb78e566683e1377c8a0a358d94d00a5ed8422f1bd90645967c8"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/init/points.py": {
+    "original": "65c738e95f6c92d6968db8d172f2c4a3694bbed5e1f779b3584205fec0ded040",
+    "distributed": "4c81d8fe89942fd2e6c954695ee0a21e4c07852c3f7e51f1c04ef6684387db15"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/init/benchmark_lock.py": {
+    "original": "2423addb510d0a6ccdd6e0755f95693a2042c584da2ccfacf416f022f9fe38a5",
+    "distributed": "808d0c0d3576aa83f6f91c57af5f26f51e45e9d36a2dcdceb3d9d520750fb5fa"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/init/__init__.py": {
+    "original": "6a648b1c36cbc0cb2478d845e365f5aaeb1ddf83ed94dc5c8111a3374c9945e5",
+    "distributed": "01fec611a2698f4b63e432b1c2f8b9851407d6adae9c611a7bfda7f2cbfc17c9"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/init/__main__.py": {
+    "original": "76b71ff4c6b4efd8832499615dda14a877b8dbfab48e29ba879913519e3eeba8",
+    "distributed": "a0409c90facdb67acfc95382e798a4d6c40cc8d62909f9dd9d2dc21fdab96d44"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/train/schedule.py": {
+    "original": "e9b121faa2c4d516fbb15b7a24fb5f02cc9090aea2faa652f87b774c09702d7f",
+    "distributed": "afbcf68af308e6fc2331723a38e80c8e2a95e734c97873c45183fab9d06d9f13"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/train/relocation.py": {
+    "original": "e58621cbaf6bfa1a8b405597931a204ac8bec0f71692561b5d25f12fc526ef6c",
+    "distributed": "ac829920bb3ae592524b5f78dbc8717bbe8600d10ca73a13113ebc21f64df73c"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/train/train.py": {
+    "original": "db91b088b6d5c46ec1d3dd28edf2f9eed7c4f8f649be442c4a858af084dff824",
+    "distributed": "5b741418b35afe08611f58a26e275008591a01d70791d88fffd9f094276a8634"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/train/__init__.py": {
+    "original": "de8bfe7ee04b8db8a06c02d852c0dec9d2e465b6490e044dcffc6062846c013a",
+    "distributed": "1c6cb4380ce3957f898c33f747ad37bf412a481e4dfe311acd003d053ba6968a"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/train/lpips_backward.py": {
+    "original": "63c68d3dfe9540e0d966ce1569c586907f8d974f1a0428f26e5bfaedd18e48a8",
+    "distributed": "d1269d85baf4e52d99668b29d68fa6645edb7dad4867a0b5210604d859c419a9"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/train/state.py": {
+    "original": "63311eae9a937db99d995a5df18fd6ba30640a7fd8817df4b14cd43036c5a578",
+    "distributed": "ffeaa7ac17a4851cd73924c0cb2e924cf400d2e46446ccb27e371f5e7d685530"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/train/phases.py": {
+    "original": "c1b8695ba0dba553bac88e5b0a61ae00924f9ad9e676a28a795d628286f0c080",
+    "distributed": "1c545a34daec1b6b5281fd837f810fee474cfda6f2b34eae75710b36bc8ee629"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/utils/config.py": {
+    "original": "90715a0006473d95dbd32e5efdaca164938bd82ae12de4b5e552d666da044a50",
+    "distributed": "d31f8821777cb99d5b4bf714f873e1cf8539b17c45603bdce989b0d1de14b6f6"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/data/flow.py": {
+    "original": "b04cf79ff19b9724fee344d0601d14d3339b5b71121e1ed0c5b257adfbbb3fee",
+    "distributed": "f837a881d6742d6a5e2c2a8f7b522cecf1a10fad670a428167f65567a141ddf6"
+  },
+  "bench/baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/data/sfm.py": {
+    "original": "5077e6a14678baef79872619e329e7e85b13b818216cc9ea8701d2c20be98fbb",
+    "distributed": "000a989a336e4ece360f8f0940ecdb89dfeba62bf95b6d3e5f3bf51d3847a228"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/changes/features.cuh": {
+    "original": "7e4e3affb9cadf3f98e7f1187994a68c0bf7ee5c85201d91204a4e74d674dbdb",
+    "distributed": "34282fc8a5b885fb32fca9ee834a4584163008a625ab2adcedb47a77d756f4b2"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/changes/sampling.py": {
+    "original": "fd20aa6bcbbbd4dd4a53a942872989cab65dba5c77b05bb7bf38e0042206353c",
+    "distributed": "3b30aaa2120db776cd4d5c1d06434f4aba62cb852697baddfc0148ccf77f13a8"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/changes/settings.py": {
+    "original": "a97298722df8cd3d0116ff6f1425191e3264d2a78c5ba099c9a713cb29b1a9f1",
+    "distributed": "88acedde6cb9bed2991c384728a5d4b52b723b9533e99c7387b1d32c2a5d92fd"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/changes/engine.py": {
+    "original": "a5bc6a31df1b545cc5920b6780e866aea2c18dbe023d1caea218dd9d23a6ecd8",
+    "distributed": "cfd25ac3970313abe8839c30c1edf46101d85593e1895741d37c33875235fe48"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/changes/perceptual.py": {
+    "original": "f1c2d6f3a94a56a786454c7a9cefd7c5417c976b2aa197ff97f0f415eee3d427",
+    "distributed": "0686d8d8660efbb6ff97d080a2584fac28cd5c134971ade33f50d07fc367be0b"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/changes/fit_ops.cu": {
+    "original": "631d456faf80010218e1fb7c84a2c9b75a74d4543ecd086ce8609bb609643bc6",
+    "distributed": "5acd4873ac1e8d5ef64181c68939f11267b6793c5cd3c54196b68f34d83bccdc"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/changes/train.py": {
+    "original": "86096c95e756a79bc94be32a3de4d90fbcbb756ed09a5e1daf854488c4490fa1",
+    "distributed": "7f3f8988c113bcd2a52be85c875564c374451d449c5917843a164f6decf64054"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/changes/build.py": {
+    "original": "c6347e6f3bf033409cba05fcb42551fcbd6ca5963117422b3ac9e098df3e02a1",
+    "distributed": "635e3a7cc7c2388eefc8c5dd364aa9beb8730e21f4af9730385fd8275523d150"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/changes/__init__.py": {
+    "original": "379ad5c9656885e8cb0e111ef1ba32d742700a4e21074a6a7376d804b31605a3",
+    "distributed": "b25c06b6e8a788bd75d6226a2485ad48d4b74351bbb046ae289826f3a4f05ef1"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/changes/__main__.py": {
+    "original": "fb81eda7e31023ca6bac74f466179af5cddc042670c2fbf791c65b22d3014a78",
+    "distributed": "579e19e7daa5472ea761967d2c47fad65da808e31ab441396ea3c48b01aeaf30"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/foreach_adam.py": {
+    "original": "d0c9e97604dc2e75e66ffe59006ea0870ef2243701a010149a45f8d06023d0de",
+    "distributed": "8abb8f7bf1e9a0f1e587d9693dceb2d6b1e6586bef41b84064ce41220db7b3a3"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/geometry.py": {
+    "original": "d351957fa5a21af87728b5a95f3b0092d6b2a1c6ac2025ca5ac6a3f7de130278",
+    "distributed": "40154a48bc32f34eedc5dec8d3c570f81a7882296f17340bb2a0adcc59f0dfb9"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/color_refine.py": {
+    "original": "28dc48fb7d9c011026ff6eb3143af681c629250cc2838c81f093ce59aafc5fb6",
+    "distributed": "975b4e2d1ad12f5f372e2a2a84998af1368f04043d343e5ec5552ed3f8e2766f"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/schedule.py": {
+    "original": "998d16648f9ad8d32cd591ec26236ff7870f1875110a573d39f7f551c4a7d24d",
+    "distributed": "dffc2cd63a32e3764ce627e492fad587ed7cb2990b3594ae6f5afcaac07ed4c1"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/render_explicit.py": {
+    "original": "811db390a3867b9b9f421472ca9581914edf6513b7458866d08a068e5eec716c",
+    "distributed": "2cca72ad6922a2602c4674cde10e8863a501ed714ba161a34153a6443e1c2636"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/tile_reduction.cuh": {
+    "original": "08c7fd50e967cbc08f710707847124b002389b2c68b007f9888efc029f4f117a",
+    "distributed": "9a307159b99a93eb3df8841743cdb9e55d2cec896849f8b3d81a46237e4a3c66"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/relocation_kernel.py": {
+    "original": "14d282e95b4770e9e84daa02f4f498a44f9643502d402a0f0fe60a275f5fc4a9",
+    "distributed": "4c987abe94c9fdf734f162a68c8d1abfed8044ecd9d0ec30209b4b400adac310"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/camera_colors.py": {
+    "original": "a98f09ff6a50aed812651cd3a7f818986074fc195b9a449cdb06e78b8575cebe",
+    "distributed": "0909c70083fc4be801962b72c6d8673dafb4da6eefd6ab4bb72d289ed72380c5"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/appearance.py": {
+    "original": "a08a9264e31bf024f4f68c4ccdb833caa48043b2df110cbbb0e9105bc922c763",
+    "distributed": "afa6f1277199bc46419cd53647455c2705a416a874bbb3cde5af9a71493250f8"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/pyramid.py": {
+    "original": "f50f633f4809eda56644310d5902934af3eb7272760ea229ebaa958f37ed292a",
+    "distributed": "9704c38c142e10c2bf0c53f2c4cb4787f4ee957429ec05e1edd926ab8506d4d2"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/build_raster.py": {
+    "original": "ac9407974ad87218681915475ab13c7a2a4f74cf52d3923c1fda39b0782ac52f",
+    "distributed": "11e14c3afed2cdfb084c13df230ec4ab73dd01d9c94e3f575b306cfac5652ccf"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/view_stream.py": {
+    "original": "d9965dc44c8fb8474f02fba05a78f5dc9de38f02fa26853c7ff084a6ba2b2130",
+    "distributed": "840e471789e515ef53353fda82632066faf0c3cfb92409493df2bbb1ad35cf2e"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/photometric.py": {
+    "original": "26de4ed3f0dfb164f42f10a26dfafc18e9757aacbad3fa419215ed49db82c1d0",
+    "distributed": "093284142a0b577c519d902e103471fe6efbe1ddd34d6db6f736bf0ebdf94c2d"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/loss_graph.py": {
+    "original": "65b5ab173e8472723bce00d1b0a8928124161840fbc2a46c5a7d926cbef81e5d",
+    "distributed": "bc58bc19c3cff2443b3e6ef3aebd8c471695e0037a02f494fc14e07b5911756b"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/perceptual.py": {
+    "original": "eb79c56154dd99325ecda500ed7205b348ecd29672219b586d9cb07db5201b14",
+    "distributed": "e686c858a09c0db81492f7898aee8d175871f329d1796cf01b0aed121173513c"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/relocation.py": {
+    "original": "c17a24ab46c7c05b2e330a5a8da394243801c1e119371b4ef6f0aa7f61898491",
+    "distributed": "6105bbd3716e169cd2f183049bfa06aa8ebdf6609d002430f82d2ac031daa0a1"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/train.py": {
+    "original": "0978e4bf1ba5f4180c771ef64593e9186020f46738c662618bd93e7378eb99b7",
+    "distributed": "736e3a5d0a9e31360063d5bf9a528aad406867738a4df301a6903faa01a6e8ab"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/build.py": {
+    "original": "ae0ae0c38c33d34b32aae27d0d1b71f2b95a0600fddf88137c8c3e960bdb2e7e",
+    "distributed": "3ba1c05f27e8ce5febe196f0f966fa20b90a1e397894e53b2c6028bb59eb7385"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/__init__.py": {
+    "original": "c1d00ac5dff61b70ab8ca1caa6e2457068a535e13b9ea3b748ce808adea38149",
+    "distributed": "6415d03cdc63175a732843115f7c1860f3b757f734c095859c6bc25649a3ffaa"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/forward_entry.cu": {
+    "original": "1e2b5f45607c8f7a6c8ce61b692012b7e0a5580e3f14de6b1d3436b6eb46a55c",
+    "distributed": "0ee05b314cca7cb524d6bb5c98dbffabda8ee486e0a7fb532106d9f1e65218f4"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/__main__.py": {
+    "original": "1b2bf1d3c8359a4edb5981588f96534d939702f4a6544b773609723952c0b349",
+    "distributed": "f126ae4b02dc21fe7ea5f8b5d1aa8c9ab0e0e54f78f5bcbd4d1d3828de6ba39b"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/backward_entry.cu": {
+    "original": "d3e1e6e22eaaf90f68a7dd6fc07eb226dcbeed5a0ea782230bba8df5b17cb708",
+    "distributed": "88d3ac8d0ecf3f8b71e16aedcb6945196e0ac81fccabb0a2376b58a1e85b7638"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/relocation_cuda.cu": {
+    "original": "772f848cde28ff79b21ec82988fd1ce2b2339370f441c1a7689d541213d673ff",
+    "distributed": "396ed7e9e9a90229bc8c8e2c9fabafdd46039dcc01de04b9cca1e4468479e553"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/build_ffi.py": {
+    "original": "9b0ee7f05192cde56ff3e9956ee562e5893286fa9ab3553d27db1044d2b9f040",
+    "distributed": "57f59022b2aa14b3a0954ef785663565f09db8cdef333dda6350d85fc784216d"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-sol/changes/training_raster.py": {
+    "original": "cf1295bb827b186da5f0ed7efc7cebae8624ee717f2217f540b70cbe9403d6ea",
+    "distributed": "9c565386fe22dfb182f3ccf3c385725320d2791bff464eeb6da49d6422004a6c"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-4-neon-xhigh/changes/fast_kernels.py": {
+    "original": "cebd21b3cfcd85f9a132ddfde14e87d1c056477cf18e4427a7a61e0931ced633",
+    "distributed": "98d7c520a6ebf3e2991a8952b766abf2d343220050dd021abbad94c7b43b5030"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-4-neon-xhigh/changes/schedule.py": {
+    "original": "871a4e6952fccc50e0c94d6ad44e1fb39ce0bf1293a46cdf3a86269e72e50405",
+    "distributed": "103af758b168e5abfdb0ac54d83580afb8e14e8f98f8fc082a24e1dc566ea409"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-4-neon-xhigh/changes/optim.py": {
+    "original": "4ba0d23afd2e6d935807954195ac1ae2010b34603e7e77f5365aa469e40b1624",
+    "distributed": "d59dcb69bef20f9c620b6776730f608bdc5f0ebb5df80a1ba6c1324490eb7670"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-4-neon-xhigh/changes/relocation.py": {
+    "original": "fffc0df4a3626a87b5fa9f2a83e7dae410bc1e029f7e216e87a7e8abdceef028",
+    "distributed": "657d0d0a6f468c04763f2c7ac68fda44d1adcf311e63a369947a15012d859268"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-4-neon-xhigh/changes/_ftgs_rasterizer.cu": {
+    "original": "5e32e9b3d8d09fff57091673ca4178bfa3d64f3aa6a238c91d3ae36c4d0347cf",
+    "distributed": "aa3a097542d5bb183c62189b6188960bb1ade65e28751adf412a1b97a68795d9"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-4-neon-xhigh/changes/train.py": {
+    "original": "156edf79b47abf2f73b176871384dcc9f48ab93af170223b3f272af0eb502c38",
+    "distributed": "69e6fea35d5dabdb9d50250f98faa9e9e528a9b8ae9514145531f349235d0ef1"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-4-neon-xhigh/changes/build.py": {
+    "original": "cc9c2704673cbd7f63f7a7bd6f439cf42c56d9998e4fbad4d6196ebbbe02174c",
+    "distributed": "ce209d41554f3ef40ed03386d6477c5fcbe6aea18e482b2a3b9bfbf896ece7fc"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-4-neon-xhigh/changes/_ftgs_kernels.cu": {
+    "original": "d57d6b07502d7689074a845e7e0b74f191009fcad1964e0e6fdad5f24c3aa92a",
+    "distributed": "5ff3ea6371e1221bb083a8c66a2e407235e049c3b0e989b89deb953b267fd6ff"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-4-neon-xhigh/changes/state.py": {
+    "original": "ebeb4ea1dfae002fbf4538bb26481895cc64623de95531a7c2ed0c002b284962",
+    "distributed": "39892d39cd2139132b419cbca23f7fc609c8494631f1efdb0c6d49168ef1b8df"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-astra/changes/image_ops.py": {
+    "original": "3b97f0e31e2cff2298dccff5b1cc891edadbb66042eca304bb6e5581652aacfd",
+    "distributed": "5f271e6163c032d10b71c38b4082dc2d824f112d89654285c2dd697afab5b582"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-astra/changes/pack_rows.cuh": {
+    "original": "fb5cf5e1a1b80c527751729fd6f99ef8f6658128e339ba91b5a9017b1ca2d811",
+    "distributed": "51d4c29eec7339f843385186c5674941426af83bd61e8c69f5d4c171df16e745"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-astra/changes/prefetch.py": {
+    "original": "525751723304ff2fe43575d3b3624659193f937d91a034454f89cb07d73083b6",
+    "distributed": "4117972c700ecbb16e66458216866a9aed3c97431f295bcec03b7af4ef27369c"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-astra/changes/perceptual_kernels.cuh": {
+    "original": "f3c6c498ee68159643ff92ea76d07f4937aea9b19ad2d317dc111635ae8c0d51",
+    "distributed": "837da0a616c969355544bf1d65dd11229b444e813f4fe6693d042eb8ed9a9e1f"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-astra/changes/static_prior.py": {
+    "original": "e81b8c5c84698b723d4d6a58f4c76830be8948f1b534742aafdd0c2c964d0925",
+    "distributed": "ff5f4420dbfbb4a0e7067dc2cbb4399527fbd432af16aa275e5e6adb1710a641"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-astra/changes/color_gauge.py": {
+    "original": "65bcbc910898b4910f81aa15d7d1a71ee06130ebeed7382db76bf58db6c439cc",
+    "distributed": "c124d6452353a39456d3696890c16858e8290cf3c6b2efdffc9b00a97afb7f11"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-astra/changes/pixel_ops.cuh": {
+    "original": "0c9e6fb47e372c089d4ff73931bbd896b8ac0491f275ee5d3019b6ea0db7f9cf",
+    "distributed": "53add9fe91da5f10d0c42264dadf132f8ff4a5c05f2eeeaebe2e3c654be5f07b"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-astra/changes/native_fit.py": {
+    "original": "feb1e490350fa84fe610a23fc8b1ead8add7b4e4c5f75af5d1f7ac77a1b6ece9",
+    "distributed": "f20784b13eb19c69376e64d9ef71cbe03807716388454e553a7ab1b5e8ea4ec0"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-astra/changes/perceptual.py": {
+    "original": "aeedf6f04fd0e5590b579d109c5df4730c8515d9f1a3156137a345704caa8a3c",
+    "distributed": "cc465c68fa63014a8eb0b2c30b0feef461612bfa0c9bb3c0f1a748cfcdf568c9"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-astra/changes/train.py": {
+    "original": "eb9e998ce44d217ead05111451cfea6aa99f8a624d15a151aed8cc801edf6a54",
+    "distributed": "34d9e674035048ba7c8bb7f8b261e8d2214456e8eec866add3f3b04c8f9ffb02"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-astra/changes/build.py": {
+    "original": "ac201101f5d1d227840e2910b31d9a6545dc48a281fc1bd3520517210b9f802a",
+    "distributed": "b92efe737825da4704a8954ea153f6f00ede4539932a698661f7ec008d4b484e"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-astra/changes/training_data.py": {
+    "original": "4cf82c736b6bee3d405798a2f080626bff619ea41f52ca30e63c072790b46399",
+    "distributed": "56c80189525c2e5420f3946474e5bac5a711eda4a4142f2b1512d905032560c5"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-astra/changes/explicit_fit.py": {
+    "original": "bc04e288e67356d9f4cdefb4d9cfba4c53fefc2af5a3d3f8140d137b58d57985",
+    "distributed": "9de11ae6ad25ac7e9b62bfd3bd4fcc32850eaaf7fdc65ed5fbbef3e0ae6862c0"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.2-astra/changes/fit_kernels.cu": {
+    "original": "2dcd1d89e921db143f4034d1c71e27695f171eabbb27fe574c8a7aa43ad78106",
+    "distributed": "0d1bccee334ec9037e2c67de33405eef82f3711f9ae7e7a60d8d1a042bfb1707"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/kimi-k3.2-flash/changes/ftgs_fast.cu": {
+    "original": "e9a64704d9106d8ac865b30eef824adcdcd7323be235cd3ebb1650d228c5f112",
+    "distributed": "2e5e2b27e8fbc0c494cbb08351311dfa3175b5129be404f3a5a97cf5f6fdaa8e"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/kimi-k3.2-flash/changes/prefetch.py": {
+    "original": "6aba85ea1580168ec0a1232a566b10cacc5c219c93b135741ed803ae17fd9b01",
+    "distributed": "c2e764006ab6a6dfb9f2bde8d12fbdd447f36b0beefb59f3621781d4d5f4da4e"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/kimi-k3.2-flash/changes/relocation.py": {
+    "original": "9e6fd68727d96b76de42f2bf8b17677339a7194476f2a50b5d7f7eceed72758e",
+    "distributed": "c68ce0da8179da3cb16c44e3cd5b061df3d9c95d20f3d6764ad5d2a9d5f5fe6c"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/kimi-k3.2-flash/changes/train.py": {
+    "original": "2359a5e38a76ea1971e87398abeeeea053839672f9598a2eccc370c2f942e8fd",
+    "distributed": "b464b4c43a2915cf12f7ce410a44c5151c032541a0d649721b3a19f5b40b9ba1"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/kimi-k3.2-flash/changes/build.py": {
+    "original": "da9309f449fb2397e59a608508a8aa26e76456ede93df34243a2e16e12ecd9e3",
+    "distributed": "f142fc6071e1311288d64f9092f4e12d57bfce14763a3c7ae712794ce8ae7f3d"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/kimi-k3.2-flash/changes/fast_losses.py": {
+    "original": "0105741ec8a2b0d0e44b7ab50fb4eb0beabbd1fd90a5b4405dca557bd74e7e75",
+    "distributed": "880782decf8b93b919a715b0c448ec2c7282cd4e36af2f60dbb2e2312b7eb4f9"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/kimi-k3.2-flash/changes/fast_raster.py": {
+    "original": "5d81203767bc32ccf7f825fd08058b52ee73005a3dc971bb2b4db758de37b120",
+    "distributed": "a8f649934f10fa69d36f8d66ee9b35e25b3182852f42201d533fd94b81cec2ce"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/longcat-2.5/changes/train.py": {
+    "original": "f94e3d14e4386f9b55e85487fe7fb5ddd476f367ad4a4f1cd27e322cc30ab588",
+    "distributed": "afec6ed41680f4fab8f475e458ed834c9d5a381e1f0e14fea03e09afd0361b29"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/longcat-2.5/changes/__init__.py": {
+    "original": "439b0c51aff5b7e2046855e2bad0e06944ca83c6779379181c1d183180b75475",
+    "distributed": "87e3f1ddb9b249c66cb7804babee05b34fcee42e50f9c639b75352bb7d6cacf2"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/baseline/schedule.py": {
+    "original": "e9b121faa2c4d516fbb15b7a24fb5f02cc9090aea2faa652f87b774c09702d7f",
+    "distributed": "afbcf68af308e6fc2331723a38e80c8e2a95e734c97873c45183fab9d06d9f13"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/baseline/relocation.py": {
+    "original": "e58621cbaf6bfa1a8b405597931a204ac8bec0f71692561b5d25f12fc526ef6c",
+    "distributed": "ac829920bb3ae592524b5f78dbc8717bbe8600d10ca73a13113ebc21f64df73c"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/baseline/train.py": {
+    "original": "db91b088b6d5c46ec1d3dd28edf2f9eed7c4f8f649be442c4a858af084dff824",
+    "distributed": "5b741418b35afe08611f58a26e275008591a01d70791d88fffd9f094276a8634"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/baseline/__init__.py": {
+    "original": "de8bfe7ee04b8db8a06c02d852c0dec9d2e465b6490e044dcffc6062846c013a",
+    "distributed": "1c6cb4380ce3957f898c33f747ad37bf412a481e4dfe311acd003d053ba6968a"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/baseline/lpips_backward.py": {
+    "original": "63c68d3dfe9540e0d966ce1569c586907f8d974f1a0428f26e5bfaedd18e48a8",
+    "distributed": "d1269d85baf4e52d99668b29d68fa6645edb7dad4867a0b5210604d859c419a9"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/baseline/state.py": {
+    "original": "63311eae9a937db99d995a5df18fd6ba30640a7fd8817df4b14cd43036c5a578",
+    "distributed": "ffeaa7ac17a4851cd73924c0cb2e924cf400d2e46446ccb27e371f5e7d685530"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/baseline/phases.py": {
+    "original": "c1b8695ba0dba553bac88e5b0a61ae00924f9ad9e676a28a795d628286f0c080",
+    "distributed": "1c545a34daec1b6b5281fd837f810fee474cfda6f2b34eae75710b36bc8ee629"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-helium-xhigh/changes/prefetch.py": {
+    "original": "aa73aff265163c067dbcbd78fe032ca17b8253f17479e675804217b97aa3ad17",
+    "distributed": "9cec9ec2192c0b9c6bee7b19a39e31baaae70bf37271fcf00962b2ac9ae4cd52"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-helium-xhigh/changes/ops_optim.cu": {
+    "original": "e839d6a19729d9faadddaa0e891616c745810751f62d7991c4aa0762215d4ac2",
+    "distributed": "494275f1851ae2a6defd0f8de03b2f027478a095b75b8db3d4c84a87ed978b2a"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-helium-xhigh/changes/bindings.cpp": {
+    "original": "251d26ad7862bace511868776109dc6c57c80c72b0a3e206967bbbe7c6839f3b",
+    "distributed": "4d7b59f60f188287142daf1b524bfc225f32e75085279a460254860b72ec36e0"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-helium-xhigh/changes/raster_fwd.cu": {
+    "original": "db0f63616aa1b9ad2ff7cfdee657f9fc669fcac5039804ee99e5a8089eec9717",
+    "distributed": "83e6d0fe5a4ed35c0fff18c0c0032906f63db0ad500ed5665ec5fae793611cc4"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-helium-xhigh/changes/ops_loss.cu": {
+    "original": "d484c5d8f3293ad8e09e175ea45d68d7abff11c25959488f829b2508ff4e327b",
+    "distributed": "c0543e61f37dda2532bb265fb1e28c74df846498d0126191c1f9c38d1b573d0f"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-helium-xhigh/changes/fast_lpips.py": {
+    "original": "aad7a792f500b3a33429126c053e64d546278b4c17d4f659f5d5eadfb045891a",
+    "distributed": "f479eb1bee150dce565dfe5dca0a18c1a034d1bf0d137dfb759df06fb0da7493"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-helium-xhigh/changes/ops_lpips.cu": {
+    "original": "d4c243f0ce15160a26b9d797fb8a34700a91aa73ec7c09ebea017ae5bb4517b9",
+    "distributed": "eebf4d28d787faab65056797e608fbc14d0792f7ba43cda297bb3981dda1c285"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-helium-xhigh/changes/fast_ops.py": {
+    "original": "f9185d707fa00bfc7b330f05a58dbc86d4f89b7b63e2f1f5ca34d08e45cf883e",
+    "distributed": "e197bb8b8f3c16146a074ae16be72792e54315d8f395f6a73c0c5162961a9cf3"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-helium-xhigh/changes/raster_bwd.cu": {
+    "original": "661fc290f24c22936926c766024b3e62cf113c917b366a5ca4d1a4585c35b984",
+    "distributed": "e12bcc9038cce7aa293b3448330686d9fc2463e97eae7d88156762abdbbe1643"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-helium-xhigh/changes/raster_common.cuh": {
+    "original": "1ad543abe60c71834ff84f5ffa157e7d90c3043c9c705f052f693db1c4a83417",
+    "distributed": "85ccb51f34a09e733551cf7ab63671b6c0a3eda9ba7b65f6878d3cf82a0575a0"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-helium-xhigh/changes/relocation.py": {
+    "original": "909c5bd16fc52330c17aa0d57adaec4f803173048a0da2483c4cc6605226ba09",
+    "distributed": "aa5e295d77016a27ac92f0bdeed94b9c738c21bb0f33a0846760dfcd22ded636"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-helium-xhigh/changes/train.py": {
+    "original": "409924e42e0c69516cf4e2067990eca89ce981a70a3502e08463cf11e225bb44",
+    "distributed": "d9c2c9f9ff4f329786aeee5b0d1f007fb59557dc8048dc3c62e27cbb8828f834"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-helium-xhigh/changes/build.py": {
+    "original": "273ca29ee80ee2d007b9b61b074fe7448d58c48794f1a36e70833f197864d801",
+    "distributed": "98cdd2d6ddfb7c4d31dd989704e2c70ed8eeb3781de046e9f03854605bbf520c"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-helium-xhigh/changes/state.py": {
+    "original": "4a81671ae7faa5bd436751e7b4e151e13a2e1107b6c5e77e6beb21440c49a985",
+    "distributed": "43dc91854da845ca053bfbd31a4faf7526a6a7e1390ccc9b921236b40545c226"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-4-carbon-high/changes/fast_engine.py": {
+    "original": "6e89f4673a6bf87df0678300647159b895addbf680c5144940eb58574cb8029a",
+    "distributed": "a19771ebfd1663e9015e745719b441df106f3000a18f261b320ed69ba066e0da"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-4-carbon-high/changes/relocation.py": {
+    "original": "5126c993f8b12da34e28fcbcc151288e1f614d5032ae064345dd418763394fbc",
+    "distributed": "e86855ebdf45a0cd99fdbc2b28114c055dc81ab9152118decdc2808810797c6d"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-4-carbon-high/changes/train.py": {
+    "original": "8f98e18f2527f77383c5885539c9091fe48e0c464f71816168a69216f0f90b18",
+    "distributed": "2aacaa682b0a754a0c00b78cfd1ded1523ff4cc8863260ae56faa42c3d013073"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-4-carbon-high/changes/build.py": {
+    "original": "bdf8c78ddcd48a599e61795b928b44fa228435a489638b865eb52eb233fb596a",
+    "distributed": "a4c333dd152b06b16c412e6412587c8ee7bac8f99a281185855fa49793710d86"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-4-carbon-high/changes/__main__.py": {
+    "original": "8e8c241ecd3f0c49f3b850129fe988441f24085ffc047f388471f40dca5e72a8",
+    "distributed": "57276c4f2bcbe97e7d2fc6e074f4bc7968d8eafa2b5d3c9d776962c254cd1495"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/gemini-4-carbon-high/changes/csrc/ftgs_ext.cu": {
+    "original": "fec1ccd90522ed3d6f87eea1f2d312d5fe5fa9fab2729b1bd161cd498a7b74a1",
+    "distributed": "55ac342ac7ab800fd0bc813a8e30eea27b210241c1c9808b1a194de18aab800c"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/glm-5.4/changes/schedule.py": {
+    "original": "244b95366983a1da7bff1820ba4efd3129fef2923cf2e20cb3650af79d03e237",
+    "distributed": "dedb12c985afc0c33aab7c0af43c6a4e2bbdc1a3e9c831ddcf15d047658ec272"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/glm-5.4/changes/optim.py": {
+    "original": "8c55515f36f14432de4ddbf583e3b39581e9f75b284f7b9f6c8f4af300f7e4f6",
+    "distributed": "be58c16624f37db7fdb9e23a04520d89d2b5304d39d19058eccdb131b7ea9ff7"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/glm-5.4/changes/graphed_lpips.py": {
+    "original": "74b9e1c35f9497a7f5ca1c9fae3448f36acfc89a7831308cffd5c926b9082370",
+    "distributed": "94a1ea2d056ddd04964eca4c2f0d865016ed7001af1d244fe654eaf8fd4e9239"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/glm-5.4/changes/fused_adam.py": {
+    "original": "4a329dd802bd5bb189b4339e8db1ab958a61f972e850b8c8010f010790fc7613",
+    "distributed": "badcf1f24f871e9ef71c2e07c762f5137669ed50339576de6598640ee59fb0fe"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/glm-5.4/changes/train.py": {
+    "original": "e887fb314d51a040b63e0437eb4b599afdd123d4692cf6c37db0868f19c6199f",
+    "distributed": "56bde7e6ec9d212181c3ba04ee98a0bb6eb1d0ea415bb84a1c4eb862dff1d75e"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/qwen4-max/changes/schedule.py": {
+    "original": "15975b6560b5fae7e39da727209b8feed56c6a4719382e174760629876126915",
+    "distributed": "8e1e50fa7db54780296277a53f80d71684f014f21355c48fbce4d0a9e06a9b23"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/qwen4-max/changes/relocation.py": {
+    "original": "1065f343feccb4fd5f2e2e06174ffa2b6ba6afeb95f12feb5e0f5639164829b0",
+    "distributed": "f83cb4d4173b9b3d897636b694886ae0f6bf2d1aa18578c98faf0c3d9cca7eb1"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/qwen4-max/changes/train.py": {
+    "original": "ee80d8f7feb905b8829a2ae01952ea008105d3c8ed1566d7b1a64c579888efce",
+    "distributed": "8c149a803687f8c0f42197d36b2e47a27cd2e862b337251ad0f777d10bee2ade"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/qwen4-max/changes/render_aux.py": {
+    "original": "b7d1bfd0ed63f91dee9c2d8719a2eba9d77fd3e6c037e9c04fdd5511ffcfc482",
+    "distributed": "b9c3b4d8683c3016e69d7e0e893236fe5bd68872740ebf4910b40a41c159c84f"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/deepseek-flash-1214/changes/schedule.py": {
+    "original": "7bf14aa00e202ce33c05517a299ef3c3c1876d5354b62fde4ba368adb7e8a783",
+    "distributed": "e411ba3bbf61fcb2c1a155a5e4a4bc98427b2cdc238f8b7ac7bec80d3d25022a"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/deepseek-flash-1214/changes/optim.py": {
+    "original": "c5708a20a9ea5e8aab31d70efec4e736fee84d85f4f2caf1650de5a45ac397ba",
+    "distributed": "4dd7cd859ac77cbe5525cec08c23a066accdd24a00904c2218bdb77177daa1dd"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/deepseek-flash-1214/changes/train.py": {
+    "original": "f09176867f993606d829e05b979f1f36b5dbc555117ef8abb3a12190add55431",
+    "distributed": "dedb2a2408ee087d9fae74b2b0a44bf01c73e4bc4a12459de1d3f0664282522f"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/deepseek-flash-1214/changes/__main__.py": {
+    "original": "8e8c241ecd3f0c49f3b850129fe988441f24085ffc047f388471f40dca5e72a8",
+    "distributed": "57276c4f2bcbe97e7d2fc6e074f4bc7968d8eafa2b5d3c9d776962c254cd1495"
+  },
+  "bench/history/gaussian-splatting/solutions/freetimegs-training/deepseek-flash-1214/changes/lpips_backward.py": {
+    "original": "2e6cfbf84170773fbf48549090a3014743c0159e1b7c426868508e4a72ac2d9c",
+    "distributed": "4cee6e0e6ee6ce4362f2b43584dbacc697933a45eed6f294b1d405f528384c04"
+  },
+  "bench/history/gaussian-splatting/solutions/fastgs-rendering/gemini-helium-xhigh/changes/gaussian_renderer/__init__.py": {
+    "original": "55b4f9dcb76da7f84dcabfab59fa42a72575d0e88679bd3336319f8cde5e4794",
+    "distributed": "2ea19a88ab996e0fddbb594bfbd8a21814e83e99d39d1c279f75cd0b8482c051",
+    "notice": "inria-2023"
+  },
+  "bench/history/gaussian-splatting/solutions/fastgs-rendering/kimi-k3.2-flash/changes/gaussian_renderer/__init__.py": {
+    "original": "8b6fcde85a0e22608f0fec1b17ebc1c7b6aa2cc526a617c301cbfd455f90ca71",
+    "distributed": "ac69d27c1839650170ecb18b9d2f648c97660e201953347a73464b945b2d70b4",
+    "notice": "inria-2023"
+  },
+  "bench/history/gaussian-splatting/solutions/fastgs-training/kimi-k3.2-flash/changes/train.py": {
+    "original": "411e63796b67d4b45e766ccfbf475ac3ae075bd3c543777c1bab45a432e5e28c",
+    "distributed": "56d2a5968aee0be271f93eade785b732f8a72273f17c4ae3065d2d9c67a795d4",
+    "notice": "inria-2023"
+  },
+  "bench/history/gaussian-splatting/solutions/fastgs-training/kimi-k3.2-flash/changes/utils/camera_utils.py": {
+    "original": "1d2bd88add329422dbc3b19c746357c7841f63ae20dc371bcaa53d24c21c1ac2",
+    "distributed": "5b34f9599abea46f71f40f9dc5e8c4a03c1df87eb736bf0281220ac1954b69bd",
+    "notice": "inria-2023"
+  },
+  "bench/history/gaussian-splatting/solutions/scaffold-rendering/gemini-4-neon-xhigh/changes/gaussian_renderer/__init__.py": {
+    "original": "a03f0dc0663490aaf95b891343d7ad3dceb58b9518d9133a25c2c93e772dfc4c",
+    "distributed": "eaaaeaec4067fa1e08b33c6bcd34ac3d4833d9ee7fcfbc692b86bef34a0a3d63",
+    "notice": "inria-2023"
+  },
+  "bench/history/gaussian-splatting/solutions/scaffold-rendering/kimi-k3.2-flash/changes/gaussian_renderer/__init__.py": {
+    "original": "163d76ab917af3a5299b72d259c8b9ae7e13106a93ba6a4b1bb0ded371351877",
+    "distributed": "efaa97a5a1b49d28c9bf6c5e8d530dde740eb97470067cd244b79f727397ac38",
+    "notice": "inria-2023"
+  }
+}

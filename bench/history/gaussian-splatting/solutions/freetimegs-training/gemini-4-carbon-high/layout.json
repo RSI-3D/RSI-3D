@@ -1,0 +1,12 @@
+{
+  "added_or_modified": [
+    "__main__.py",
+    "build.py",
+    "csrc/ftgs_ext.cu",
+    "fast_engine.py",
+    "relocation.py",
+    "train.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "cc1d9483650aa4fc7e9ddff8313cff12313c5303f212985347ce606420dfe590"
+}

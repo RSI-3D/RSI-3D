@@ -1,0 +1,10 @@
+{
+  "id": "fastgs-training",
+  "name": "FastGS training",
+  "hours": 3,
+  "metric": "Training speedup",
+  "unit": "x",
+  "test_scenes": 2,
+  "test_edition": "3d-rsi-v3.1",
+  "baseline_source_sha256": "4d476b21d35ca9a4c29466f3c3ce9702477f73e9d5238ca261345a749a8e9049"
+}

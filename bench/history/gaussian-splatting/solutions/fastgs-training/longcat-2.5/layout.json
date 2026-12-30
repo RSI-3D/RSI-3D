@@ -1,0 +1,11 @@
+{
+  "added_or_modified": [
+    "arguments/__init__.py",
+    "gaussian_renderer/__init__.py",
+    "scene/gaussian_model.py",
+    "train.py",
+    "utils/camera_utils.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "1218a5aa81daf3cc4c444c821609b7f41b8abc47625efd8d9b4e726ab4737f9b"
+}

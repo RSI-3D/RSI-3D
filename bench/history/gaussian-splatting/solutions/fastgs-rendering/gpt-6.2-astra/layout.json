@@ -1,0 +1,9 @@
+{
+  "added_or_modified": [
+    "build.py",
+    "gaussian_renderer/__init__.py",
+    "gaussian_renderer/inference.cu"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "dabf80ec6d2d02c0764644f0b4ee50fb026511bc6e9c605bb946d2365fc3c753"
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090f1a">
+<meta name="author" content="RSI-3D Team">
+<meta name="description" content="Research notes on AI agents and 3D vision from the RSI-3D team and community.">
+<title>Blog · RSI-3D</title>
+<link rel="icon" type="image/svg+xml" href="{{icon}}">
+<style>{{style}}</style>
+</head>
+<body>
+{{header}}
+<main>
+  <section id="mast">
+    <div class="wrap hero">
+      <canvas id="pages" aria-hidden="true"></canvas>
+      <div class="title"><h1 data-zh="博客">Blog</h1>
+      <p data-zh="记录三维视觉研究中的实验、方法与开放问题。">Notes on experiments, methods and open questions in 3D vision.</p></div>
+    </div>
+  </section>
+  <section class="wrap" id="index">
+    <div id="entries"></div>
+    <div id="empty" hidden>
+      <div class="rule"><span data-zh="文章">Posts</span></div>
+      <p data-zh="首篇文章将在这里发布。">Our first post will appear here.</p>
+      <a href="index.html#news" data-home="news" data-zh="查看项目动态 →">Read project news →</a>
+    </div>
+  </section>
+  <article class="wrap" id="article" hidden>
+    <a class="back" href="#blog" data-zh="← 全部文章">← All posts</a>
+    <div id="story"></div>
+  </article>
+</main>
+<footer class="wrap">
+  <span>RSI-3D Team</span>
+  <nav><a data-home="bench" href="index.html#bench">RSI-3D Bench ↗</a><a data-home="open-research" href="index.html#open-research" data-zh="开放研究 ↗">Open Research ↗</a></nav>
+</footer>
+<dialog id="zoomAll" aria-label="RSI-3D">
+  <button type="button" aria-label="Close">×</button>
+  <section><img alt=""></section>
+</dialog>
+<script id="blogFigures" type="application/json">{{figures}}</script>
+<script id="posts" type="application/json">{{posts}}</script>
+<script>{{script}}</script>
+</body>
+</html>

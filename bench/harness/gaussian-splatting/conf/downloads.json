@@ -1,0 +1,86 @@
+{
+  "version": "v1",
+  "checkpoint_base": null,
+  "files": {
+    "weights/dl3dv_full.pt": {
+      "size": 1779594216,
+      "sha256": "e5270a7e2ab8ffa8c4739f098edd1455acf6bbe0bb923564be80c71e6a2923ff",
+      "terms": "Adobe Research License",
+      "url": "https://huggingface.co/chenwang/tttLRM/resolve/a47cf60e52dc441ffc5e65b06dbae9b15d081573/dl3dv_full.pt",
+      "origin": "upstream",
+      "tasks": [
+        "tttlrm-inference",
+        "tttlrm-memory"
+      ]
+    },
+    "weights/depth_anything_v2_vits.pth": {
+      "size": 99218434,
+      "sha256": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
+      "terms": "Apache-2.0",
+      "url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small/resolve/03876f8651c73a60fe4c2c48294e09fcb6838fcf/depth_anything_v2_vits.pth",
+      "origin": "upstream",
+      "tasks": [
+        "tttlrm-inference",
+        "tttlrm-memory"
+      ]
+    },
+    "n3dv/coffee_martini.zip": {
+      "size": 1186324684,
+      "sha256": "cbc31291ce143e6f31a00f23a049663a61cc8793af8dab259dbc6e338a676816",
+      "terms": "CC-BY-NC-4.0",
+      "url": "https://github.com/facebookresearch/Neural_3D_Video/releases/download/v1.0/coffee_martini.zip",
+      "origin": "upstream",
+      "tasks": [
+        "freetimegs-training",
+        "omg4-pruning"
+      ]
+    },
+    "n3dv/coffee/gaussians.pt": {
+      "size": 130004901,
+      "sha256": "14b0182408f1e4b72b5be29da5e5025460b838ea57e6e0af139807c6022e270d",
+      "terms": "CC-BY-NC-4.0 inputs / research derivatives",
+      "origin": "checkpoint",
+      "tasks": [
+        "omg4-pruning"
+      ]
+    },
+    "n3dv/coffee/init.pt": {
+      "size": 130004117,
+      "sha256": "a7a9649c36b2d30c36f05dc11f4b01cc8c014aa97eeaf150d4387a0dbd992d5e",
+      "terms": "CC-BY-NC-4.0 inputs / research derivatives",
+      "origin": "checkpoint",
+      "tasks": [
+        "freetimegs-training"
+      ]
+    },
+    "n3dv/cut_roasted_beef.zip": {
+      "size": 1143395383,
+      "sha256": "2f9d3bd8782b96425e8adb506fa4cbdfaab4ab753a8fdaf44b9b2468000b8c4f",
+      "terms": "CC-BY-NC-4.0",
+      "url": "https://github.com/facebookresearch/Neural_3D_Video/releases/download/v1.0/cut_roasted_beef.zip",
+      "origin": "upstream",
+      "tasks": [
+        "freetimegs-training",
+        "omg4-pruning"
+      ]
+    },
+    "n3dv/beef/gaussians.pt": {
+      "size": 130004901,
+      "sha256": "dba88a3b461121fbe10cc04fb971794fdae3580b045d05fc4f9c0577da47031d",
+      "terms": "CC-BY-NC-4.0 inputs / research derivatives",
+      "origin": "checkpoint",
+      "tasks": [
+        "omg4-pruning"
+      ]
+    },
+    "n3dv/beef/init.pt": {
+      "size": 130004117,
+      "sha256": "41f124505052d2aeed2835be799c26a2081b8e6d1fa1cf8740439d01af0d4f43",
+      "terms": "CC-BY-NC-4.0 inputs / research derivatives",
+      "origin": "checkpoint",
+      "tasks": [
+        "freetimegs-training"
+      ]
+    }
+  }
+}

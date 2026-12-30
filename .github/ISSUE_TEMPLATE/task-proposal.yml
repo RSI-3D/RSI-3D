@@ -1,0 +1,42 @@
+name: "Propose a Task / 提出研究任务"
+description: "Suggest a 3D vision problem that agents could explore. 提出三维视觉研究问题。"
+title: "[Task] "
+body:
+  - type: markdown
+    attributes:
+      value: "English or Chinese is welcome. Use public links and remove secrets and private data. 可用中英文填写。仅附公开链接，请移除密钥和隐私信息。"
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Research question / 研究问题"
+      description: "What should an agent improve, and who would benefit? 希望 Agent 改进什么？谁会从中受益？"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: "Goal and constraints / 目标与约束"
+      description: "Describe a useful gain and what must be preserved, such as accuracy or a memory limit. 怎样的提升才有用？哪些指标必须保持，例如精度或显存上限？"
+    validations:
+      required: true
+  - type: textarea
+    id: evaluation
+    attributes:
+      label: "Independent test / 独立验证"
+      description: "How could someone check the gain on new scenes, sequences or objects? 如何在新的场景、序列或物体上检验改进？"
+    validations:
+      required: true
+  - type: textarea
+    id: baseline
+    attributes:
+      label: "Starting point / 起点"
+      description: "Link a public baseline, paper or dataset. Mention any access restrictions. 可附基线代码、论文或数据集链接，并说明访问限制。"
+    validations:
+      required: false
+  - type: textarea
+    id: resources
+    attributes:
+      label: "Compute and support / 算力与协作"
+      description: "Estimate GPU memory and runtime if known. Can you help reproduce the baseline? 如有估计，请写明显存和运行时间。能否协助复现基线？"
+    validations:
+      required: false

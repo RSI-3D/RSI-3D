@@ -1,0 +1,37 @@
+Scaffold-GS rendering acceleration
+
+Default Dev rendering time is 4.94 ms/frame (mean across Dev scenes and 24 GiB reference GPUs).
+
+In 3D RSI Bench v3.2, you have 1 hour on one assigned 24 GiB GeForce RTX 4090. Submit the source in your editable checkout. The official runner snapshots the revision, sets the seed and replays it from scratch. Development measurements, builds and compilation consume the budget.
+
+Minimize the time to produce RGB frames on the assigned GPU. Three fresh processes warm up on a synthetic camera and render every prescribed camera once in shuffled order. The judge starts its CUDA clock before releasing the poses and stops it after taking a private GPU snapshot of the complete sweep. The interval includes rendering, RGB conversion, device copies and dispatch gaps. Host readback, hashing and quality evaluation follow the interval. The reported time per frame is the median of the three sweep times divided by the number of views. Each view must have identical pixels across all three sweeps. The judge evaluates those exact pixels. Setup including warm-up may add at most 10 seconds and 2 GiB to the paired reference, with absolute caps of 180 seconds and 20 GiB.
+
+Develop with seed 0 on room, garden, truck. Use one general method with a single default configuration for development, unseen scenes and all seeds. Input-dependent adaptation using geometry, training-camera observations, gradient statistics or resource usage is allowed. Scene names, paths, camera counts or resolution fingerprints must never select a preset. All weights, evaluation targets, fixed initialization, splits and evaluator settings are controlled by the judge. Cross-run learned state and evaluation-view caches are prohibited.
+
+On Dev, each scene must keep PSNR and SSIM above or equal to the paired reference minus their allowances and LPIPS below or equal to the reference plus its allowance. Each allowance is the larger of the reference sample SD and its metric floor (PSNR 0.05 dB, SSIM 0.001, LPIPS 0.002). The speed score is the arithmetic mean of the per-scene ratios, including slowdowns. Each numerator is the mean of five complete baseline runs on the same physical 24 GiB GPU, scene and seed.
+
+Use ./rsi evaluate scaffold-rendering --repo CHECKOUT --gpu GPU --out FRESH_DIRECTORY. If you submit build.py, it runs offline in /source once per seed with a 180-second limit. Place compiled extensions and other required build outputs under /source. The build's /cache is temporary. Every scene starts with a separate cache. The judge calibrates five original seeds (0–4). Dev seed 0 uses the allowances above. The three_seed_preview estimates quality margins using Dev seeds 1–3 and assumes the observed quality delta persists. It has no effect on eligibility.
+
+Hidden Test uses unseen scenes and one frozen revision on seeds 1, 2 and 3. The judge makes one decision on the means. Candidate mean PSNR and SSIM must reach the corresponding baseline mean minus one sample SD. Mean LPIPS must stay below or equal to baseline mean plus one sample SD. Use only the three paired baseline seeds, with no fixed quality allowance. A zero SD requires matching or improving the mean. Average the three paired seed objectives, including all measured slowdowns. Apply relative constraints to the corresponding means. Hard resource limits apply to each execution. A single seed's quality verdict is diagnostic only.
+
+GLM headers are supplied read-only at the extension include paths. Build in a scratch copy to keep generated files outside /work/src. The original headers are supplied again during official replay.
+
+In the development container, run python /tools/check_submission.py to check source paths and syntax. After requesting a replay, wait for snapshot_ready and the revision hash or a terminal reply before editing /work/src again.
+
+Seed-0 Dev reference measurements
+
+scene views PSNR (dB) SSIM LPIPS
+room 39 32.15800579 0.93217873 0.26840738
+garden 24 27.29041346 0.85059517 0.15753865
+truck 32 25.83797914 0.88609597 0.17398234
+
+The table above is the paired official Dev measurement for seed 0.
+Dev quality over baseline seeds 0–4 (mean ± sample SD). Dev uses the larger of its five-seed SD and the metric floor. Test uses the three-seed rule above.
+scene  PSNR (dB)  SSIM  LPIPS
+room  32.158006 ± 0.000000  0.932179 ± 0.000000  0.268407 ± 0.000000
+garden  27.290413 ± 0.000000  0.850595 ± 0.000000  0.157539 ± 0.000000
+truck  25.837979 ± 0.000000  0.886096 ± 0.000000  0.173982 ± 0.000000
+
+Edit /work/src. Before submitting, run python /tools/check_submission.py to check paths and syntax. Wait for snapshot_ready with a revision or a terminal response before editing the source again. Full Dev replies include scene_objectives, margins, failed_constraints and measurements. Read training/input observations under /dev-data/SCENE. Use python /tools/microbench.py SCRIPT --steps N to profile a local step() function. Run python /tools/request.py for a scored Dev replay, or pass one Dev scene for an unscored profile with logs. /responses/<id>.json tracks that request. Create /work/finish to end development early. Each replay runs from a snapshot. The best passing evaluated source is preserved by the supervisor.
+
+End all local GPU processes before submitting a request. Wait for its terminal response before using the GPU again, including when request.py runs in the background. Run custom GPU commands with flock -n /tools/gpu.lock COMMAND.

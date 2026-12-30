@@ -1,0 +1,10 @@
+{
+  "id": "perf-gs-quality",
+  "name": "PERF-GS quality",
+  "hours": 2,
+  "metric": "PSNR gain",
+  "unit": "dB",
+  "test_scenes": 2,
+  "test_edition": "3d-rsi-v3.2",
+  "baseline_source_sha256": "d310b83cf812804ea3e6e4b37f9dcd75f1a12418df65e945477d5d5a2042d7b0"
+}

@@ -1,0 +1,18 @@
+{
+  "added_or_modified": [
+    "build.py",
+    "gaussian_renderer/__init__.py",
+    "gaussian_renderer/rasterizer.py",
+    "submodules/diff-gaussian-rasterization/cuda_rasterizer/config.h",
+    "submodules/diff-gaussian-rasterization/cuda_rasterizer/forward.cu",
+    "submodules/diff-gaussian-rasterization/cuda_rasterizer/forward.h",
+    "submodules/diff-gaussian-rasterization/cuda_rasterizer/rasterizer.h",
+    "submodules/diff-gaussian-rasterization/cuda_rasterizer/rasterizer_impl.cu",
+    "submodules/diff-gaussian-rasterization/cuda_rasterizer/rasterizer_impl.h",
+    "submodules/diff-gaussian-rasterization/ext.cpp",
+    "submodules/diff-gaussian-rasterization/rasterize_points.cu",
+    "submodules/diff-gaussian-rasterization/rasterize_points.h"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "cad068ae1b89874869a4ae2b0c0517420fc2a47566458905506f944ea7c5a0cc"
+}

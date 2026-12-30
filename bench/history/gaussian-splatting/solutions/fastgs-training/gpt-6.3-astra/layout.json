@@ -1,0 +1,18 @@
+{
+  "added_or_modified": [
+    "blend.cuh",
+    "build.py",
+    "kernels.cu",
+    "model.cuh",
+    "native.py",
+    "project.cuh",
+    "scene/colmap_loader.py",
+    "scene/gaussian_model.py",
+    "scene/jpeg.py",
+    "scene/training_views.py",
+    "sort.cpp",
+    "train.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "fb504b5b0d0ceff93411e3a8f60f3e44d5f63f3c4e1c1a6ed1fe6d5a3a10e724"
+}

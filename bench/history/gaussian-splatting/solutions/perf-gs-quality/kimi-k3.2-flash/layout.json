@@ -1,0 +1,12 @@
+{
+  "added_or_modified": [
+    "shaders/optimizers/adam.slang",
+    "src/trainer/_diag.py",
+    "src/trainer/backend/memory/primitive_io.py",
+    "src/trainer/config/resolve.py",
+    "src/trainer/frontend/app.py",
+    "src/trainer/frontend/settings.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "6af0e9f9c34b69f951401c36d4c4f675957bc276d0620694826252fcc0a42c2c"
+}

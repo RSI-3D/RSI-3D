@@ -1,0 +1,30 @@
+{
+  "id": "tttlrm-inference",
+  "name": "tttLRM inference",
+  "hours": 2,
+  "metric": "Inference speedup",
+  "unit": "x",
+  "test_scenes": 10,
+  "baseline_source_sha256": "a0843672ddfb16c2d917223cb125a0a9d10dddcf164bed9340fd52f0016323eb",
+  "version": "v1",
+  "source": "tttlrm/model.py",
+  "artifacts": [
+    "posed",
+    "ttt-model",
+    "ff-support"
+  ],
+  "dev_seed": 0,
+  "calibration_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "final_seeds": [
+    1,
+    2,
+    3
+  ],
+  "gpu": "1 × GeForce RTX 4090 (24 GiB)"
+}

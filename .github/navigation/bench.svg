@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="32" viewBox="0 0 150 32" role="img" aria-label="RSI-3D Bench">
+  <title>RSI-3D Bench</title>
+  <rect x=".5" y=".5" width="149" height="31" rx="8" fill="#E9F8F3" stroke="#BFE8DB"/>
+  <g transform="translate(8 6)" color="#0E936A"><g fill="currentColor"><rect x="1.5" y="10" width="4.4" height="7.5" rx="1.4"/><rect x="7.8" y="6" width="4.4" height="11.5" rx="1.4"/><rect x="14.1" y="2" width="4.4" height="15.5" rx="1.4"/></g></g>
+  <text x="33" y="20.8" font-family="Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="14" font-weight="600" fill="#07634E">RSI-3D Bench</text>
+  <g transform="translate(128 9)" color="#0E936A"><path d="M7 1.8v10.4m-4.4-4.5L7 12.2l4.4-4.5" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

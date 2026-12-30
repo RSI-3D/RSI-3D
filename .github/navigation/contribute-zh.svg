@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="115" height="32" viewBox="0 0 115 32" role="img" aria-label="参与研究">
+  <title>参与研究</title>
+  <rect x=".5" y=".5" width="114" height="31" rx="8" fill="#E9F8F3" stroke="#BFE8DB"/>
+  <g transform="translate(8 6)" color="#0E936A"><g fill="currentColor"><circle cx="7.5" cy="6" r="4"/><path d="M.7 17q0-5.8 6.8-5.8 6.4 0 6.4 5.8z"/></g><path d="M13.2 8.6h6m-3-3v6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></g>
+  <text x="33" y="20.8" font-family="Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="14" font-weight="600" fill="#07634E">参与研究</text>
+  <g transform="translate(93 9)" color="#0E936A"><path d="M7 1.8v10.4m-4.4-4.5L7 12.2l4.4-4.5" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

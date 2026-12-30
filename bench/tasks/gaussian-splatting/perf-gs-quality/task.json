@@ -1,0 +1,28 @@
+{
+  "id": "perf-gs-quality",
+  "name": "PERF-GS quality",
+  "hours": 2,
+  "metric": "PSNR gain",
+  "unit": "dB",
+  "test_scenes": 2,
+  "baseline_source_sha256": "d310b83cf812804ea3e6e4b37f9dcd75f1a12418df65e945477d5d5a2042d7b0",
+  "version": "v1",
+  "source": "perf-balanced/train",
+  "artifacts": [
+    "static"
+  ],
+  "dev_seed": 0,
+  "calibration_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "final_seeds": [
+    1,
+    2,
+    3
+  ],
+  "gpu": "1 × GeForce RTX 4090 (24 GiB)"
+}

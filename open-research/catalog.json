@@ -1,0 +1,169 @@
+{
+  "contributors": [
+    {"id": "rsi-3d", "name": "RSI-3D Team"}
+  ],
+  "areas": [
+    {
+      "id": "agentic-gs", "title": ["Optimization-Based 3D Reconstruction", "3D 重建（优化式）"], "short": ["Optimization", "优化式重建"], "project": "agentic-gs",
+      "groups": [
+        {
+          "id": "reconstruction", "title": ["Static and Dynamic Scenes", "静态与动态场景"],
+          "cases": [
+            {
+              "id": "real-time-3d", "title": ["Agentic GS Fast", "Agentic GS Fast"], "stage": "results",
+              "summary": ["Reconstruct a scene from calibrated views with a training budget of 0.5, 1 or 10 seconds.", "从已标定的多视角图像重建场景，训练时限可选 0.5 秒、1 秒或 10 秒。"],
+              "detail": ["The 1 s model averaged 0.876 s of fitting and 29.125 dB PSNR across 13 development scenes at seed 0. Timing starts after the inputs are ready.", "在 13 个开发场景上，1 秒版平均拟合时间为 0.876 秒，平均 PSNR 为 29.125 dB。使用种子 0，从输入就绪后开始计时。"],
+              "project": "agentic-gs#final",
+              "credits": [{"id": "rsi-3d", "role": ["Reconstruction algorithm and evaluation", "重建算法与评测"]}]
+            },
+            {
+              "id": "real-time-4d", "title": ["Real-Time 4D", "实时四维重建"], "stage": "open",
+              "summary": ["Can a moving scene be reconstructed in real time without looking ahead?", "只用当前和过去的视频帧，能否实时重建动态场景？"],
+              "detail": ["Measure the delay for each frame and check how well moving details hold up in a new view.", "记录每一帧的延迟，在新视角下检查运动细节。"]
+            },
+            {
+              "id": "pose-free", "title": ["Pose-Free", "无位姿重建"], "stage": "open",
+              "summary": ["How can we recover camera poses and scene geometry from unordered photos?", "如何从无序照片中估计相机位姿并重建场景？"],
+              "detail": ["Shuffle the same photos and compare camera alignment and novel-view quality across runs.", "打乱同一组照片的顺序，比较不同轮次的相机对齐误差与新视角画质。"]
+            },
+            {
+              "id": "sparse-view-3d", "title": ["Sparse-View 3D", "稀疏视角三维重建"], "stage": "open",
+              "summary": ["How much detail can a few calibrated views recover?", "只用少量已标定的视角，能还原多少场景细节？"],
+              "detail": ["Reduce the number of input views and compare the same held-out views, especially around occlusions.", "逐步减少输入视角，在相同的留出视角下比较画质，重点检查遮挡处的细节。"]
+            },
+            {
+              "id": "sparse-view-4d", "title": ["Sparse-View 4D", "稀疏视角四维重建"], "stage": "open",
+              "summary": ["How few cameras can capture fast motion without ghosting?", "减少相机数量后，怎样避免快速运动的物体出现重影？"],
+              "detail": ["Keep one camera for evaluation. Compare moving edges as the number of input cameras drops.", "留出一台相机评测，逐步减少输入相机，比较运动边缘的重影。"]
+            }
+          ]
+        },
+        {
+          "id": "compression-streaming", "title": ["Compression & Streaming", "压缩与传输"],
+          "cases": [
+            {
+              "id": "agentic-gs-light", "title": ["Agentic GS Light", "Agentic GS Light"], "stage": "results",
+              "summary": ["Fit each scene once and export 11 independently decodable files.", "每景训练一次，导出 11 份可独立解码的文件。"],
+              "detail": ["At the 8 MB target, the compressed scenes averaged 7.814 MB and 29.263 dB PSNR across 13 development scenes at seed 0.", "在 8 MB 的目标体积下，13 个开发场景平均占用 7.814 MB，平均 PSNR 为 29.263 dB，种子为 0。"],
+              "project": "agentic-gs#compression",
+              "credits": [{"id": "rsi-3d", "role": ["Scene compression and quality evaluation", "场景压缩与画质评测"]}]
+            },
+            {
+              "id": "progressive-streaming", "title": ["Progressive Streaming", "渐进式传输"], "stage": "open",
+              "summary": ["Which parts of a scene should arrive first on a slow connection?", "带宽有限时，先传输场景的哪些部分最有用？"],
+              "detail": ["Fix the camera path and bandwidth. Measure time to the first usable view and the quality gained with each additional megabyte.", "固定相机路径与带宽，记录首个可用画面的等待时间，以及每多传输 1 MB 带来的画质提升。"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feedforward", "title": ["Feedforward 3D Reconstruction", "3D 重建（前馈式）"], "short": ["Feedforward", "前馈式重建"],
+      "groups": [
+        {
+          "id": "long-sequences", "title": ["Streaming video", "长视频"],
+          "cases": [
+            {
+              "id": "streaming-reconstruction", "title": ["Long-Video Reconstruction", "长视频连续重建"], "stage": "open",
+              "summary": ["How many frames can a 24 GB GPU reconstruct in one pass?", "一张 24 GB 显卡能连续重建多少帧？"],
+              "detail": ["Change how StreamVGGT retains past frames. Keep the weights and resolution fixed. On unseen RGB-D sequences, count consecutive depth maps before memory, depth error or 95th-percentile latency exceeds its limit. Include every input frame.", "改进 StreamVGGT 的缓存策略，固定权重和分辨率。在未见 RGB-D 序列上逐帧输出深度图，比较显存、深度误差和 P95 延迟均达标时的最长连续帧数。跳帧即停止计数。"],
+              "baseline": {"name": "StreamVGGT", "url": "https://github.com/wzzheng/StreamVGGT"}
+            }
+          ]
+        },
+        {
+          "id": "multi-view-inference", "title": ["Multi-view inference", "多视角推理"],
+          "cases": [
+            {
+              "id": "camera-recovery", "title": ["Faster Camera Pose Estimation", "相机位姿估计加速"], "stage": "open",
+              "summary": ["Can we recover camera poses for an entire photo collection faster?", "如何更快地估计上百张照片的相机位姿？"],
+              "detail": ["Reduce redundant attention across similar views in VGGT. Time the whole image set, including view selection. On unseen scenes, require a pose for every image and preserve the baseline relative pose AUC at 30°.", "减少 VGGT 在相似视角间的重复注意力计算。计时包含视角选择，在新场景上为每张照片输出位姿，保持相对位姿 AUC@30° 不低于基线。"],
+              "baseline": {"name": "VGGT", "url": "https://github.com/facebookresearch/vggt"},
+              "example": {"tab": ["Reconstruction", "前馈重建"], "scene": "dl9_37", "label": "DL3DV",
+                "title": ["Faster 3D Reconstruction", "前馈重建加速"],
+                "goal": ["Estimate camera poses from multiple images in less time at the same accuracy.", "在保持精度的前提下，缩短多视角相机位姿估计的时间。"]}
+            },
+            {
+              "id": "novel-view-synthesis", "title": ["Novel Views from Sparse Inputs", "稀疏输入的新视角合成"], "stage": "open",
+              "summary": ["Can two photos produce sharper novel views at the same inference cost?", "只给两张照片，推理时间不变，能否让新视角更清晰？"],
+              "detail": ["Improve how DepthSplat estimates depth near occlusions and places Gaussians. Fix the checkpoint and view pairs. Compare LPIPS on held-out RealEstate10K scenes at the baseline latency, with no drop in PSNR.", "改进 DepthSplat 在遮挡处的深度估计和高斯分布。固定权重和输入视角对，在 RealEstate10K 未见场景上降低 LPIPS，同时保持 PSNR 和推理耗时不劣于基线。"],
+              "baseline": {"name": "DepthSplat", "url": "https://github.com/cvg/depthsplat"}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "understanding", "title": ["3D Understanding", "3D 理解"], "short": ["Understanding", "3D 理解"],
+      "groups": [
+        {
+          "id": "indoor-scenes", "title": ["Indoor scenes", "室内场景"],
+          "cases": [
+            {
+              "id": "language-grounding", "title": ["Repeated Object Queries", "语言引导的三维定位"], "stage": "open",
+              "summary": ["Can one scene encoding serve many object queries?", "找完沙发再找茶几，还要重新编码整间房吗？"],
+              "detail": ["Reuse the scene features in ScanRefer across distinct descriptions. On unseen rooms, time each query sequence from the first scene encoding to the last 3D box. Hold memory fixed and preserve the fraction of boxes with IoU of at least 0.5.", "让 ScanRefer 在不同描述间复用场景特征。换一批房间，从首次编码计时到最后一个三维框输出。固定显存上限，保持 IoU ≥ 0.5 的定位准确率不低于基线，比较整组查询耗时。"],
+              "baseline": {"name": "ScanRefer", "url": "https://github.com/daveredrum/ScanRefer"},
+              "example": {"tab": ["Understanding", "3D 理解"], "scene": "room0", "label": "Room",
+                "title": ["Faster 3D Understanding", "3D 理解加速"],
+                "goal": ["Locate objects in a 3D scene from text descriptions faster without reducing accuracy.", "根据文字描述定位三维物体，在保持准确率的前提下缩短查询时间。"]}
+            },
+            {
+              "id": "instance-segmentation", "title": ["3D Instance Segmentation", "三维实例分割"], "stage": "open",
+              "summary": ["Can a scan separate adjacent chairs without counting one chair twice?", "怎样分开紧挨着的椅子，又不把一把椅子拆成两把？"],
+              "detail": ["Improve mask selection and duplicate removal in Mask3D. Keep the input point cloud and latency budget fixed. Compare instance AP on held-out ScanNet rooms and report merged and split instances separately.", "改进 Mask3D 的掩码筛选与去重。固定输入点云和推理时限，在 ScanNet 未见房间上提升实例分割 AP，分别统计误合并和误拆分。"],
+              "baseline": {"name": "Mask3D", "url": "https://github.com/JonasSchult/Mask3D"}
+            }
+          ]
+        },
+        {
+          "id": "driving", "title": ["Driving scenes", "道路场景"],
+          "cases": [
+            {
+              "id": "lidar-detection", "title": ["Low-Latency LiDAR Detection", "激光雷达目标检测加速"], "stage": "open",
+              "summary": ["Can we cut detection delays in crowded scenes without missing more pedestrians?", "在拥挤路段，怎样降低检测延迟，又不增加行人漏检率？"],
+              "detail": ["Optimize voxelization and box filtering in CenterPoint. Compare per-frame P95 latency on unseen nuScenes drives, including preprocessing and postprocessing. Preserve the nuScenes detection score and pedestrian recall at fixed precision.", "优化 CenterPoint 的体素化和候选框筛选。在 nuScenes 未见路段比较含前后处理的单帧 P95 延迟，保持综合检测分数 NDS 及固定精确率下的行人召回率不低于基线。"],
+              "baseline": {"name": "CenterPoint", "url": "https://github.com/tianweiy/CenterPoint"}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generation", "title": ["3D Generation", "3D 生成"], "short": ["Generation", "3D 生成"],
+      "groups": [
+        {
+          "id": "image-to-shape", "title": ["Image to 3D", "单图生成"],
+          "cases": [
+            {
+              "id": "image-to-mesh", "title": ["Faster Image-to-Mesh Generation", "单图生成网格加速"], "stage": "open",
+              "summary": ["Can we turn a photo into a 3D mesh faster without losing detail?", "单图生成三维网格，怎样提速又保住细节？"],
+              "detail": ["Optimize denoising and surface extraction in Hunyuan3D-2. Render one input image per unseen reference mesh and fix the seeds. Time the full path to an exported mesh. Preserve the valid export rate and surface F-score at a fixed distance threshold.", "优化 Hunyuan3D-2 的去噪与等值面提取。对未见参考网格各渲染一张输入图，固定随机种子，计时至网格导出。有效导出率和固定距离阈值下的表面 F-score 均不低于基线。"],
+              "baseline": {"name": "Hunyuan3D-2", "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2"},
+              "example": {"tab": ["Generation", "3D 生成"], "scene": "truck25", "label": "Truck",
+                "title": ["Faster 3D Generation", "3D 生成加速"],
+                "goal": ["Generate a 3D mesh from a single image in less time while preserving geometric accuracy.", "缩短从单张图像生成三维网格的时间，保持几何精度。"]}
+            }
+          ]
+        },
+        {
+          "id": "asset-delivery", "title": ["Textures and mesh export", "纹理与网格导出"],
+          "cases": [
+            {
+              "id": "texture-seams", "title": ["Texture Seam Reduction", "纹理接缝修复"], "stage": "open",
+              "summary": ["How can we remove visible seams where textures from different views meet?", "如何消除多视角纹理拼接处的色差？"],
+              "detail": ["Improve how Hunyuan3D-Paint blends views during texture baking. Fix the mesh, UV layout, texture resolution and runtime budget. On new assets, reduce color jumps across UV seams while preserving perceptual quality on held-out renders.", "改进 Hunyuan3D-Paint 烘焙纹理时的多视角融合。固定网格、UV 展开、贴图分辨率与耗时预算，在新物体上降低 UV 接缝两侧的色差，用留出视角的 LPIPS 检查是否损失细节。"],
+              "baseline": {"name": "Hunyuan3D-Paint", "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/hy3dgen/texgen/pipelines.py"}
+            },
+            {
+              "id": "lightweight-mesh", "title": ["Lightweight 3D Assets", "轻量化三维资产"], "stage": "open",
+              "summary": ["How many triangles can we remove while keeping thin parts intact?", "模型减面时，怎样保住细小的结构？"],
+              "detail": ["Improve mesh simplification and texture baking in TRELLIS. Start from the same generated assets and fix the texture budget. Minimize the exported triangle count subject to silhouette IoU and LPIPS limits on unseen objects and views.", "改进 TRELLIS 的网格简化和纹理烘焙。使用同一批生成结果，固定贴图体积，在未见物体与视角上满足轮廓 IoU 和 LPIPS 要求，尽量减少导出三角面数。"],
+              "baseline": {"name": "TRELLIS", "url": "https://github.com/microsoft/TRELLIS/blob/main/trellis/utils/postprocessing_utils.py"}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+numpy==2.2.6
+scipy
+tensordict==0.9.1
+torchmetrics==1.8.2
+rerun-sdk==0.27.3
+pycolmap==3.12.6
+msgspec
+opencv-python-headless>=4.11,<5
+imagecodecs
+imageio
+kornia
+tqdm
+pillow
+einops
+jaxtyping
+matplotlib

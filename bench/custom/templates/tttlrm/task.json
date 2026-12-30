@@ -1,0 +1,17 @@
+{
+  "id": "my-tttlrm-speed",
+  "engine": "tttlrm",
+  "device": "cuda",
+  "minutes": 120,
+  "timeout_seconds": 3600,
+  "dev_seed": 0,
+  "replay_seeds": [1, 2, 3],
+  "objective": "speedup",
+  "direction": "max",
+  "constraints": {
+    "delta_psnr": {"min": -0.1},
+    "delta_ssim": {"min": -0.002},
+    "delta_lpips": {"max": 0.002},
+    "peak_GiB": {"max": 23.0}
+  }
+}

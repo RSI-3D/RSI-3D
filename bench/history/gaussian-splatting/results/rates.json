@@ -1,0 +1,17 @@
+{
+  "asof":"2026-12-26",
+  "units":"USD per 1M tokens, uncached input / cache read / output (reasoning included)",
+  "models":[
+    {"name":"GPT-6.2 Astra","url":"https://developers.openai.com/api/docs/models/gpt-6.2-astra","standard":[8,0.4,40],"long":[16,0.8,60]},
+    {"name":"GPT-6.3 Astra","url":"https://developers.openai.com/api/docs/pricing","standard":[8,0.4,40],"long":[16,0.8,60]},
+    {"name":"GPT-6.2 Sol","url":"https://developers.openai.com/api/docs/pricing","standard":[2,0.1,10],"long":[4,0.2,15]},
+    {"name":"Gemini 4 Neon","url":"https://aistudio.google.com/docs/pricing#gemini-4-neon","standard":[3,0.15,15]},
+    {"name":"DS 1214","asof":"2026-12-27","url":"https://api-docs.deepseek.com/quick_start/pricing/","peak":[0.3,0.006,1.2]},
+    {"name":"LongCat 2.5","url":"https://longcat.com/platform/docs/api-pay-as-you-go","standard":[0.30,0.006,1.2]},
+    {"name":"Gemini Helium","url":"https://aistudio.google.com/docs/pricing#gemini-helium","standard":[1.5,0.075,7.5]},
+    {"name":"Kimi K3.2 Flash","asof":"2026-12-27","url":"https://platform.kimi.ai/docs/pricing/chat","standard":[0.30,0.006,1.20]},
+    {"name":"Gemini 4 Carbon","asof":"2026-12-27","url":"https://aistudio.google.com/docs/pricing#gemini-4-carbon","standard":[4,0.20,20]},
+    {"name":"GLM 5.4","asof":"2026-12-27","url":"https://docs.z.ai/guides/overview/pricing","standard":[1.4,0.26,4.4]},
+    {"name":"Qwen4-Max","asof":"2026-12-28","url":"https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-at-a-price-that-scales_603806","standard":[1.5,0.075,4.5]}
+  ]
+}

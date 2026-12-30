@@ -1,0 +1,52 @@
+{
+  "static": [
+    {
+      "path": "static/room, static/garden",
+      "url": "https://storage.googleapis.com/gresearch/refraw360/360_v2.zip",
+      "terms": "https://jonbarron.info/mipnerf360/"
+    },
+    {
+      "path": "static/truck",
+      "url": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/datasets/input/tandt_db.zip",
+      "terms": "https://www.tanksandtemples.org/license/"
+    }
+  ],
+  "posed": [
+    {
+      "path": "posed/<scene ID>",
+      "url": "https://huggingface.co/datasets/DL3DV/DL3DV-Benchmark",
+      "terms": "https://github.com/DL3DV-10K/Dataset/blob/main/License.md",
+      "instructions": "Request access and follow the upstream tttLRM preparation procedure. See bench/docs/gaussian-splatting/DATA.md"
+    }
+  ],
+  "fastgs": [
+    {
+      "path": "fastgs/<scene>/model.ply",
+      "url": "https://github.com/fastgs/FastGS",
+      "instructions": "Build from your scenes with bench/tools/gaussian-splatting/train_fastgs.py or supply compatible checkpoints."
+    }
+  ],
+  "scaffold": [
+    {
+      "path": "scaffold/<scene>",
+      "url": "https://github.com/city-super/Scaffold-GS#training",
+      "instructions": "Train with --eval or supply compatible anchor and MLP checkpoints. See bench/docs/gaussian-splatting/DATA.md."
+    }
+  ],
+  "perceptual": [
+    {
+      "path": "metrics/alexnet-owt-7be5be79.pth",
+      "url": "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth",
+      "sha256": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02",
+      "terms": "https://docs.pytorch.org/vision/stable/models.html",
+      "size": 244408911
+    },
+    {
+      "path": "metrics/vgg16-397923af.pth",
+      "url": "https://download.pytorch.org/models/vgg16-397923af.pth",
+      "sha256": "397923af8e79cdbb6a7127f12361acd7a2f83e06b05044ddf496e83de57a5bf0",
+      "terms": "https://docs.pytorch.org/vision/stable/models.html",
+      "size": 553433881
+    }
+  ]
+}

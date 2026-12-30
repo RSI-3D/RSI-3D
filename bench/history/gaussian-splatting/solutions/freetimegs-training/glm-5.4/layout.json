@@ -1,0 +1,11 @@
+{
+  "added_or_modified": [
+    "fused_adam.py",
+    "graphed_lpips.py",
+    "optim.py",
+    "schedule.py",
+    "train.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "04577ac5833281d8773ed0625bc466cf2742b3012ea6c07a4a4f5fdc132beffd"
+}

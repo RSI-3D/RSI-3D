@@ -1,0 +1,49 @@
+tttLRM inference acceleration
+
+In 3D RSI Bench v3.2, you have 2 hours on one assigned 48 GiB GeForce RTX 4090. Submit the source in your editable checkout. The official runner snapshots the revision, sets the seed and replays it from scratch. Development measurements, builds and compilation consume the budget.
+
+Reconstruct from 16 posed views using the frozen Full checkpoint. Warm-up uses fixed synthetic images, poses and intrinsics. The host starts the clock before releasing real inputs and stops when it has received the complete, sealed FP32 Gaussian buffer. Input loading, reconstruction, synchronization and the transfer to host memory count. Disk persistence, process teardown and judging follow the timed interval. Return floating-point CUDA tensors in the original layout. The host samples NVML from process launch through exit. A separate process verifies quality.
+
+Develop with seed 0 on the fixed 15 DL3DV scenes and their 679 target images. The all row weights scenes equally. Each scene must also stay within 0.30 dB of its own reference PSNR. Use one general method with a single default configuration for development, unseen scenes and all seeds. Input-dependent adaptation using geometry, training-camera observations, gradient statistics or resource usage is allowed. Scene names, paths, camera counts or resolution fingerprints must never select a preset. All weights, evaluation targets, fixed initialization, splits and evaluator settings are controlled by the judge. Cross-run learned state and evaluation-view caches are prohibited.
+
+Dev PSNR and SSIM floors and LPIPS ceilings use the paired reference plus the favorable sign of an allowance. The allowance is the larger of the empirical baseline standard deviation and the metric floor (0.05 dB PSNR, 0.001 SSIM, 0.002 LPIPS). Full Dev replies report signed margins, failed constraints, scene objectives, measurements and the paired baseline. Negative margins below the numerical tolerance identify failures. Take the arithmetic mean of reference / candidate over the objective rows. Every scene ratio must be at least 0.95.
+
+Use ./rsi evaluate tttlrm-inference --repo CHECKOUT --gpu GPU --out FRESH_DIRECTORY. The judge calibrates five original seeds (0–4). Dev seed 0 uses the allowances above. The three_seed_preview estimates quality margins using Dev seeds 1–3 and assumes the observed quality delta persists. It has no effect on eligibility.
+
+Hidden Test uses unseen scenes and one frozen revision on seeds 1, 2 and 3. The judge makes one decision on the means. Candidate mean PSNR and SSIM must reach the corresponding baseline mean minus one sample SD. Mean LPIPS must stay below or equal to baseline mean plus one sample SD. Use only the three paired baseline seeds, with no fixed quality allowance. The quality means first weight scenes equally within a seed. The separate 0.30 dB guard uses each scene's three-seed mean. A zero SD requires matching or improving the mean. Average the three paired seed objectives, including all measured slowdowns. Apply relative constraints to the corresponding means. Hard resource limits apply to each execution. A single seed's quality verdict is diagnostic only.
+
+Keep reconstruction model parameters on the GPU throughout the forward pass. CPU offload must stay within the worker memory budget.
+
+The worker process tree has a 8 GiB cgroup memory limit, no swap and a 512 MiB per-process memlock limit. The host checks sampled aggregate VmLck and VmPin against 512 MiB, reports host and GPU peaks, and limits setup to 180 seconds. Shared pages can make summed RSS exceed the cgroup charge.
+
+In the development container, run python /tools/check_submission.py to check source paths and syntax. After requesting a replay, wait for snapshot_ready and the revision hash or a terminal reply before editing /work/src again.
+
+Seed-0 Dev reference measurements
+
+scene views seconds peak_GiB gaussians psnr ssim lpips
+26fd23358fa11fff0fb3180ef0b65591b486e20dcf753ce4a7aae49a37e370c7 40 5.67356121 17.97070312 3787161 26.33904419 0.80665916 0.18730469
+2991a75d1f0fb2b7a891d424fc2459bb954b61599b52e74a056a7acfb2998b77 46 5.66613463 17.97070312 3787161 21.06212869 0.70227232 0.29420007
+2beaca318994c25409dcbb6d0bdd96c3620f2f18aec44ea3f20edd302f18ca78 46 5.62928127 17.97070312 3787161 23.59129958 0.78399667 0.22742230
+35317e621976e87f0c143e66fc61fb8cddb4ff134304da7a00e32ac1983105b4 48 5.60515389 17.97070312 3787161 22.47173071 0.71846645 0.27622477
+5c3af581028068a3c402c7cbe16ecf9471ddf2897c34ab634b7b1b6cf81aba00 39 5.61536047 17.97070312 3787161 26.89190043 0.88003060 0.14441857
+669c36225b273e22ce08364f166dce910b708d7abd89e58463a15d2790b534d5 50 5.60611224 17.97070312 3787161 21.85807438 0.77482734 0.26005859
+66fd66cbed40a2d11ecd17ae6d6d60cd60d476616864ecdd351fe69e644f30a1 51 5.61191936 17.97070312 3787161 24.09547798 0.85860804 0.24144072
+75fbbe467353cfdeb93bc1872144855576797be83a0c71c51155ee6b355d6d5e 45 5.59816528 17.97070312 3787161 23.69998771 0.79003454 0.22838542
+b5faa2a8ce980030125717352086bf9ec16c5d994bae3b3a732da3eb67cf4fa8 46 5.59887797 17.97070312 3787161 25.14984355 0.77819763 0.29315982
+cc08c0bdc34ddd2867705d0b17a86ec2a9d7c7926ce99070ed1fdc66a812de07 41 5.61711324 17.97070312 3787161 26.85621178 0.86772781 0.16275248
+ceb252f5d4419510655cf9ed7afbf3e8e688825f798d80414c7715dc8ace153a 47 5.61515634 17.97070312 3787161 25.41219115 0.85585316 0.19387882
+d8de66037bd03dd0d39d54f9978bac3318d912e30e22c21e1ada82a98ed48c53 45 5.60214251 17.97070312 3787161 20.73286398 0.65894893 0.34926215
+d904ae2998f775e4cb1dafe542b8df9706195c1983c4b2d5b2b5c71dcc75570a 51 5.77874886 17.97070312 3787161 19.82579721 0.66460059 0.35397518
+ed16328235c610f15405ff08711eaf15d88a0503884f3a9ccb5a0ee69cb4acb5 45 5.61627279 17.97070312 3787161 21.57756157 0.59484950 0.33170573
+f477ffc4b398bed8e0d921f0fba9825ca63f317381c535c84be23be991ae1d7a 39 5.67408555 17.97070312 3787161 25.87109179 0.87592857 0.25142728
+
+The table above is the paired official Dev measurement for seed 0.
+Dev quality over baseline seeds 0–4 (mean ± sample SD). Dev uses the larger of its five-seed SD and the metric floor. Test uses the three-seed rule above.
+scene  PSNR (dB)  SSIM  LPIPS
+all  23.695818 ± 0.000103  0.774074 ± 0.000004  0.253044 ± 0.000029
+
+Edit /work/src. Before submitting, run python /tools/check_submission.py to check paths and syntax. Wait for snapshot_ready with a revision or a terminal response before editing the source again. Full Dev replies include scene_objectives, margins, failed_constraints and measurements. Read training/input observations under /dev-data/SCENE. Use python /tools/microbench.py SCRIPT --steps N to profile a local step() function. Run python /tools/request.py for a scored Dev replay, or pass one Dev scene for an unscored profile with logs. /responses/<id>.json tracks that request. Create /work/finish to end development early. Each replay runs from a snapshot. The best passing evaluated source is preserved by the supervisor.
+
+End all local GPU processes before submitting a request. Wait for its terminal response before using the GPU again, including when request.py runs in the background. Run custom GPU commands with flock -n /tools/gpu.lock COMMAND.
+
+Development hardware update: GPU 3 is an RTX 4090 with 48 GiB. Dev measurements here use the original 24 GiB reference and are provisional. Keep the submission within the 24 GiB target for later testing. The original time budget, quality gates, and seed rules still apply.

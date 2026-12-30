@@ -1,0 +1,10 @@
+{
+  "id": "fastgs-rendering",
+  "name": "FastGS rendering",
+  "hours": 1,
+  "metric": "Rendering speedup",
+  "unit": "x",
+  "test_scenes": 2,
+  "test_edition": "3d-rsi-v3.1",
+  "baseline_source_sha256": "cb0d1ba9c329b8e48cf6e0a38de6eb0508974a7d41c440bc2bef8c84c2f202d2"
+}

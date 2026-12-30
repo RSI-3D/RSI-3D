@@ -1,0 +1,11 @@
+{
+  "added_or_modified": [
+    "src/trainer/config/resolve.py",
+    "src/trainer/frontend/app.py",
+    "src/trainer/frontend/cli.py",
+    "src/trainer/frontend/evaluation/post_training.py",
+    "src/trainer/frontend/settings.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "e8d2b6d061d4f1520235b214370ac17d0489c8bc47b8ee34fdfa03a6d3231110"
+}

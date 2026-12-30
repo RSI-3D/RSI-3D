@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="146" height="32" viewBox="0 0 146 32" role="img" aria-label="Switch to English">
+  <title>Switch to English</title>
+  <rect x=".5" y=".5" width="145" height="31" rx="8" fill="#EBF5FF" stroke="#C4DFFB"/>
+  <g transform="translate(8 6)" color="#2F80D5"><path d="M2 4h9M6.5 2v2M9.5 4Q8.4 11 2 14m2-7q2 4.4 5 6m.8 4.5 4.1-10 4.2 10M11.3 14H17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="33" y="20.8" font-family="Inter,Segoe UI,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="14" font-weight="600" fill="#195A9A"><tspan fill="#195A9A">English</tspan><tspan fill="#8BA8CD">  /  </tspan><tspan fill="#557292">中文</tspan></text>
+</svg>

@@ -1,0 +1,108 @@
+{
+  "weights/lpips-vgg-v0.1.pth": {
+    "size": 7289,
+    "sha256": "a78928a0af1e5f0fcb1f3b9e8f8c3a2a5a3de244d830ad5c1feddc79b8432868",
+    "terms": "PerceptualSimilarity BSD",
+    "url": "https://raw.githubusercontent.com/richzhang/PerceptualSimilarity/master/lpips/weights/v0.1/vgg.pth"
+  },
+  "n3dv/coffee/color_correctors.pt": {
+    "size": 21789,
+    "sha256": "d733c06bcaa5ce0bb605da89d4272434cf28fa5f1fae44e040402e2cce10d384",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/coffee/config.toml": {
+    "size": 1415,
+    "sha256": "2996867fc85ca2101897ca915f378a8845b518667787496d270f271d40145b92",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/coffee/memmap/_tensordict/camera/meta.json": {
+    "size": 13896,
+    "sha256": "cc3cca4669eefa9179dea5f96e240f19271907bb4fcd7ab000a410da0d10b77e",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/coffee/memmap/_tensordict/frame/meta.json": {
+    "size": 20316,
+    "sha256": "02c49e092ea88dd7a5bddf783bd4ea3d8e3bf602acdfb6c9051362579501b80d",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/coffee/memmap/_tensordict/intrinsic.memmap": {
+    "size": 194400,
+    "sha256": "3110d90c80d05c6b69a64cd3209ddba34f63cebda6c9c0da68f18aba3048f1b4",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/coffee/memmap/_tensordict/meta.json": {
+    "size": 536,
+    "sha256": "17d0aa4461755626cfe54b2d6e63a015dd5c2a2c78c4f1350337d4460c50dc57",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/coffee/memmap/_tensordict/path/meta.json": {
+    "size": 107,
+    "sha256": "4f2383e88eccc8282c0e123e3ebc27486f2673022f6d8fad29021a7a394ae5a6",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/coffee/memmap/_tensordict/time.memmap": {
+    "size": 21600,
+    "sha256": "1ef962efca68ac387436b9fd5b839701a10733335cf68b3e0470c4381bd3c741",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/coffee/memmap/_tensordict/w2c.memmap": {
+    "size": 345600,
+    "sha256": "d5acd6436187d9a7bbc6c8c9ca25bdda061accec62cc993e1f73010d0d337f2b",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/coffee/memmap/meta.json": {
+    "size": 63,
+    "sha256": "ee5ce33ac79d3a75e52430e3bd7c8de74cc9934f64223d10172defeb9b995d7e",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/beef/color_correctors.pt": {
+    "size": 24065,
+    "sha256": "3a719a5ec90bb24eb615257b36ab78e8884b1bc472229e2c0f9052a382b90349",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/beef/config.toml": {
+    "size": 1414,
+    "sha256": "ed014d02b1456ca8d39429abfead7f1998f7ad89ef3164110f8a3750b774368f",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/beef/memmap/_tensordict/camera/meta.json": {
+    "size": 15696,
+    "sha256": "228b2c6df9eea1fc90889732e787a5cc58bd33b85f48b0d50bf7f288f954ce30",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/beef/memmap/_tensordict/frame/meta.json": {
+    "size": 22496,
+    "sha256": "d303c3fa3e8ed618c74f1f86b36b56229df7c8f278dd7cf2a89de41f13914562",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/beef/memmap/_tensordict/intrinsic.memmap": {
+    "size": 216000,
+    "sha256": "09999e8e84563ff91be03ad9b371ed52b1503304c9955862b596861c7f8da467",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/beef/memmap/_tensordict/meta.json": {
+    "size": 536,
+    "sha256": "c71e1fb102f3579ca5fa8fd3e8297c6ef1c8f8666828b9036f8ee0bcc5432d82",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/beef/memmap/_tensordict/path/meta.json": {
+    "size": 107,
+    "sha256": "4f2383e88eccc8282c0e123e3ebc27486f2673022f6d8fad29021a7a394ae5a6",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/beef/memmap/_tensordict/time.memmap": {
+    "size": 24000,
+    "sha256": "87597a606be29e4b7c08ad8f0d7d3bc9a926652f81c849b647e0891ff8c4d5d1",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/beef/memmap/_tensordict/w2c.memmap": {
+    "size": 384000,
+    "sha256": "ba14baa5808384bbdb61b7128cb2060949bb1365b1bea1e9f2e8b19a1b5e381a",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  },
+  "n3dv/beef/memmap/meta.json": {
+    "size": 63,
+    "sha256": "ee5ce33ac79d3a75e52430e3bd7c8de74cc9934f64223d10172defeb9b995d7e",
+    "terms": "CC-BY-NC-4.0 inputs / research derivatives"
+  }
+}

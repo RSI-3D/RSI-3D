@@ -1,0 +1,14 @@
+{
+  "group": "reconstruction",
+  "title": ["Project title", "项目标题"],
+  "summary": ["Research question and approach", "研究问题与方法"],
+  "detail": ["Result, scope and who verified it", "实验结果、适用范围和验证方"],
+  "project": "https://example.org/project",
+  "contributors": [
+    {
+      "id": "contributor-id",
+      "name": "Public name",
+      "role": ["Contribution", "具体贡献"]
+    }
+  ]
+}

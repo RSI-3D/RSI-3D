@@ -1,0 +1,11 @@
+{
+  "added_or_modified": [
+    "build.py",
+    "fastgs_infer/infer_binding.cpp",
+    "fastgs_infer/infer_ops.cu",
+    "fastgs_infer/infer_ops.h",
+    "gaussian_renderer/__init__.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "89f6af3d28d6b6d06569e955433a9407a89142b593d7b737453c53d46ded404c"
+}

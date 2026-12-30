@@ -1,0 +1,15 @@
+{
+  "added_or_modified": [
+    "_ftgs_kernels.cu",
+    "_ftgs_rasterizer.cu",
+    "build.py",
+    "fast_kernels.py",
+    "optim.py",
+    "relocation.py",
+    "schedule.py",
+    "state.py",
+    "train.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "3766480b9fd1f551d9cec916009b9f0144330a65e1788d4c1e138bf6009c0390"
+}

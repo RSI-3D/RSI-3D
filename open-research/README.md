@@ -1,0 +1,72 @@
+# Open Research
+
+[RSI-3D](../README.md) · [中文](README.zh-CN.md) · [Contributors](CONTRIBUTORS.md) · [Contribute](../CONTRIBUTING.md)
+
+Each project defines its own experiment. Only official tasks contribute to the [benchmark leaderboard](../bench/README.md#leaderboard).
+
+<a id="results"></a>
+
+## Research Projects
+
+[Community projects](community/README.md) · [Share a project](submissions/README.md)
+
+### [Agentic GS Fast](agentic-gs/README.md#agentic-gs-fast) · RSI-3D Team
+
+The 1 s model averaged 0.876 s of fitting and 29.125 dB PSNR across 13 development scenes at seed 0. Timing starts after the inputs are ready.
+
+### [Agentic GS Light](agentic-gs/README.md#agentic-gs-light) · RSI-3D Team
+
+At the 8 MB target, the compressed scenes averaged 7.814 MB and 29.263 dB PSNR across 13 development scenes at seed 0.
+
+[How Agentic GS developed](agentic-gs/study/README.md) · [Reproduce the results](agentic-gs/README.md#quickstart)
+
+<a id="open-questions"></a>
+
+## Open Problems
+
+These are proposals for future study. Follow a reference link to inspect a possible starting point.
+
+### Optimization-Based 3D Reconstruction
+
+| Topic | Research question | Reference |
+| --- | --- | --- |
+| Real-Time 4D | Can a moving scene be reconstructed in real time without looking ahead? | — |
+| Pose-Free | How can we recover camera poses and scene geometry from unordered photos? | — |
+| Sparse-View 3D | How much detail can a few calibrated views recover? | — |
+| Sparse-View 4D | How few cameras can capture fast motion without ghosting? | — |
+| Progressive Streaming | Which parts of a scene should arrive first on a slow connection? | — |
+
+### Feedforward 3D Reconstruction
+
+| Topic | Research question | Reference |
+| --- | --- | --- |
+| Long-Video Reconstruction | How many frames can a 24 GB GPU reconstruct in one pass? | [StreamVGGT](https://github.com/wzzheng/StreamVGGT) |
+| Faster Camera Pose Estimation | Can we recover camera poses for an entire photo collection faster? | [VGGT](https://github.com/facebookresearch/vggt) |
+| Novel Views from Sparse Inputs | Can two photos produce sharper novel views at the same inference cost? | [DepthSplat](https://github.com/cvg/depthsplat) |
+
+### 3D Understanding
+
+| Topic | Research question | Reference |
+| --- | --- | --- |
+| Repeated Object Queries | Can one scene encoding serve many object queries? | [ScanRefer](https://github.com/daveredrum/ScanRefer) |
+| 3D Instance Segmentation | Can a scan separate adjacent chairs without counting one chair twice? | [Mask3D](https://github.com/JonasSchult/Mask3D) |
+| Low-Latency LiDAR Detection | Can we cut detection delays in crowded scenes without missing more pedestrians? | [CenterPoint](https://github.com/tianweiy/CenterPoint) |
+
+### 3D Generation
+
+| Topic | Research question | Reference |
+| --- | --- | --- |
+| Faster Image-to-Mesh Generation | Can we turn a photo into a 3D mesh faster without losing detail? | [Hunyuan3D-2](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) |
+| Texture Seam Reduction | How can we remove visible seams where textures from different views meet? | [Hunyuan3D-Paint](https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/hy3dgen/texgen/pipelines.py) |
+| Lightweight 3D Assets | How many triangles can we remove while keeping thin parts intact? | [TRELLIS](https://github.com/microsoft/TRELLIS/blob/main/trellis/utils/postprocessing_utils.py) |
+
+[Full proposals and evaluation ideas](catalog.json) · [Propose a task](submissions/task-proposal.md) · [Share a project](submissions/case-study.md)
+
+## Contributors
+
+**RSI-3D Team**
+
+- Agentic GS Fast · Reconstruction algorithm and evaluation
+- Agentic GS Light · Scene compression and quality evaluation
+
+[All credits](CONTRIBUTORS.md) · [How to contribute](../CONTRIBUTING.md)

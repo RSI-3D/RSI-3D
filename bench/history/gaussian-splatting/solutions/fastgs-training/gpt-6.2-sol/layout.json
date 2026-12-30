@@ -1,0 +1,31 @@
+{
+  "added_or_modified": [
+    "build.py",
+    "gaussian_renderer/__init__.py",
+    "scene/cameras.py",
+    "scene/colmap_loader.py",
+    "scene/dataset_readers.py",
+    "scene/gaussian_model.py",
+    "submodules/diff-gaussian-rasterization_fastgs/cuda_rasterizer/auxiliary.h",
+    "submodules/diff-gaussian-rasterization_fastgs/cuda_rasterizer/backward.cu",
+    "submodules/diff-gaussian-rasterization_fastgs/cuda_rasterizer/backward.h",
+    "submodules/diff-gaussian-rasterization_fastgs/cuda_rasterizer/forward.cu",
+    "submodules/diff-gaussian-rasterization_fastgs/cuda_rasterizer/forward.h",
+    "submodules/diff-gaussian-rasterization_fastgs/cuda_rasterizer/raster_math.h",
+    "submodules/diff-gaussian-rasterization_fastgs/cuda_rasterizer/rasterizer.h",
+    "submodules/diff-gaussian-rasterization_fastgs/cuda_rasterizer/rasterizer_impl.cu",
+    "submodules/diff-gaussian-rasterization_fastgs/cuda_rasterizer/rasterizer_impl.h",
+    "submodules/diff-gaussian-rasterization_fastgs/rasterize_points.cu",
+    "train.py",
+    "utils/camera_utils.py",
+    "utils/fast_utils.py",
+    "utils/gaussian_activation.py",
+    "utils/native_rasterizer.py",
+    "utils/optimizer.cu",
+    "utils/photometric.cu",
+    "utils/training_kernels.py",
+    "utils/training_rasterizer.cu"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "c73f1908c816f01e14d32713f7426b6b2eb0ac75344b2dd4d6f6dd675f7cad72"
+}

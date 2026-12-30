@@ -1,0 +1,15 @@
+{
+  "id": "my-agentic-gs-1s",
+  "engine": "python",
+  "device": "cuda",
+  "minutes": 360,
+  "timeout_seconds": 7200,
+  "dev_seed": 0,
+  "replay_seeds": [0],
+  "objective": "score",
+  "direction": "max",
+  "constraints": {
+    "seconds": {"max": 1.0},
+    "stable_rgb": {"min": 1}
+  }
+}

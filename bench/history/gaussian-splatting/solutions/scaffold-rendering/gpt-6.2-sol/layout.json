@@ -1,0 +1,10 @@
+{
+  "added_or_modified": [
+    "build.py",
+    "gaussian_renderer/__init__.py",
+    "gaussian_renderer/fast_inference.py",
+    "gaussian_renderer/fast_raster.cu"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "6822fbdd972cc144cf5eabcbd249d13ea06a7845b746b0c84222d4e2ac90cf48"
+}

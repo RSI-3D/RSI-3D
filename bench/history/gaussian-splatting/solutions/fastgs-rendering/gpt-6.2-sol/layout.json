@@ -1,0 +1,13 @@
+{
+  "added_or_modified": [
+    "build.py",
+    "gaussian_renderer/__init__.py",
+    "gaussian_renderer/_inference.py",
+    "gaussian_renderer/inference.cu",
+    "gaussian_renderer/projection.cuh",
+    "gaussian_renderer/spatial.cuh",
+    "gaussian_renderer/tiling.cuh"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "a7c59f2a4c9c36c7432ca5bf365953d0a99bed877a95fc5fd23a696b54f0a65c"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "scaffold-rendering",
+  "name": "Scaffold rendering",
+  "hours": 1,
+  "metric": "Rendering speedup",
+  "unit": "x",
+  "test_scenes": 2,
+  "baseline_source_sha256": "d6907f8fa2c931b3280b3407731557dfa2b43f85f12127d7a0f6b0c4144dec5d",
+  "version": "v1",
+  "source": "Scaffold-GS",
+  "artifacts": [
+    "static",
+    "scaffold"
+  ],
+  "dev_seed": 0,
+  "calibration_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "final_seeds": [
+    1,
+    2,
+    3
+  ],
+  "gpu": "1 × GeForce RTX 4090 (24 GiB)"
+}

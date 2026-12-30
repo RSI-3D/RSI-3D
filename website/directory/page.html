@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a101c">
+<meta name="author" content="RSI-3D Team">
+<meta name="description" content="Explore community projects, open problems and contributors across reconstruction, understanding and generation.">
+<title>Open Research · RSI-3D</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{{icon}}">
+<style>{{style}}</style>
+</head>
+<body>
+<header>
+ <div class="wrap navbar">
+  <a class="brand" id="home" href="index.html" aria-label="RSI-3D Team">{{mark}}<strong>RSI-3D <span>Team</span></strong></a>
+  <nav>
+   <a id="bench" href="index.html#bench">RSI-3D Bench</a>
+   <a id="studies" href="#projects">Research Projects</a>
+   <a id="problems" href="#problems">Open Problems</a>
+   <a id="authors" href="#contributors">Contributors</a>
+  </nav>
+  <button id="lang" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.3" ry="9.6"/><path d="M2.5 12h19"/></svg><span>中文</span></button>
+ </div>
+ <div class="wrap mast">
+  <canvas id="landscape" aria-hidden="true"></canvas>
+  <div><h1>Open Research</h1><p id="lede"></p></div>
+ </div>
+</header>
+<main class="wrap">
+ <aside>
+  <h2 id="filterTitle"></h2>
+  <nav id="topics" aria-labelledby="filterTitle"></nav>
+  <select id="picker" aria-labelledby="filterTitle"></select>
+  <div id="actions"></div>
+ </aside>
+ <section id="content" aria-labelledby="heading"></section>
+</main>
+<footer class="wrap"><a href="index.html" id="back"></a><a id="guidelines" href="index.html#contribute"></a></footer>
+<script id="registry" type="application/json">{{data}}</script>
+<script>{{script}}</script>
+</body>
+</html>

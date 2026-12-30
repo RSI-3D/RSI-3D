@@ -1,0 +1,4 @@
+!*.memmap
+!n3dv/coffee/color_correctors.pt
+!n3dv/beef/color_correctors.pt
+!weights/lpips-vgg-v0.1.pth

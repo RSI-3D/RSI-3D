@@ -1,0 +1,16 @@
+{
+  "added_or_modified": [
+    "__init__.py",
+    "__main__.py",
+    "build.py",
+    "engine.py",
+    "features.cuh",
+    "fit_ops.cu",
+    "perceptual.py",
+    "sampling.py",
+    "settings.py",
+    "train.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "d42219764518472feff385cd624b42f3cf33d269c874a72b3a0d4e9220df8233"
+}

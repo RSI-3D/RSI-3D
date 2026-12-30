@@ -1,0 +1,1 @@
+[The original license file](https://github.com/Po-Hsun-Su/pytorch-ssim/blob/master/LICENSE.txt) says MIT. The adjacent file provides the standard MIT text and the Evan Su copyright line specified in [the Gaussian Splatting notice](../../fastgs-training/LICENSE_ORIGINAL.md).

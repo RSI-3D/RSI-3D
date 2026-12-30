@@ -1,0 +1,29 @@
+{
+  "id": "fastgs-rendering",
+  "name": "FastGS rendering",
+  "hours": 1,
+  "metric": "Rendering speedup",
+  "unit": "x",
+  "test_scenes": 2,
+  "baseline_source_sha256": "cb0d1ba9c329b8e48cf6e0a38de6eb0508974a7d41c440bc2bef8c84c2f202d2",
+  "version": "v1",
+  "source": "fastgs-render",
+  "artifacts": [
+    "static",
+    "fastgs"
+  ],
+  "dev_seed": 0,
+  "calibration_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "final_seeds": [
+    1,
+    2,
+    3
+  ],
+  "gpu": "1 × GeForce RTX 4090 (24 GiB)"
+}

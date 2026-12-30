@@ -1,0 +1,10 @@
+{
+  "added_or_modified": [
+    "build.py",
+    "gaussian_renderer/__init__.py",
+    "gaussian_renderer/fast_kernels.cu",
+    "gaussian_renderer/fast_py.c"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "0bf6aba8b46d1f0b832a59cfb1beee5cb4612afab05e7df1383c9424474b5f34"
+}

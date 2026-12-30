@@ -1,0 +1,27 @@
+{
+  "0.5s": {
+    "trial": 20007,
+    "upstream_tree_sha256": "ce56ba8f12857222bed66794717cac72d09902e911a3122836231a01c770c872",
+    "name": "Agentic GS Fast"
+  },
+  "1s": {
+    "trial": 20012,
+    "upstream_tree_sha256": "34d48269e160150b2705ee3165dc8937d4436eed37fa49b5a58c8db2c9daee35",
+    "name": "Agentic GS Fast"
+  },
+  "10s": {
+    "trial": 20009,
+    "upstream_tree_sha256": "bb95bfa7100304082ccc015554aac41aaf261d8bbce3178f2535c4255b2bde47",
+    "name": "Agentic GS Fast"
+  },
+  "light": {
+    "name": "Agentic GS Light",
+    "source_id": "S17",
+    "trial": 17,
+    "upstream_tree_sha256": "26adf433026acb42b8ba467f664d3d92f28068ee015b237522eed49576f776a0",
+    "implementation": "Solo17",
+    "mode": "shared",
+    "starting_profile": "1s",
+    "starting_trial": 20012
+  }
+}

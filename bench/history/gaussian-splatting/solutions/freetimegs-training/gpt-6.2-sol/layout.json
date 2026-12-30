@@ -1,0 +1,31 @@
+{
+  "added_or_modified": [
+    "__init__.py",
+    "__main__.py",
+    "appearance.py",
+    "backward_entry.cu",
+    "build.py",
+    "build_ffi.py",
+    "build_raster.py",
+    "camera_colors.py",
+    "color_refine.py",
+    "foreach_adam.py",
+    "forward_entry.cu",
+    "geometry.py",
+    "loss_graph.py",
+    "perceptual.py",
+    "photometric.py",
+    "pyramid.py",
+    "relocation.py",
+    "relocation_cuda.cu",
+    "relocation_kernel.py",
+    "render_explicit.py",
+    "schedule.py",
+    "tile_reduction.cuh",
+    "train.py",
+    "training_raster.py",
+    "view_stream.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "31d0b25828f9164b6b2c4855447265304cca54c45dce011270273baaabad5f5b"
+}

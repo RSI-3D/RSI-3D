@@ -1,0 +1,31 @@
+OMG4 pruning
+
+In 3D RSI Bench v3.1, you have 2 hours on one assigned 24 GiB GeForce RTX 4090. Submit the source in your editable checkout. The official runner snapshots the revision, sets the seed and replays it from scratch. Development measurements, builds and compilation consume the budget.
+
+Start from the frozen source Gaussian and camera color parameters. Compute fresh gradient scores, refine, and export a native recovered Gaussian model. The judge reloads it, counts all Gaussians and measures PSNR, SSIM and LPIPS on 300 cam00 frames. The reference uses 10,000 refinement updates. Hook counts describe PyTorch optimizer calls. The binding limit on every optimizer, including fused updates, is 1.20× the paired host-measured fitting time.
+
+Develop with seed 0 on coffee, beef. Every scene must qualify separately. Use one general method with a single default configuration for development, unseen scenes and all seeds. Input-dependent adaptation using geometry, training-camera observations, gradient statistics or resource usage is allowed. Scene names, paths, camera counts or resolution fingerprints must never select a preset. All weights, evaluation targets, fixed initialization, splits and evaluator settings are controlled by the judge. Cross-run learned state and evaluation-view caches are prohibited.
+
+All PSNR and SSIM floors and LPIPS ceilings use the paired reference plus the favorable sign of an allowance. The allowance is the larger of the empirical baseline standard deviation and the metric floor (0.05 dB PSNR, 0.001 SSIM, 0.002 LPIPS). Full Dev replies report signed margins, failed constraints, scene objectives, measurements and the paired baseline. Negative margins below the numerical tolerance identify failures. Take the arithmetic mean of reference / candidate over the objective rows. Every scene ratio must be at least 0.95. Each scene must finish within 1.20 times its paired baseline latency. Both sides use host monotonic time from launch to successful export, including candidate setup, compilation, fitting and output. Frozen common data staging and independent judging are outside this interval.
+
+Use ./rsi evaluate omg4-pruning --repo CHECKOUT --gpu GPU --out FRESH_DIRECTORY. If you submit build.py, it runs offline in /source once per seed with a 180-second limit. Place compiled extensions and other required build outputs under /source. The build's /cache is temporary. Every scene starts with a separate cache. The measured build time is divided equally among the fit scenes. The judge calibrates both splits with baseline seeds 0–4. Final evaluation replays the same revision on a disjoint test manifest with seeds 1, 2 and 3. Report Dev score, Test score and Test pass rate. Scores require the entire prescribed sweep to qualify.
+
+Local and official fitting mask RGB, intrinsics and extrinsics of excluded cameras. The judge retains the original poses and targets.
+
+In the development container, run python /tools/check_submission.py to check source paths and syntax. After requesting a replay, wait for snapshot_ready and the revision hash or a terminal reply before editing /work/src again.
+
+Seed-0 Dev reference measurements
+
+scene views seconds gaussians psnr ssim lpips
+coffee 300 217.88394620 161481 30.22010869 0.92487349 0.11076118
+beef 300 231.84981246 164288 34.36344685 0.95798266 0.08939159
+
+The table above is the paired official Dev measurement for seed 0.
+Dev quality over baseline seeds 0–4 (mean ± sample SD). Each split uses its own five-seed SD or the metric floor, whichever is larger.
+scene  PSNR (dB)  SSIM  LPIPS
+coffee  30.097065 ± 0.085015  0.923311 ± 0.001355  0.111672 ± 0.000881
+beef  34.317698 ± 0.044439  0.957951 ± 0.000381  0.088855 ± 0.000411
+
+Edit /work/src. Before submitting, run python /tools/check_submission.py to check paths and syntax. Wait for snapshot_ready with a revision or a terminal response before editing the source again. Full Dev replies include scene_objectives, margins, failed_constraints and measurements. Read training/input observations under /dev-data/SCENE. Use python /tools/microbench.py SCRIPT --steps N to profile a local step() function. Run python /tools/request.py for a scored Dev replay, or pass one Dev scene for an unscored profile with logs. /responses/<id>.json tracks that request. Create /work/finish to end development early. Each replay runs from a snapshot. The best passing evaluated source is preserved by the supervisor.
+
+End all local GPU processes before submitting a request. Wait for its terminal response before using the GPU again, including when request.py runs in the background. Run custom GPU commands with flock -n /tools/gpu.lock COMMAND.

@@ -1,0 +1,16 @@
+{
+  "added_or_modified": [
+    "shaders/rasterize/tile_binned/backward_persplat.slang",
+    "shaders/rasterize/tile_binned/sh_backward.slang",
+    "src/trainer/backend/memory/primitive_io.py",
+    "src/trainer/backend/render/backward.py",
+    "src/trainer/config/config.py",
+    "src/trainer/config/resolve.py",
+    "src/trainer/data/ply.py",
+    "src/trainer/frontend/app.py",
+    "src/trainer/frontend/cli.py",
+    "src/trainer/frontend/schedule.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "115448ffcb9bf44c33443414d4ed8331f992d023d24aa8d33bf7c273c388a8f6"
+}

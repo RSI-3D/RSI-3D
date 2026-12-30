@@ -1,0 +1,14 @@
+{
+  "added_or_modified": [
+    "gaussian_renderer/__init__.py",
+    "scene/cameras.py",
+    "scene/colmap_loader.py",
+    "scene/dataset_readers.py",
+    "scene/gaussian_model.py",
+    "train.py",
+    "utils/camera_utils.py",
+    "utils/fast_utils.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "a08b7cdc75fe07c3ece8184491cbcc962b357076025dd00b7e434aa81d304d47"
+}

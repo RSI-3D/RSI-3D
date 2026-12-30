@@ -1,0 +1,10 @@
+{
+  "id": "omg4-pruning",
+  "name": "OMG4 pruning",
+  "hours": 2,
+  "metric": "Gaussian count reduction",
+  "unit": "x",
+  "test_scenes": 2,
+  "test_edition": "3d-rsi-v3.2",
+  "baseline_source_sha256": "4c460aa85a224c257d3d2c84af96f62c708b87d8f719477b6e057833f1293496"
+}

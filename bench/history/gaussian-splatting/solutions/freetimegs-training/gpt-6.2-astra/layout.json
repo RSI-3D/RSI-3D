@@ -1,0 +1,20 @@
+{
+  "added_or_modified": [
+    "build.py",
+    "color_gauge.py",
+    "explicit_fit.py",
+    "fit_kernels.cu",
+    "image_ops.py",
+    "native_fit.py",
+    "pack_rows.cuh",
+    "perceptual.py",
+    "perceptual_kernels.cuh",
+    "pixel_ops.cuh",
+    "prefetch.py",
+    "static_prior.py",
+    "train.py",
+    "training_data.py"
+  ],
+  "inherited_only": [],
+  "submission_sha256": "6e09de1ab747994945185ffc06ad6dbebd6e1342a4d6ac9d7f5abc82514c49b1"
+}

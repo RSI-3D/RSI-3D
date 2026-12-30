@@ -1,0 +1,10 @@
+{
+  "id": "tttlrm-inference",
+  "name": "tttLRM inference",
+  "hours": 2,
+  "metric": "Inference speedup",
+  "unit": "x",
+  "test_scenes": 10,
+  "test_edition": "3d-rsi-v3.1",
+  "baseline_source_sha256": "a0843672ddfb16c2d917223cb125a0a9d10dddcf164bed9340fd52f0016323eb"
+}
