@@ -13,7 +13,7 @@
 | FreeTimeGS and OMG4 pruning | [FreeTimeGS++](bench/docs/gaussian-splatting/notices/freetimegs-training/LICENSE) permits noncommercial research and educational use and requires prominent notices on modified files. The pruning task uses the benchmark implementation. The original OMG4 codec and authors’ checkpoints are excluded. |
 | PERF-GS | Read the [EA license](bench/docs/gaussian-splatting/notices/perf-gs-quality/LICENSE) together with [third-party notices](bench/docs/gaussian-splatting/notices/perf-gs-quality/NOTICE.md). The bundled [NVIDIA STBN sampling data](bench/docs/gaussian-splatting/notices/perf-gs-quality/NVIDIA-STBN/License.txt) carry noncommercial research and evaluation restrictions. |
 | tttLRM inference and memory | Adobe limits the covered [source](bench/docs/gaussian-splatting/notices/tttlrm/LICENSE.md) and [model](bench/docs/gaussian-splatting/notices/tttlrm/checkpoint-card.md) to noncommercial academic research and teaching. |
-| Historical submissions | Use the [task notices](bench/history/gaussian-splatting/solutions/notices/) and [supplementary attribution](#historical-attribution) with the corresponding source. Check the provenance of additions separately before redistribution. |
+| Historical submissions | Use the [task notices](bench/results/gaussian-splatting/solutions/notices/) and [supplementary attribution](#historical-attribution) with the corresponding source. Check the provenance of additions separately before redistribution. |
 
 ## Data, models and media
 
@@ -23,14 +23,14 @@
 
 ## Historical attribution
 
-The six distributed files below now include the Inria attribution restored from their respective baselines. The [notice map](bench/history/gaussian-splatting/notice-map.json) records both the distributed and evaluated digests. [Archive verification](bench/history/gaussian-splatting/docs/SOURCES.md#research-distribution) checks the original source bodies in memory. Keep the applicable licenses and notices with the code when redistributing it.
+The six distributed files below now include the Inria attribution restored from their respective baselines. The [notice map](bench/results/gaussian-splatting/notice-map.json) records both the distributed and evaluated digests. [Archive verification](bench/results/gaussian-splatting/docs/SOURCES.md#research-distribution) checks the original source bodies in memory. Keep the applicable licenses and notices with the code when redistributing it.
 
 | Baseline file | Archived revisions |
 | --- | --- |
-| [FastGS training · train.py](bench/history/gaussian-splatting/solutions/fastgs-training/baseline/train.py) | [Kimi K3.2 Flash](bench/history/gaussian-splatting/solutions/fastgs-training/kimi-k3.2-flash/changes/train.py) |
-| [FastGS training · camera_utils.py](bench/history/gaussian-splatting/solutions/fastgs-training/baseline/utils/camera_utils.py) | [Kimi K3.2 Flash](bench/history/gaussian-splatting/solutions/fastgs-training/kimi-k3.2-flash/changes/utils/camera_utils.py) |
-| [FastGS rendering · gaussian_renderer](bench/history/gaussian-splatting/solutions/fastgs-rendering/baseline/gaussian_renderer/__init__.py) | [Gemini Helium](bench/history/gaussian-splatting/solutions/fastgs-rendering/gemini-helium-xhigh/changes/gaussian_renderer/__init__.py) · [Kimi K3.2 Flash](bench/history/gaussian-splatting/solutions/fastgs-rendering/kimi-k3.2-flash/changes/gaussian_renderer/__init__.py) |
-| [Scaffold-GS rendering · gaussian_renderer](bench/history/gaussian-splatting/solutions/scaffold-rendering/baseline/gaussian_renderer/__init__.py) | [Gemini 4 Neon](bench/history/gaussian-splatting/solutions/scaffold-rendering/gemini-4-neon-xhigh/changes/gaussian_renderer/__init__.py) · [Kimi K3.2 Flash](bench/history/gaussian-splatting/solutions/scaffold-rendering/kimi-k3.2-flash/changes/gaussian_renderer/__init__.py) |
+| [FastGS training · train.py](bench/results/gaussian-splatting/solutions/fastgs-training/baseline/train.py) | [Kimi K3.2 Flash](bench/results/gaussian-splatting/solutions/fastgs-training/kimi-k3.2-flash/changes/train.py) |
+| [FastGS training · camera_utils.py](bench/results/gaussian-splatting/solutions/fastgs-training/baseline/utils/camera_utils.py) | [Kimi K3.2 Flash](bench/results/gaussian-splatting/solutions/fastgs-training/kimi-k3.2-flash/changes/utils/camera_utils.py) |
+| [FastGS rendering · gaussian_renderer](bench/results/gaussian-splatting/solutions/fastgs-rendering/baseline/gaussian_renderer/__init__.py) | [Gemini Helium](bench/results/gaussian-splatting/solutions/fastgs-rendering/gemini-helium-xhigh/changes/gaussian_renderer/__init__.py) · [Kimi K3.2 Flash](bench/results/gaussian-splatting/solutions/fastgs-rendering/kimi-k3.2-flash/changes/gaussian_renderer/__init__.py) |
+| [Scaffold-GS rendering · gaussian_renderer](bench/results/gaussian-splatting/solutions/scaffold-rendering/baseline/gaussian_renderer/__init__.py) | [Gemini 4 Neon](bench/results/gaussian-splatting/solutions/scaffold-rendering/gemini-4-neon-xhigh/changes/gaussian_renderer/__init__.py) · [Kimi K3.2 Flash](bench/results/gaussian-splatting/solutions/scaffold-rendering/kimi-k3.2-flash/changes/gaussian_renderer/__init__.py) |
 
 ```text
 #

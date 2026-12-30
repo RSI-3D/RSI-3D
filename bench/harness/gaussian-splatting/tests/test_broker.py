@@ -40,7 +40,18 @@ class BrokerFlow(unittest.TestCase):
     def test_best_revision_only(self):
         task = "tttlrm-inference"
 
+        calls = []
+
+        def reference(task, gpu, uuid):
+            self.assertEqual(calls, ["calibrate"])
+            calls.append("reference")
+            return "frozen-calibration", "calibrated values"
+
         def editor(task, args, root, uuid, seconds, card):
+            self.assertEqual(calls, ["calibrate", "reference"])
+            self.assertIn("calibrated values", card.read_text())
+            self.assertNotIn("Previous Dev measurements", card.read_text())
+            self.assertIn("1 minute.", card.read_text())
             return [
                 sys.executable,
                 "-B",
@@ -52,6 +63,7 @@ class BrokerFlow(unittest.TestCase):
 
         def judge(args, log, deadline=None):
             if args[0] == "calibrate":
+                calls.append("calibrate")
                 return
             repo = Path(args[args.index("--repo") + 1])
             out = Path(args[args.index("--out") + 1])
@@ -71,6 +83,7 @@ class BrokerFlow(unittest.TestCase):
             else:
                 result = dict(
                     source_sha256=revision,
+                    reference_id="frozen-calibration",
                     eligible=n in (0, 1),
                     score=[1.0, 2.0, None, 10.0][n],
                 )
@@ -90,6 +103,7 @@ class BrokerFlow(unittest.TestCase):
         with (
             tempfile.TemporaryDirectory() as tmp,
             mock.patch.object(broker, "editor", editor),
+            mock.patch.object(broker, "dev_reference", reference),
             mock.patch.object(broker, "judge", judge),
             mock.patch.object(
                 broker,
@@ -108,3 +122,6 @@ class BrokerFlow(unittest.TestCase):
             self.assertEqual(read(dev / "run.json")["requests"], 4)
             self.assertEqual(read(out / "summary.json")["points"], 50.0)
             self.assertTrue(read(out / "summary.json")["complete"])
+            self.assertTrue(read(dev / "work/response.json")["snapshot_ready"])
+            self.assertEqual(read(dev / "run.json")["reference_id"], "frozen-calibration")
+            self.assertEqual(read(dev / "work/DEV_BUDGET.json")["seconds"], 60)

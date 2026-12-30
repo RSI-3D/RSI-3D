@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import assets
 import local_inputs as inputs
 from suite import TASKS
-from track_paths import ROOT, BASELINES, DOCS, H, HISTORY, RESOURCES
+from track_paths import ROOT, BASELINES, DOCS, H, PUBLISHED, RESOURCES
 
 
 class ResearchEdition(unittest.TestCase):
@@ -84,15 +84,15 @@ class ResearchEdition(unittest.TestCase):
             self.assertIn(base + "task.json", content)
 
     def test_notices_preserve_evaluated_source(self):
-        rows = json.loads((HISTORY / "notice-map.json").read_text())
+        rows = json.loads((PUBLISHED / "notice-map.json").read_text())
         restored = 0
         for name, expected in rows.items():
             path = ROOT / name
             data = path.read_bytes()
             if expected.get("notice") == "inria-2023":
-                task, agent, changes, *rel = path.relative_to(HISTORY / "solutions").parts
+                task, agent, changes, *rel = path.relative_to(PUBLISHED / "solutions").parts
                 self.assertEqual(changes, "changes")
-                baseline = (HISTORY / "solutions" / task / "baseline").joinpath(*rel)
+                baseline = (PUBLISHED / "solutions" / task / "baseline").joinpath(*rel)
                 header, body = data.split(b"\n\n", 1)
                 self.assertEqual(
                     header.splitlines(),

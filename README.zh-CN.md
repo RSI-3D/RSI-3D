@@ -40,11 +40,11 @@ AI Agent 能否自主改进三维视觉算法，并让改进在未见场景上�
 <details>
 <summary>查看实验依据</summary>
 
-- [FreeTimeGS](bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/README.md) 的训练步数仅减少 2.7%，在未见场景上训练加速 **13.50 倍**。
-- [FastGS](bench/history/gaussian-splatting/solutions/fastgs-training/gpt-6.3-astra/README.md) 训练加速 **15.18 倍**，PSNR、SSIM 和 LPIPS 的平均值均有改善。
+- [FreeTimeGS](bench/results/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/README.md) 的训练步数仅减少 2.7%，在未见场景上训练加速 **13.50 倍**。
+- [FastGS](bench/results/gaussian-splatting/solutions/fastgs-training/gpt-6.3-astra/README.md) 训练加速 **15.18 倍**，PSNR、SSIM 和 LPIPS 的平均值均有改善。
 - [4 个 Agent](bench/README.zh-CN.md#主要发现) 在五项加速任务中通过全部约束，各自在 54 个场景与种子组合上都实现了至少 2 倍加速。
 
-[逐项证据](bench/history/gaussian-splatting/results/evidence.csv) · [复算代码](bench/history/gaussian-splatting/rsi3d/findings.py)
+[逐项证据](bench/results/gaussian-splatting/data/evidence.csv) · [复算代码](bench/results/gaussian-splatting/rsi3d/findings.py)
 
 </details>
 
@@ -62,7 +62,7 @@ AI Agent 能否自主改进三维视觉算法，并让改进在未见场景上�
 
 横轴为八项任务的 API 成本估算，纵轴为隐藏集等权平均分。默认分保留未通过约束的实测收益，严格计分将相应任务记为零分。
 
-[计分说明](bench/history/gaussian-splatting/docs/PROTOCOL.md#ranking-and-estimated-cost) · [两种排名](bench/history/gaussian-splatting/results/frontier.csv) · [用量与成本](bench/history/gaussian-splatting/results/costs.csv)
+[计分说明](bench/results/gaussian-splatting/docs/PROTOCOL.md#ranking-and-estimated-cost) · [两种排名](bench/results/gaussian-splatting/data/frontier.csv) · [用量与成本](bench/results/gaussian-splatting/data/costs.csv)
 
 </details>
 
@@ -82,7 +82,7 @@ AI Agent 能否自主改进三维视觉算法，并让改进在未见场景上�
 
 </details>
 
-[任务卡](bench/tasks/gaussian-splatting/) · [基线源码](bench/baselines/gaussian-splatting/README.md) · [赛道指南](bench/tracks/gaussian-splatting/README.zh-CN.md)
+[v1 正式任务卡](bench/tasks/gaussian-splatting/) · [基线源码](bench/baselines/gaussian-splatting/README.md) · [赛道指南](bench/tracks/gaussian-splatting/README.zh-CN.md)
 
 ### 排行榜
 
@@ -93,7 +93,7 @@ AI Agent 能否自主改进三维视觉算法，并让改进在未见场景上�
   <img width="100%" src="website/readme/leaderboard-zh.png" alt="隐藏集排行榜，共 11 个 Agent。GPT-6.3 Astra 以 76.53 分居首，随后是 GPT-6.2 Astra 和 Gemini 4 Neon。蓝色标记单项最佳合格成绩，红色表示未通过约束。">
 </picture>
 
-[完整大图](website/readme/leaderboard-zh.png) · [文字版榜单](bench/README.zh-CN.md#排行榜) · [88 份提交](bench/history/gaussian-splatting/solutions/README.md) · [原始成绩](bench/history/gaussian-splatting/results/results.csv)
+[完整大图](website/readme/leaderboard-zh.png) · [文字版榜单](bench/README.zh-CN.md#排行榜) · [88 份提交](bench/results/gaussian-splatting/solutions/README.md) · [原始成绩](bench/results/gaussian-splatting/data/results.csv)
 
 <details>
 <summary>优化轨迹</summary>
@@ -173,7 +173,7 @@ AI Agent 能否自主改进三维视觉算法，并让改进在未见场景上�
 
 </details>
 
-[逐次实验数据](bench/history/gaussian-splatting/results/trajectories.csv) · [还原提交代码](bench/history/gaussian-splatting/README.zh-CN.md#查阅提名源码)
+[逐次实验数据](bench/results/gaussian-splatting/data/trajectories.csv) · [还原提交代码](bench/results/gaussian-splatting/README.zh-CN.md#查阅提名源码)
 
 </details>
 
@@ -186,7 +186,7 @@ AI Agent 能否自主改进三维视觉算法，并让改进在未见场景上�
   <img width="100%" src="website/readme/protocol-zh.png" alt="每个 Agent 独占一张 GPU，每题限时 1 至 6 小时。Agent 自主迭代，冻结最佳合格版本，在未见场景上用三个种子独立复测。">
 </picture>
 
-[完整协议](bench/docs/gaussian-splatting/PROTOCOL.md) · [画质约束](bench/history/gaussian-splatting/docs/PROTOCOL.md#across-seeds)
+[完整协议](bench/docs/gaussian-splatting/PROTOCOL.md) · [画质约束](bench/results/gaussian-splatting/docs/PROTOCOL.md#across-seeds)
 
 <a id="研究案例"></a>
 
@@ -250,7 +250,7 @@ AI Agent 能否自主改进三维视觉算法，并让改进在未见场景上�
 
 ## 快速上手
 
-克隆仓库后，在根目录运行 `./rsi leaderboard` 即可离线查看成绩，无需 GPU。
+在仓库根目录运行 `./rsi card fastgs-training` 预览 **v1** 正式任务卡，或用 `./rsi leaderboard` 复核已发布的成绩。两条命令均无需 GPU。
 
 [运行基准评测](bench/docs/gaussian-splatting/RUN.zh-CN.md) · [自定义科研任务](bench/custom/README.zh-CN.md) · [复现 Agentic GS](open-research/agentic-gs/README.zh-CN.md#快速开始)
 

@@ -10,12 +10,14 @@ import time
 from pathlib import Path
 from statistics import mean
 
+from cards import dev_reference, task_card
 from dev_data import development_env
+from perf_clock import credited_seconds
 from dev_requests import InvalidRequest, consume, next_request, reject, token_usage
 from gpu_lock import exclusive_gpu_lock, gpu_lock_path
 from hardware import require_device
 from runtime import HOME, H, read, sandbox, save
-from track_paths import CARDS_DIR, DOCS, LAUNCHER, ROOT
+from track_paths import LAUNCHER, ROOT
 from submission import checkout, dev_headers, freeze_request
 from suite import CARDS, VERSION, split
 
@@ -32,7 +34,26 @@ def stop(proc):
             proc.wait()
 
 
-def judge(args, log, deadline=None, *, launcher=LAUNCHER):
+def wait_for_judge(proc, deadline, credit_dir=None):
+    if deadline is None:
+        proc.wait()
+        return
+    start = time.monotonic()
+    while proc.poll() is None:
+        now = time.monotonic()
+        # Staging and control fits can straddle the original deadline.
+        credit = min(now - start, credited_seconds(credit_dir, now)) if credit_dir else 0
+        left = deadline + credit - now
+        if left <= 0:
+            raise TimeoutError("Development budget expired during this request")
+        try:
+            proc.wait(timeout=min(left, 0.25) if credit_dir else left)
+            return
+        except subprocess.TimeoutExpired:
+            continue
+
+
+def judge(args, log, deadline=None, *, launcher=LAUNCHER, credit_dir=None):
     # No credential variables flow through to official workers.
     allowed = (
         "HOME",
@@ -58,9 +79,7 @@ def judge(args, log, deadline=None, *, launcher=LAUNCHER):
             start_new_session=True,
         )
         try:
-            p.wait(timeout=max(0, deadline - time.monotonic()) if deadline else None)
-        except subprocess.TimeoutExpired:
-            raise TimeoutError("Development budget expired during this request")
+            wait_for_judge(p, deadline, credit_dir)
         finally:
             stop(p)
     if p.returncode:
@@ -184,7 +203,10 @@ def launch_editor(
                 cmd += ["--effort", a.effort]
             cmd += ["--print"]
         cmd.append(
-            "Read /tools/TASK.md and perform the research task in /work/src. Use the Dev broker for feedback. Submit a full working revision before the budget expires."
+            "Read /tools/TASK.md and /work/DEV_BUDGET.json. Optimize the assigned task in "
+            "/work/src. Use the official Dev tools, check per-scene margins and failed "
+            "constraints, and leave enough time for a full qualifying Dev submission. "
+            "The broker keeps your highest-scoring passing revision."
         )
     box = sandbox(a.gpu, ro, rw, env, "/work", readonly_overlays=overlays)
     if not a.offline and a.agent != "baseline":
@@ -223,21 +245,18 @@ def develop(task, a, root):
     checkout(task, work / "src")
     scenes = split(task, "dev")
     card = root / "TASK.md"
-    card.write_text(
-        (CARDS_DIR / task / "instruction.md").read_text()
-        + "\n\n"
-        + (DOCS / "AGENT.md").read_text()
-        + f"\n\nThis run has {seconds // 60} minutes. The available Dev scenes are "
-        + ", ".join(scenes)
-        + ".\n"
-    )
-    info = run_metadata(task, a, uuid, seconds, card, VERSION)
-    save(root / "run.json", info)
-    cmd, env = editor(task, a, root, uuid, seconds, card)
+    reference_id = reference = None
     if not a.probe:
         judge(
             ["calibrate", "--tasks", task, "--gpu", str(a.gpu)], root / "calibrate.log"
         )
+        reference_id, reference = dev_reference(task, a.gpu, uuid)
+    card.write_text(task_card(task, seconds, reference, probe=a.probe))
+    info = run_metadata(task, a, uuid, seconds, card, VERSION)
+    info["reference_id"] = reference_id
+    save(root / "run.json", info)
+    cmd, env = editor(task, a, root, uuid, seconds, card)
+    credit_perf = task == "perf-gs-quality" and not a.probe
 
     def evaluate(trial, scene, deadline, sha):
         args = [
@@ -254,8 +273,11 @@ def develop(task, a, root):
             args += ["--require-calibrated"]
         if scene:
             args += ["--scene", scene]
-        judge(args, trial / "worker.log", deadline)
+        kwargs = {"credit_dir": trial / "evaluation/seed-0"} if credit_perf else {}
+        judge(args, trial / "worker.log", deadline, **kwargs)
         result = read(trial / "evaluation/result.json")
+        if not a.probe and result.get("reference_id") != reference_id:
+            raise ValueError("Dev reference changed after the agent received its task card")
         return result
 
     return run_session(
@@ -267,6 +289,7 @@ def develop(task, a, root):
         env,
         lambda src, dest: freeze_request(task, src, dest),
         evaluate,
+        credit_perf=credit_perf,
     )
 
 
@@ -295,13 +318,17 @@ def run_metadata(task, a, uuid, seconds, card, version):
     return info
 
 
-def run_session(a, root, info, scenes, cmd, env, freeze, evaluate):
+def run_session(a, root, info, scenes, cmd, env, freeze, evaluate, *, credit_perf=False):
     """Freeze each request, reply with feedback and retain the best full passing source."""
     task = info["task"]
     work = root / "work"
     seconds = info["budget_seconds"]
     start = time.monotonic()
     deadline = start + seconds
+    credited = 0.0
+    budget = dict(start_unix=time.time(), seconds=seconds, prior_seconds=0)
+    budget.update(original_seconds=seconds, deadline_unix=budget["start_unix"] + seconds)
+    save(work / "DEV_BUDGET.json", budget)
     best = None
     index = 0
     agent_log = root / "agent.jsonl"
@@ -338,8 +365,21 @@ def run_session(a, root, info, scenes, cmd, env, freeze, evaluate):
                 try:
                     sha = freeze(work / "src", trial / "frozen")
                     receipt["source_sha256"] = sha
+                    receipt.update(snapshot_ready=True, revision=sha)
                     save(reply, dict(receipt, status="running"))
-                    result = evaluate(trial, scene, deadline, sha)
+                    started = time.monotonic()
+                    try:
+                        result = evaluate(trial, scene, deadline, sha)
+                    finally:
+                        if credit_perf:
+                            now = time.monotonic()
+                            earned = credited_seconds(trial / "evaluation/seed-0", now)
+                            refund = min(now - started, earned)
+                            deadline += refund
+                            credited += refund
+                            receipt["judge_credit_seconds"] = refund
+                            budget["deadline_unix"] += refund
+                            save(work / "DEV_BUDGET.json", budget)
                     if result.get("source_sha256", result.get("revision")) != sha:
                         raise ValueError("Frozen revision mismatch")
                     receipt.update(result)
@@ -372,6 +412,7 @@ def run_session(a, root, info, scenes, cmd, env, freeze, evaluate):
         usage = token_usage(f)
     info.update(
         elapsed_seconds=time.monotonic() - start,
+        judge_credit_seconds=credited,
         exit_code=proc.returncode,
         usage=usage,
         requests=index,

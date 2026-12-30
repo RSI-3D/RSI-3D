@@ -7,6 +7,7 @@ case "${1:-}" in
 RSI-3D · Autonomous research in 3D vision
 
   ./rsi list                      Official benchmark tasks
+  ./rsi card fastgs-training      Preview an official v1 task (add --gpu 0 after calibration)
   ./rsi leaderboard               Reproduce the leaderboard offline
   ./rsi findings                  Recompute the benchmark findings
   ./rsi bench --help              Full benchmark CLI, including development and evaluation

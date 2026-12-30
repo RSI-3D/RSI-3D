@@ -129,7 +129,7 @@ python3 -B bench/tools/gaussian-splatting/convert_dl3dv.py "$HOME/dl3dv"
 
 ### 3. 用已有提交离线回放
 
-可以先用一份[仓库中的推理实现](../history/gaussian-splatting/solutions/tttlrm-inference/gemini-4-carbon-high/README.md)检查整条流程。[离线脚本](templates/tttlrm/replay_submission.sh)把已有实现复制到工作区，提交并读取回执。若首次未满足本地约束，会再提交起始版本。可通过选中版本的哈希确认实际复测的代码。这一步不调用大模型。
+可以先用一份[仓库中的推理实现](../results/gaussian-splatting/solutions/tttlrm-inference/gemini-4-carbon-high/README.md)检查整条流程。[离线脚本](templates/tttlrm/replay_submission.sh)把已有实现复制到工作区，提交并读取回执。若首次未满足本地约束，会再提交起始版本。可通过选中版本的哈希确认实际复测的代码。这一步不调用大模型。
 
 ```bash
 ./rsi checkout tttlrm-inference --from-agent gemini-4-carbon-high --out "$LAB/prior"

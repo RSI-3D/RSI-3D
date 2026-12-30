@@ -74,7 +74,7 @@ def assemble(target, source, repository, *, pages=False):
         HERE / "src", target, ignore=shutil.ignore_patterns(".*", "__pycache__")
     )
     copy_media(source, target)
-    results = ROOT / "bench/history/gaussian-splatting/results"
+    results = ROOT / "bench/results/gaussian-splatting/data"
     for name in (
         "costs",
         "evidence",

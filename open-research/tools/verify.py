@@ -16,7 +16,7 @@ import research_index
 import forms
 
 CASE = ROOT / "open-research/agentic-gs"
-BENCH = ROOT / "bench/history/gaussian-splatting/results"
+BENCH = ROOT / "bench/results/gaussian-splatting/data"
 STUDY = CASE / "study"
 REFERENCE = CASE / "reference"
 

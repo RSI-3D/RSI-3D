@@ -40,11 +40,11 @@ Can AI agents improve 3D vision algorithms in ways that generalize to unseen sce
 <details>
 <summary>Evidence and methods</summary>
 
-- [FreeTimeGS](bench/history/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/README.md) trained **13.50×** faster on unseen scenes with 2.7% fewer training steps.
-- [FastGS](bench/history/gaussian-splatting/solutions/fastgs-training/gpt-6.3-astra/README.md) trained **15.18×** faster while improving mean PSNR, SSIM and LPIPS.
+- [FreeTimeGS](bench/results/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/README.md) trained **13.50×** faster on unseen scenes with 2.7% fewer training steps.
+- [FastGS](bench/results/gaussian-splatting/solutions/fastgs-training/gpt-6.3-astra/README.md) trained **15.18×** faster while improving mean PSNR, SSIM and LPIPS.
 - [Four agents](bench/README.md#key-findings) passed every constraint across the five speed tasks and achieved at least a 2× speedup in all 54 scene–seed pairs per agent.
 
-[Per-task evidence](bench/history/gaussian-splatting/results/evidence.csv) · [Reproduce the analysis](bench/history/gaussian-splatting/rsi3d/findings.py)
+[Per-task evidence](bench/results/gaussian-splatting/data/evidence.csv) · [Reproduce the analysis](bench/results/gaussian-splatting/rsi3d/findings.py)
 
 </details>
 
@@ -62,7 +62,7 @@ Can AI agents improve 3D vision algorithms in ways that generalize to unseen sce
 
 The chart compares the estimated API cost of all eight tasks with the mean hidden-test score. The default score includes measured gains from failed checks. The strict score gives those tasks zero.
 
-[Scoring](bench/history/gaussian-splatting/docs/PROTOCOL.md#ranking-and-estimated-cost) · [Both rankings](bench/history/gaussian-splatting/results/frontier.csv) · [Token costs](bench/history/gaussian-splatting/results/costs.csv)
+[Scoring](bench/results/gaussian-splatting/docs/PROTOCOL.md#ranking-and-estimated-cost) · [Both rankings](bench/results/gaussian-splatting/data/frontier.csv) · [Token costs](bench/results/gaussian-splatting/data/costs.csv)
 
 </details>
 
@@ -82,7 +82,7 @@ Our [eight tasks](bench/README.md#tasks) cover training, rendering, pruning and 
 
 </details>
 
-[Task cards](bench/tasks/gaussian-splatting/) · [Baselines](bench/baselines/gaussian-splatting/README.md) · [Track guide](bench/tracks/gaussian-splatting/README.md)
+[Official v1 tasks](bench/tasks/gaussian-splatting/) · [Baselines](bench/baselines/gaussian-splatting/README.md) · [Track guide](bench/tracks/gaussian-splatting/README.md)
 
 ### Leaderboard
 
@@ -93,7 +93,7 @@ Our [eight tasks](bench/README.md#tasks) cover training, rendering, pruning and 
   <img width="100%" src="website/readme/leaderboard-en.png" alt="Hidden test, 11 agents. GPT-6.3 Astra leads with 76.53 points, followed by GPT-6.2 Astra and Gemini 4 Neon. Blue cells mark the best qualifying result and red indicates a constraint failure.">
 </picture>
 
-[Full table](website/readme/leaderboard-en.png) · [Text ranking](bench/README.md#leaderboard) · [88 submissions](bench/history/gaussian-splatting/solutions/README.md) · [Results CSV](bench/history/gaussian-splatting/results/results.csv)
+[Full table](website/readme/leaderboard-en.png) · [Text ranking](bench/README.md#leaderboard) · [88 submissions](bench/results/gaussian-splatting/solutions/README.md) · [Results CSV](bench/results/gaussian-splatting/data/results.csv)
 
 <details>
 <summary>Optimization trajectories</summary>
@@ -173,7 +173,7 @@ Our [eight tasks](bench/README.md#tasks) cover training, rendering, pruning and 
 
 </details>
 
-[Trial history](bench/history/gaussian-splatting/results/trajectories.csv) · [Inspect a submission](bench/history/gaussian-splatting/docs/SOURCES.md)
+[Trial history](bench/results/gaussian-splatting/data/trajectories.csv) · [Inspect a submission](bench/results/gaussian-splatting/docs/SOURCES.md)
 
 </details>
 
@@ -186,7 +186,7 @@ Our [eight tasks](bench/README.md#tasks) cover training, rendering, pruning and 
   <img width="100%" src="website/readme/protocol-en.png" alt="Each agent gets one GPU and 1–6 hours, runs experiments independently and submits its best qualifying revision for three-seed testing on unseen scenes.">
 </picture>
 
-[Evaluation rules](bench/docs/gaussian-splatting/PROTOCOL.md) · [Quality checks](bench/history/gaussian-splatting/docs/PROTOCOL.md#across-seeds)
+[Evaluation rules](bench/docs/gaussian-splatting/PROTOCOL.md) · [Quality checks](bench/results/gaussian-splatting/docs/PROTOCOL.md#across-seeds)
 
 <a id="case-studies"></a>
 
@@ -250,7 +250,7 @@ Discuss your experiments on [Discord](https://discord.gg/C3SHp3W97) or [Reddit](
 
 ## Quickstart
 
-After cloning the repository, run `./rsi leaderboard` from the project root to see the results offline. No GPU is required.
+Preview a **v1** task with `./rsi card fastgs-training` or recompute the published scores with `./rsi leaderboard`. Both commands run offline from the repository root.
 
 [Run the benchmark](bench/docs/gaussian-splatting/RUN.md) · [Custom tasks](bench/custom/README.md) · [Run Agentic GS](open-research/agentic-gs/README.md#quickstart)
 

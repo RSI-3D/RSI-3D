@@ -164,7 +164,7 @@ def suspect(stats, reference):
     )
 
 
-def checked_fit(folder, scene, launch, reference, stage_s):
+def checked_fit(folder, scene, launch, reference, stage_s, credit_file=None):
     """Fixed policy: retain the first valid run. Recheck with the unmodified trainer."""
     report = dict(policy=POLICY, stage_seconds=stage_s, attempts=[], credit_seconds=0.0)
     path = folder / f"host-{scene}.json"
@@ -175,7 +175,7 @@ def checked_fit(folder, scene, launch, reference, stage_s):
         save(path, report)
         if suspect(stats, reference):
             t0 = time.monotonic()
-            credit = folder / f"clock-credit-{scene}.json"
+            credit = credit_file or folder / f"clock-credit-{scene}.json"
             save(credit, dict(earned=stage_s + report["credit_seconds"], started=t0))
             control = launch(folder / f"control-{scene}-{attempt}", True)
             stats["control"] = control

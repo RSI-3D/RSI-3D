@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "harness" / HERE.name))
 from runtime import digest
-from track_paths import ROOT, BASELINES, CARDS_DIR, DOCS, H, HISTORY, TOOLS
+from track_paths import ROOT, BASELINES, CARDS_DIR, DOCS, H, PUBLISHED, TOOLS
 from submission import checkout, snapshot
 from suite import CARDS
 
@@ -55,7 +55,7 @@ def verify():
     )
     subprocess.run(
         [sys.executable, "-B", "-m", "rsi3d", "verify", "--sources"],
-        cwd=HISTORY,
+        cwd=PUBLISHED,
         check=True,
     )
     subprocess.run(

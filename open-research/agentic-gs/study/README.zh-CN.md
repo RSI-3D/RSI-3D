@@ -6,7 +6,7 @@
 
 ## 1. 从已验证的改进出发
 
-五组实验都从 GPT-6.3 Astra 的 [FastGS 入选方案](../../../bench/history/gaussian-splatting/solutions/fastgs-training/gpt-6.3-astra/README.md)出发。它在基准隐藏场景上的训练加速比为 15.182×。[101 次开发记录](benchmark-dev.csv)和[隐藏复测结果](benchmark.csv)可与 Bench 原始测量逐项核对。在仓库根目录运行以下命令可还原该版本。
+五组实验都从 GPT-6.3 Astra 的 [FastGS 入选方案](../../../bench/results/gaussian-splatting/solutions/fastgs-training/gpt-6.3-astra/README.md)出发。它在基准隐藏场景上的训练加速比为 15.182×。[101 次开发记录](benchmark-dev.csv)和[隐藏复测结果](benchmark.csv)可与 Bench 原始测量逐项核对。在仓库根目录运行以下命令可还原该版本。
 
 ```bash
 ./rsi checkout fastgs-training --from-agent gpt-6.3-astra --out ./candidate

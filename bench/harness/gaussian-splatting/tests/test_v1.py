@@ -1,5 +1,5 @@
+import csv
 import hashlib
-import runpy
 import shutil
 import subprocess
 import sys
@@ -21,10 +21,9 @@ from scene_inputs import static_views
 from submission import checkout, freeze_request
 from suite import CARDS, TASKS, split
 
-from track_paths import HISTORY
+from track_paths import PUBLISHED
 from rsi3d.scoring import evaluate
 
-historical = runpy.run_path(str(HISTORY / "rsi3d/scoring.py"))["evaluate"]
 
 
 class Core(unittest.TestCase):
@@ -78,12 +77,19 @@ class Core(unittest.TestCase):
                 freeze_request(t, d / "src", d / "invalid")
 
     def test_archive_and_full_final_path(self):
-        files = list((HISTORY / "results/paired").glob("*/*.json"))
+        files = list((PUBLISHED / "data/paired").glob("*/*.json"))
         self.assertEqual(len(files), 88)
+        with (PUBLISHED / "data/results.csv").open(encoding="utf-8-sig") as f:
+            scores = list(csv.DictReader(f))
+        with (PUBLISHED / "data/index.csv").open() as f:
+            index = list(csv.DictReader(f))
+        saved = {(r["task"], r["agent"]): v for r, v in zip(index, scores, strict=True)}
         for p in files:
             record = read(p)
-            expected = historical(record)
-            self.assertEqual(evaluate(record), expected)
+            expected = evaluate(record)
+            row = saved[(record["task"], record["agent"])]
+            self.assertAlmostEqual(expected["objective"], float(row["Hidden test mean"]), places=6)
+            self.assertEqual(expected["passed"], bool(int(row["Passed hidden test"])))
             scenes = [f"scene{i}" for i in range(len(record["seeds"][0]["pairs"]))]
             task = record["task"]
             refs = [None]

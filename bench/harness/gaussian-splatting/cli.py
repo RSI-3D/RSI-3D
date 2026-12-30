@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from assets import install, inventory, needed, require_assets
 from runtime import HOME, TORCH, INPUTS
-from track_paths import HISTORY, TOOLS
+from track_paths import PUBLISHED, TOOLS
 from suite import CARDS, EVALUATION_SEEDS, TASKS, VERSION
 
 
@@ -61,6 +61,7 @@ def arguments():
     commands = p.add_subparsers(dest="command", required=True)
     for name, about in [
         ("list", "Show tasks and budgets"),
+        ("card", "Print the agent task card, optionally with existing Dev calibration"),
         ("leaderboard", "Reproduce the archived leaderboard offline"),
         ("findings", "Recompute the archived research comparisons offline"),
         ("verify", "Verify the source release and archived leaderboard on CPU"),
@@ -94,6 +95,9 @@ def arguments():
             )
         else:
             q.add_argument("task", choices=TASKS)
+        if name == "card":
+            q.add_argument("--gpu", type=int, help="include this GPU's cached Dev reference")
+            continue
         if name == "download":
             from downloads import options
 
@@ -132,9 +136,10 @@ def arguments():
         if name in ("evaluate", "calibrate", "run"):
             q.add_argument(
                 "--split",
-                choices=EVALUATION_SEEDS,
+                choices=("replay", "test") if name == "run" else EVALUATION_SEEDS,
                 default="replay" if name == "run" else "dev",
-                help="dev is seed 0, replay uses Dev scenes and seeds 1–3, test needs a private split",
+                help="replay uses Dev scenes with seeds 1–3 (run default), test requires independent inputs"
+                     if name == "run" else "dev uses seed 0, replay uses seeds 1–3 on Dev, test requires independent inputs",
             )
         if name == "calibrate":
             continue
@@ -172,6 +177,17 @@ def workdir(a):
 
 def main():
     a = arguments()
+    if a.command == "card":
+        from cards import dev_reference, task_card
+
+        reference = None
+        if a.gpu is not None:
+            from hardware import require_device
+
+            os.environ["RSI_SPLIT"] = "dev"
+            _, reference = dev_reference(a.task, a.gpu, require_device(a.gpu)["uuid"])
+        print(task_card(a.task, CARDS[a.task]["hours"] * 3600, reference), end="")
+        return
     if a.command == "list":
         for t, c in CARDS.items():
             print(f"{t:24} {c['hours']} h  {c['metric']}")
@@ -179,7 +195,7 @@ def main():
     if a.command in ("leaderboard", "findings"):
         subprocess.run(
             [sys.executable, "-B", "-m", "rsi3d", a.command],
-            cwd=HISTORY,
+            cwd=PUBLISHED,
             check=True,
         )
         return
@@ -233,7 +249,7 @@ def main():
                     a.from_agent,
                     str(a.out.resolve()),
                 ],
-                cwd=HISTORY,
+                cwd=PUBLISHED,
                 check=True,
             )
         else:

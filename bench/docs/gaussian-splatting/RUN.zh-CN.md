@@ -4,6 +4,12 @@
 
 以 FastGS 渲染为例。以下命令均在仓库根目录执行。前三步无需模型账号。只想复核官网成绩时，直接用 [CPU 快速上手](../../tracks/gaussian-splatting/README.zh-CN.md#快速上手)。
 
+### 查看正式任务卡
+
+`./rsi card fastgs-rendering` 可以离线查看 v1 任务说明、通用规则和以往的 Dev 基线结果。正式开发前，评测器会在指定 GPU 上校准原版的种子 0–4，并把种子 0 的配对基线、五种子画质均值和样本标准差写进 `TASK.md`。PERF-GS 还列出各场景的时间上限。这些准备工作不占开发预算。
+
+`./rsi leaderboard` 从[已发布的测量记录](../../results/gaussian-splatting/README.zh-CN.md)复算成绩。归档中的原始提示词仅供核查。
+
 ## 1. 检查环境与输入
 
 按 [GPU 环境说明](ENVIRONMENT.md)准备 x86-64 Linux、空闲的 RTX 4090（24 GiB）、CUDA Toolkit 12.6、Bubblewrap、GNU tar 和 zstd。参阅[分组件许可](RELEASE.zh-CN.md)与[下载指南](DOWNLOAD.zh-CN.md)。本题只需静态数据、渲染检查点和指标网络，无需下载其他任务的视频和模型。
@@ -46,13 +52,16 @@ python3 -B bench/tools/gaussian-splatting/train_fastgs.py --gpu 0
 ./rsi check fastgs-rendering --repo ./my-renderer
 ./rsi smoke fastgs-rendering --repo ./my-renderer --scene truck --gpu 0
 ./rsi calibrate --tasks fastgs-rendering --gpu 0
+./rsi card fastgs-rendering --gpu 0
 ./rsi evaluate fastgs-rendering --repo ./my-renderer --split dev --gpu 0
 ./rsi evaluate fastgs-rendering --repo ./my-renderer --split replay --gpu 0
 ```
 
-Dev 使用种子 0。Replay 在开发场景上复测种子 1、2、3。Test 需要[独立的本地测试集](DATA.md#running-a-private-test)。更换检查点或显卡后要重新校准。原始隐藏场景保持私有，官网成绩可通过[归档测量记录](../../history/gaussian-splatting/README.zh-CN.md)复核。
+Dev 使用种子 0。Replay 在开发场景上复测种子 1、2、3。Test 需要[独立的本地测试集](DATA.md#running-a-private-test)。更换检查点或显卡后要重新校准。原始隐藏场景保持私有，官网成绩可通过[归档测量记录](../../results/gaussian-splatting/README.zh-CN.md)复核。
 
 ## 4. 启动编程 Agent
+
+启动时自动完成或复用本机校准。默认的 `--split replay` 在开发场景上复测，适合本地验证。要测未见场景，请先准备[独立测试集](DATA.md#running-a-private-test)，再改用 `--split test`。
 
 这一步会调用真实模型，可能产生费用。请按 [Agent 接入指南](AGENTS.md)设置模型名和凭据，密钥保存在仓库外。
 

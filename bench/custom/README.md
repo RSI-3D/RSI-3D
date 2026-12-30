@@ -129,7 +129,7 @@ python3 -B bench/tools/gaussian-splatting/convert_dl3dv.py "$HOME/dl3dv"
 
 ### 3. Try a recorded solution without an API key
 
-This optional check copies a [published inference implementation](../history/gaussian-splatting/solutions/tttlrm-inference/gemini-4-carbon-high/README.md) into the editor workspace. The [offline script](templates/tttlrm/replay_submission.sh) submits it, reads the receipt and resubmits the initial code if the first attempt misses a local constraint. Check the selected hash to see which version ran. No model is called.
+This optional check copies a [published inference implementation](../results/gaussian-splatting/solutions/tttlrm-inference/gemini-4-carbon-high/README.md) into the editor workspace. The [offline script](templates/tttlrm/replay_submission.sh) submits it, reads the receipt and resubmits the initial code if the first attempt misses a local constraint. Check the selected hash to see which version ran. No model is called.
 
 ```bash
 ./rsi checkout tttlrm-inference --from-agent gemini-4-carbon-high --out "$LAB/prior"

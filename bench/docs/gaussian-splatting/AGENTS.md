@@ -55,18 +55,19 @@ The entry point is a single shell script run by Bash inside /work. The script ca
 | /baseline | Read | Supplied method and protected files |
 | /dev-data | Read | Training images, filtered COLMAP tracks, masked video or posed input views |
 | /checkpoints | Read when present | Fixed scene or model checkpoints |
-| /tools/TASK.md | Read | Prompt for this run |
+| /tools/TASK.md | Read | Task, rules and local Dev baseline tables |
+| /work/DEV_BUDGET.json | Read | Start, deadline and budget in seconds |
 | /tools/check_submission.py | Run | Fast file and syntax validation |
 | /tools/request.py | Run | One synchronous diagnostic or full Dev request |
 | /responses | Read | JSON receipts, indexed by request ID |
 | /cache | Read and write | Local scratch and extension cache |
 
-The broker freezes source when it accepts a request. Wait for the response before editing. A full receipt includes the revision, paired baselines, measurements, signed margins, objective by scene and remaining time. Release any profiling processes before submitting. Compilation, experimentation and request latency count against the budget. Calibration precedes the clock.
+The broker freezes each accepted request. Wait for the source hash and `snapshot_ready` or a terminal reply before editing again. Wait for completion before using the GPU. Each scored reply includes `paired_baseline`, `measurements`, `scene_objectives`, `margins` and structured `failed_constraints`. The `performance` summary and `three_seed_preview` are diagnostic only. See [the protocol](PROTOCOL.md#what-the-agent-sees).
 
 ## Outputs
 
 An experiment records run.json, agent.jsonl, TASK.md, trials/, responses/ and, when eligible, best.json and nomination/. The highest qualifying full Dev score wins, with the earlier revision winning ties. A task that never qualifies returns an error. The batch command continues with other tasks.
 
-The `run` command performs independent final evaluation of the frozen nomination. Read TASK/dev, TASK/final/result.json and the batch summary.json. A batch score requires a result for every requested task. A failed quality gate may still have a measured objective. Execution failures have none. Usage is summed from supported structured events when supplied by the client. Missing usage is recorded as unreported.
+The `run` command evaluates the frozen nomination on Dev scenes by default. Pass `--split test` with independent inputs for an unseen-scene evaluation. Read TASK/dev, TASK/final/result.json and the batch summary.json. A batch score requires a result for every requested task. A failed quality gate may still have a measured objective. Execution failures have none. Usage is summed from supported structured events when supplied by the client. Missing usage is recorded as unreported.
 
 To resume evaluation after a technical failure, run `./rsi evaluate TASK --repo PATH/TO/nomination --split replay --gpu 0` with a fresh output directory. Completed calibration measurements are reused. A new development invocation creates a fresh experiment.

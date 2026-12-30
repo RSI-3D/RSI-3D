@@ -14,6 +14,7 @@ from statistics import mean, stdev
 from assets import identity
 from baseline_stats import statistics_for
 from cpu_plan import timed_cores
+from feedback import effect, projected_quality
 from measure import measure, stage
 from runtime import HOME, STATIC, H, assigned_gpu, digest, read, save
 from track_paths import ROOT
@@ -103,6 +104,8 @@ def per_seed(task, source, path, gpu, uuid, seed, scenes, which, ref=None, keep=
                 scenes,
                 ref,
                 paired=which != "dev",
+                # Preserve judge-owned credits when the temporary worker tree is removed.
+                credit_dir=path if task == "perf-gs-quality" and which == "dev" else None,
             )
             if task in (
                 "fastgs-training",
@@ -240,6 +243,18 @@ def assemble(task, which, scenes, records, runs, stats, diagnostic=False):
                 for k, x in m.items()
                 if x < -1e-12
             ]
+            result["paired_baseline"] = {s: br[s] for s in scenes}
+            result["failed_constraints"] = [
+                dict(scene=s, metric=k, margin=x)
+                for s, margins in result["margins"].items()
+                for k, x in margins.items()
+                if x < -1e-12
+            ]
+            if not diagnostic:
+                result["three_seed_preview"] = projected_quality(task, run["rows"], records, scenes)
+                result["performance"] = effect(
+                    task, run["revision"], result["passed"], result["score"], [ref]
+                )
             return result
         one = []
         for i, cand in enumerate(run["rows"], 1):

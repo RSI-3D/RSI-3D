@@ -52,7 +52,7 @@ def stage(task, src, folder, gpu, uuid, seed):
     return tree, sha, build_s
 
 
-def measure(task, tree, out, gpu, uuid, seed, scenes, reference=None, paired=False):
+def measure(task, tree, out, gpu, uuid, seed, scenes, reference=None, paired=False, *, credit_dir=None):
     out.mkdir()
     args = (tree, out, gpu, uuid, seed, scenes)
     if task == "fastgs-training":
@@ -66,7 +66,7 @@ def measure(task, tree, out, gpu, uuid, seed, scenes, reference=None, paired=Fal
     elif task == "perf-gs-quality":
         from static_eval import perf
 
-        rows = perf(*args, reference, median=paired)
+        rows = perf(*args, reference, median=paired, credit_dir=credit_dir)
     elif task.endswith("-rendering"):
         from static_eval import rendering
 

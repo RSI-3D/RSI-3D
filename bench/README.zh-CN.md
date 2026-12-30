@@ -20,13 +20,13 @@
   <img alt="11 个 Agent 的八题 API 估算成本与隐藏集综合得分。帕累托前沿依次经过 LongCat 2.5、DeepSeek 1214、Gemini Helium、Gemini 4 Neon 和 GPT-6.3 Astra。" src="docs/gaussian-splatting/figures/cost-zh.svg" width="100%">
 </picture>
 
-连线上的每个 Agent 都超过了所有成本更低的方案。成本按八题[已记录的 API 用量](history/gaussian-splatting/results/costs.csv)估算，不含 GPU、搜索、订阅和复测费用。[图表数据](history/gaussian-splatting/results/frontier.csv) · [计算方法](history/gaussian-splatting/docs/PROTOCOL.md#ranking-and-estimated-cost)
+连线上的每个 Agent 都超过了所有成本更低的方案。成本按八题[已记录的 API 用量](results/gaussian-splatting/data/costs.csv)估算，不含 GPU、搜索、订阅和复测费用。[图表数据](results/gaussian-splatting/data/frontier.csv) · [计算方法](results/gaussian-splatting/docs/PROTOCOL.md#ranking-and-estimated-cost)
 
 ## 主要发现
 
-- **Agent 能重新设计计算过程。** 面对同一个 tttLRM，GPT-6.3 Astra 为了加速推理会[复用相同查询](history/gaussian-splatting/solutions/tttlrm-inference/gpt-6.3-astra/README.md)，为了节省显存则会[压缩权重并分块解码](history/gaussian-splatting/solutions/tttlrm-memory/gpt-6.3-astra/README.md)。
-- **速度与画质可以同时提升。** 55 份加速提交中，有 8 份通过约束，每个种子的平均加速比都达到 2 倍以上，PSNR、SSIM 和 LPIPS 的总体均值也都改善了。[查看分析](history/gaussian-splatting/rsi3d/findings.py)
-- **算法改进可以跨场景泛化。** 在五项加速任务上，有 4 个 Agent 通过了全部约束，且各自在 54 个隐藏场景与种子组合中都实现了至少 **2 倍加速**。[查看逐项数据](history/gaussian-splatting/results/evidence.csv)
+- **Agent 能重新设计计算过程。** 面对同一个 tttLRM，GPT-6.3 Astra 为了加速推理会[复用相同查询](results/gaussian-splatting/solutions/tttlrm-inference/gpt-6.3-astra/README.md)，为了节省显存则会[压缩权重并分块解码](results/gaussian-splatting/solutions/tttlrm-memory/gpt-6.3-astra/README.md)。
+- **速度与画质可以同时提升。** 55 份加速提交中，有 8 份通过约束，每个种子的平均加速比都达到 2 倍以上，PSNR、SSIM 和 LPIPS 的总体均值也都改善了。[查看分析](results/gaussian-splatting/rsi3d/findings.py)
+- **算法改进可以跨场景泛化。** 在五项加速任务上，有 4 个 Agent 通过了全部约束，且各自在 54 个隐藏场景与种子组合中都实现了至少 **2 倍加速**。[查看逐项数据](results/gaussian-splatting/data/evidence.csv)
 
 自主改进算法是递归自我改进（RSI）所需的一项能力。本轮实验中，编程 Agent 自身的模型权重保持不变。
 
@@ -36,24 +36,26 @@
 
 ### 任务
 
+新实验统一使用 [v1 正式任务卡](tasks/gaussian-splatting/)。`./rsi run` 会在开发计时前完成本机校准，并把基线数据写进 Agent 的任务卡。复核官网成绩请运行 `./rsi leaderboard`。
+
 Agent 在开发场景上修改代码并反复实验。我们冻结每个 Agent 的最佳合格版本，在未见场景上用三个种子复测。点击任务名查看任务卡，点击成绩查看隐藏集上通过约束的最佳方案。
 
 | 任务与预算 | 优化目标 | 最佳成绩 |
 | --- | --- | ---: |
-| [FastGS 训练](tasks/gaussian-splatting/fastgs-training/instruction.md) · 3&nbsp;h · [源码](baselines/gaussian-splatting/fastgs-train) | 加速静态场景训练 | [15.182×](history/gaussian-splatting/solutions/fastgs-training/gpt-6.3-astra/README.md) |
-| [FreeTimeGS 训练](tasks/gaussian-splatting/freetimegs-training/instruction.md) · 6&nbsp;h · [源码](baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/train) | 加速动态场景训练 | [13.502×](history/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/README.md) |
-| [PERF-GS 画质](tasks/gaussian-splatting/perf-gs-quality/instruction.md) · 2&nbsp;h · [源码](baselines/gaussian-splatting/perf-balanced/train) | 在限时内提高 PSNR | [+0.981 dB](history/gaussian-splatting/solutions/perf-gs-quality/gpt-6.3-astra/README.md) |
-| [Scaffold-GS 渲染](tasks/gaussian-splatting/scaffold-rendering/instruction.md) · 1&nbsp;h · [源码](baselines/gaussian-splatting/Scaffold-GS) | 加速锚点解码与渲染 | [16.691×](history/gaussian-splatting/solutions/scaffold-rendering/gpt-6.3-astra/README.md) |
-| [FastGS 渲染](tasks/gaussian-splatting/fastgs-rendering/instruction.md) · 1&nbsp;h · [源码](baselines/gaussian-splatting/fastgs-render) | 加速固定场景渲染 | [5.197×](history/gaussian-splatting/solutions/fastgs-rendering/gpt-6.3-astra/README.md) |
-| [OMG4 剪枝](tasks/gaussian-splatting/omg4-pruning/instruction.md) · 2&nbsp;h · [源码](baselines/gaussian-splatting/dynamic/omg4/source) | 减少剪枝恢复后的高斯数量 | [2.773×](history/gaussian-splatting/solutions/omg4-pruning/gpt-6.3-astra/README.md) |
-| [tttLRM 推理](tasks/gaussian-splatting/tttlrm-inference/instruction.md) · 2&nbsp;h · [源码](baselines/gaussian-splatting/tttlrm/model.py) | 加速 16 视角前馈重建 | [3.835×](history/gaussian-splatting/solutions/tttlrm-inference/gpt-6.3-astra/README.md) |
-| [tttLRM 显存](tasks/gaussian-splatting/tttlrm-memory/instruction.md) · 2&nbsp;h · [源码](baselines/gaussian-splatting/tttlrm/model.py) | 降低推理峰值显存 | [16.114×](history/gaussian-splatting/solutions/tttlrm-memory/gpt-6.2-astra/README.md) |
+| [FastGS 训练](tasks/gaussian-splatting/fastgs-training/instruction.md) · 3&nbsp;h · [源码](baselines/gaussian-splatting/fastgs-train) | 加速静态场景训练 | [15.182×](results/gaussian-splatting/solutions/fastgs-training/gpt-6.3-astra/README.md) |
+| [FreeTimeGS 训练](tasks/gaussian-splatting/freetimegs-training/instruction.md) · 6&nbsp;h · [源码](baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/train) | 加速动态场景训练 | [13.502×](results/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/README.md) |
+| [PERF-GS 画质](tasks/gaussian-splatting/perf-gs-quality/instruction.md) · 2&nbsp;h · [源码](baselines/gaussian-splatting/perf-balanced/train) | 在限时内提高 PSNR | [+0.981 dB](results/gaussian-splatting/solutions/perf-gs-quality/gpt-6.3-astra/README.md) |
+| [Scaffold-GS 渲染](tasks/gaussian-splatting/scaffold-rendering/instruction.md) · 1&nbsp;h · [源码](baselines/gaussian-splatting/Scaffold-GS) | 加速锚点解码与渲染 | [16.691×](results/gaussian-splatting/solutions/scaffold-rendering/gpt-6.3-astra/README.md) |
+| [FastGS 渲染](tasks/gaussian-splatting/fastgs-rendering/instruction.md) · 1&nbsp;h · [源码](baselines/gaussian-splatting/fastgs-render) | 加速固定场景渲染 | [5.197×](results/gaussian-splatting/solutions/fastgs-rendering/gpt-6.3-astra/README.md) |
+| [OMG4 剪枝](tasks/gaussian-splatting/omg4-pruning/instruction.md) · 2&nbsp;h · [源码](baselines/gaussian-splatting/dynamic/omg4/source) | 减少剪枝恢复后的高斯数量 | [2.773×](results/gaussian-splatting/solutions/omg4-pruning/gpt-6.3-astra/README.md) |
+| [tttLRM 推理](tasks/gaussian-splatting/tttlrm-inference/instruction.md) · 2&nbsp;h · [源码](baselines/gaussian-splatting/tttlrm/model.py) | 加速 16 视角前馈重建 | [3.835×](results/gaussian-splatting/solutions/tttlrm-inference/gpt-6.3-astra/README.md) |
+| [tttLRM 显存](tasks/gaussian-splatting/tttlrm-memory/instruction.md) · 2&nbsp;h · [源码](baselines/gaussian-splatting/tttlrm/model.py) | 降低推理峰值显存 | [16.114×](results/gaussian-splatting/solutions/tttlrm-memory/gpt-6.2-astra/README.md) |
 
 GPT-6.3 Astra 在七项任务上领先，GPT-6.2 Astra 的推理峰值显存最低。剪枝和显存两题的倍数分别用基线高斯数量、峰值显存除以优化后的对应值。
 
 ### 排行榜
 
-八项任务等权平均。默认分保留未通过约束的实测成绩，通过数只统计满足全部约束的任务。[严格计分结果](history/gaussian-splatting/results/frontier.csv)将未通过的任务计为零分。
+八项任务等权平均。默认分保留未通过约束的实测成绩，通过数只统计满足全部约束的任务。[严格计分结果](results/gaussian-splatting/data/frontier.csv)将未通过的任务计为零分。
 
 | Agent 与运行框架 | 默认分 | 通过数 |
 | --- | ---: | ---: |
@@ -69,13 +71,13 @@ GPT-6.3 Astra 在七项任务上领先，GPT-6.2 Astra 的推理峰值显存最�
 | LongCat 2.5 · Codex CLI | 14.71 | 7/8 |
 | Qwen4-Max · Codex CLI | 13.07 | 8/8 |
 
-[全部 88 份提交](history/gaussian-splatting/solutions/README.md) · [开发轨迹](history/gaussian-splatting/results/trajectories.csv) · [各种子成绩](history/gaussian-splatting/results/results.csv) · [计分方式](history/gaussian-splatting/docs/PROTOCOL.md)
+[全部 88 份提交](results/gaussian-splatting/solutions/README.md) · [开发轨迹](results/gaussian-splatting/data/trajectories.csv) · [各种子成绩](results/gaussian-splatting/data/results.csv) · [计分方式](results/gaussian-splatting/docs/PROTOCOL.md)
 
 ## 快速上手
 
 ### 在 CPU 上复核成绩
 
-在项目根目录用 Python 3.10 或更新版本执行以下命令。[结果归档](history/gaussian-splatting/README.zh-CN.md)包含逐项测量记录，离线即可复算排行榜，无需显卡、API 密钥或原始数据。
+在项目根目录用 Python 3.10 或更新版本执行以下命令。[结果归档](results/gaussian-splatting/README.zh-CN.md)包含逐项测量记录，离线即可复算排行榜，无需显卡、API 密钥或原始数据。
 
 ```bash
 ./rsi verify

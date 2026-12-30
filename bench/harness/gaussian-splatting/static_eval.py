@@ -100,7 +100,7 @@ def perf_training_input(raw, originals):
     return filtered, dst
 
 
-def perf(tree, folder, index, uuid, seed, scenes, reference=None, *, median=False):
+def perf(tree, folder, index, uuid, seed, scenes, reference=None, *, median=False, credit_dir=None):
     import time
 
     from perf_clock import checked_fit, measure, resident_inputs
@@ -122,10 +122,11 @@ def perf(tree, folder, index, uuid, seed, scenes, reference=None, *, median=Fals
         training, prepared = perf_training_input(raw, src)
         location = Path("/targets") / scene
         start = time.monotonic()
-        save(folder / f"clock-credit-{scene}.json", dict(earned=0, started=start))
+        credit_file = (credit_dir or folder) / f"clock-credit-{scene}.json"
+        save(credit_file, dict(earned=0, started=start))
         with resident_inputs(training, src, prepared) as (resident, tracks):
             stage_s = time.monotonic() - start
-            save(folder / f"clock-credit-{scene}.json", dict(earned=stage_s))
+            save(credit_file, dict(earned=stage_s))
 
             def launch(dest, control):
                 dest.mkdir()
@@ -170,7 +171,7 @@ def perf(tree, folder, index, uuid, seed, scenes, reference=None, *, median=Fals
 
                 work, record = repeated_fit(folder, scene, launch, stage_s)
             else:
-                work, record = checked_fit(folder, scene, launch, paired, stage_s)
+                work, record = checked_fit(folder, scene, launch, paired, stage_s, credit_file)
             selected = record["attempts"][record.get("selected_index", -1)]
             wall = record["seconds"]
         rd = work / scene

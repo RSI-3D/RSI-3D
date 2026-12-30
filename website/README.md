@@ -21,7 +21,7 @@ Read *Why we started RSI-3D* in [English](http://127.0.0.1:8000/blog.html#blog/2
 ## Sources
 
 - Edit the page templates, scripts and styles under [src](src/). This is the Lite edition. The visualizations include fixed data snapshots such as [records.js](src/assets/records.js) and [measurements.js](src/agentic-gs/assets/measurements.js). When publishing a new cohort, update the chart snapshots alongside the archived measurements.
-- The builder takes the six benchmark CSVs from [the results archive](../bench/history/gaussian-splatting/results/). The study tables come from [research records](../open-research/agentic-gs/study/) and [reproduction measurements](../open-research/agentic-gs/docs/).
+- The builder takes the six benchmark CSVs from [the results archive](../bench/results/gaussian-splatting/data/). The study tables come from [research records](../open-research/agentic-gs/study/) and [reproduction measurements](../open-research/agentic-gs/docs/).
 - The [registry](../open-research/catalog.json) and [accepted community projects](../open-research/community/) supply the directory and contributor credits. The [tools](../open-research/tools/) check the catalog and forms.
 - Follow the [Blog guide](../blog/README.md) to add a post. The build turns `blog/posts/` into `blog.html`. Omit `--verify` when adding posts or projects. It checks the original snapshot.
 - Visitors can copy or save a draft in the preview. To reproduce the live site, replace `--verify` with `--pages --repository https://github.com/RSI-3D/RSI-3D`. This enables the GitHub issue forms and writes `.nojekyll`. The online blog reuses the site’s fonts and media, and loads the chart data only when readers open the article.

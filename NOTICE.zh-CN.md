@@ -13,7 +13,7 @@
 | FreeTimeGS 与 OMG4 剪枝 | [FreeTimeGS++](bench/docs/gaussian-splatting/notices/freetimegs-training/LICENSE) 限非商业研究和教育用途，修改后的文件须醒目标明变更。剪枝任务采用项目实现，未附 OMG4 原版编解码器及作者权重。 |
 | PERF-GS | 同时查阅 [EA 许可](bench/docs/gaussian-splatting/notices/perf-gs-quality/LICENSE)和[第三方声明](bench/docs/gaussian-splatting/notices/perf-gs-quality/NOTICE.md)。随附的 [NVIDIA STBN 采样数据](bench/docs/gaussian-splatting/notices/perf-gs-quality/NVIDIA-STBN/License.txt)有非商业研究与评估限制。 |
 | tttLRM 推理与显存 | Adobe 对相应[源码](bench/docs/gaussian-splatting/notices/tttlrm/LICENSE.md)与[模型](bench/docs/gaussian-splatting/notices/tttlrm/checkpoint-card.md)的授权限于非商业学术研究和教学。 |
-| 历史提交 | 已在[六处归档文件](NOTICE.md#historical-attribution)中恢复对应基线的 Inria 版权头。[署名映射](bench/history/gaussian-splatting/notice-map.json)保留分发文件与原始提交的两份摘要。分发时请保留[各任务声明](bench/history/gaussian-splatting/solutions/notices/)，另行核对新增代码来源。 |
+| 历史提交 | 已在[六处归档文件](NOTICE.md#historical-attribution)中恢复对应基线的 Inria 版权头。[署名映射](bench/results/gaussian-splatting/notice-map.json)保留分发文件与原始提交的两份摘要。分发时请保留[各任务声明](bench/results/gaussian-splatting/solutions/notices/)，另行核对新增代码来源。 |
 
 ## 数据、权重与展示素材
 

@@ -87,8 +87,8 @@ html[data-which="fast"] #compression,html[data-which="light"] #performance,.perf
 
 def solution_links(db):
     # A point opens the same per-task submission as the corresponding leaderboard cell.
-    history = Path("bench/history/gaussian-splatting")
-    with (ROOT / history / "results/index.csv").open(encoding="utf-8-sig", newline="") as stream:
+    history = Path("bench/results/gaussian-splatting")
+    with (ROOT / history / "data/index.csv").open(encoding="utf-8-sig", newline="") as stream:
         index = list(csv.DictReader(stream))
     agents = db["names"]
     if [row["model"] for row in index] != agents * len(db["tasks"]):

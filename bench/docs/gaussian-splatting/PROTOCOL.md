@@ -9,6 +9,14 @@ A run consists of a fixed task, development budget, GPU, starting source tree an
 3. Evaluate Dev seed 0 against baseline seed 0. The quality allowance for a metric is the larger of its sample standard deviation across five baseline seeds and its floor. Floors are 0.05 dB PSNR, 0.001 SSIM and 0.002 LPIPS. Apply these checks per scene, or to the mean across scenes for tttLRM with its additional per-scene PSNR guard.
 4. Keep the highest qualifying full Dev score. A diagnostic uses a single scene and is ineligible. Compilation, execution errors and invalid trials never replace a nomination. Freeze a single source SHA-256 before final scoring.
 
+### What the agent sees
+
+The broker writes the assigned [task](../../tasks/gaussian-splatting/) and [common rules](AGENT.md) to the same card as the seed-0 reference and the five-seed quality statistics. For rendering it reports device-specific time per scene. For PERF-GS it reports the actual Dev time caps. For tttLRM it computes quality variation across five scene means. The agent can see the original implementation and Dev inputs. Independent test references stay outside the editor.
+
+Full Dev feedback includes measurements, paired baselines, signed margins, failed constraints and scene objectives. The diagnostic `three_seed_preview` assumes the observed seed-0 quality change persists across Dev seeds 1–3. It compares the change to one SD of those baseline seeds, with the favorable sign for each metric. This sensitivity check cannot affect selection. The final verdict follows the three-sigma protocol below.
+
+For PERF-GS, the broker credits fixed input staging, judge control runs and fits invalidated by those controls. A slow submission alone never earns credit. The response reports the credit for that request and the run records the total. The candidate's measured time and task time cap stay unchanged.
+
 ## Final measurements
 
 Replay uses the Dev scenes. Test requires independent scenes. Both run seeds 1, 2 and 3. Use the same input and seed on the reference and candidate sides. The five-seed calibration and three-seed final comparison have different roles.

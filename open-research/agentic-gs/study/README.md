@@ -6,7 +6,7 @@
 
 ## 1. Start with a measured change
 
-All five conditions started from GPT-6.3 Astra’s [selected FastGS submission](../../../bench/history/gaussian-splatting/solutions/fastgs-training/gpt-6.3-astra/README.md). That submission averaged 15.182× training speedup on the benchmark’s unseen scenes. [Its 101 development requests](benchmark-dev.csv) and [hidden result](benchmark.csv) match the original benchmark records. From the top of the repository, restore the starting code with
+All five conditions started from GPT-6.3 Astra’s [selected FastGS submission](../../../bench/results/gaussian-splatting/solutions/fastgs-training/gpt-6.3-astra/README.md). That submission averaged 15.182× training speedup on the benchmark’s unseen scenes. [Its 101 development requests](benchmark-dev.csv) and [hidden result](benchmark.csv) match the original benchmark records. From the top of the repository, restore the starting code with
 
 ```bash
 ./rsi checkout fastgs-training --from-agent gpt-6.3-astra --out ./candidate

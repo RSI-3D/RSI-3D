@@ -21,7 +21,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/site
 ## 维护网站
 
 - [src](src/) 存放页面模板、交互脚本和样式。图表使用轻量版的数据快照，例如 [records.js](src/assets/records.js) 和 [measurements.js](src/agentic-gs/assets/measurements.js)。增加模型或更新榜单时应一起更新图表快照和测量记录。
-- 六份评测 CSV 直接来自[历史归档](../bench/history/gaussian-splatting/results/)。项目数据来自[研究过程](../open-research/agentic-gs/study/)和[复现记录](../open-research/agentic-gs/docs/)。
+- 六份评测 CSV 直接来自[历史归档](../bench/results/gaussian-splatting/data/)。项目数据来自[研究过程](../open-research/agentic-gs/study/)和[复现记录](../open-research/agentic-gs/docs/)。
 - [项目注册表](../open-research/catalog.json)和[已收录社区项目](../open-research/community/)共同生成目录和署名记录。[维护工具](../open-research/tools/)负责目录与表单校验。
 - 按[博客指南](../blog/README.zh-CN.md)添加文章。网站会从 `blog/posts/` 生成 `blog.html`。增补文章或项目时请省略 `--verify`，该选项仅用于复现原始快照。
 - 预览版支持复制或下载草稿。复现官网时，将 `--verify` 换成 `--pages --repository https://github.com/RSI-3D/RSI-3D`，即可启用 GitHub 投稿表单，并生成 `.nojekyll`。在线博客复用网站字体与媒体，打开文章时再加载图表数据。

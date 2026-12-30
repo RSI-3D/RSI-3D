@@ -4,6 +4,12 @@
 
 Start with the FastGS renderer. Run all commands on this page from the repository root. The first three steps require no model account. For CPU-only verification, see the [quickstart](../../tracks/gaussian-splatting/README.md#quickstart).
 
+### Preview the official task
+
+Run `./rsi card fastgs-rendering` offline to read the v1 instructions, common rules and previously recorded Dev results. Before the development clock starts, the broker calibrates the original implementation on the assigned GPU with seeds 0–4. The agent's `TASK.md` includes paired seed-0 measurements, five-seed quality means and sample SDs, and per-scene time caps for PERF-GS.
+
+`./rsi leaderboard` recomputes the [published results](../../results/gaussian-splatting/README.md) from recorded measurements. Original prompts in the archive are for auditing those runs.
+
 ## 1. Check the host and inputs
 
 Follow [GPU setup](ENVIRONMENT.md) on x86-64 Linux with an idle RTX 4090 (24 GiB), CUDA Toolkit 12.6, Bubblewrap, GNU tar and zstd. Review [component terms](THIRD_PARTY.md). This task needs authorized static inputs and metric networks. The eight external video and model files are used by other tasks.
@@ -46,13 +52,16 @@ Choose a fresh output directory. Omit `--from-agent` for an editable copy of the
 ./rsi check fastgs-rendering --repo ./my-renderer
 ./rsi smoke fastgs-rendering --repo ./my-renderer --scene truck --gpu 0
 ./rsi calibrate --tasks fastgs-rendering --gpu 0
+./rsi card fastgs-rendering --gpu 0
 ./rsi evaluate fastgs-rendering --repo ./my-renderer --split dev --gpu 0
 ./rsi evaluate fastgs-rendering --repo ./my-renderer --split replay --gpu 0
 ```
 
-Dev uses seed 0. Replay runs seeds 1–3 on the development scenes. Test requires [independent local inputs](DATA.md#running-a-private-test). Recalibrate when checkpoints or devices change. The original hidden scenes stay private. Use the [archived measurements](../../history/gaussian-splatting/README.md) to verify historical results.
+Dev uses seed 0. Replay runs seeds 1–3 on the development scenes. Test requires [independent local inputs](DATA.md#running-a-private-test). Recalibrate when checkpoints or devices change. The original hidden scenes stay private. Use the [archived measurements](../../results/gaussian-splatting/README.md) to verify historical results.
 
 ## 4. Run a coding agent
+
+The runner creates or reuses the calibration automatically. The default `--split replay` checks the frozen submission on Dev scenes. To measure generalization, [prepare independent inputs](DATA.md#running-a-private-test) and use `--split test`.
 
 This step invokes a real model and may incur charges. Configure the model ID and credentials using the [agent guide](AGENTS.md). Keep secrets outside the repository.
 

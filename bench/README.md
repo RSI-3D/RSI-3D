@@ -20,13 +20,13 @@
   <img alt="Estimated API cost across eight tasks and mean hidden-test score for 11 agents. The Pareto frontier runs from LongCat 2.5 through DeepSeek 1214, Gemini Helium and Gemini 4 Neon to GPT-6.3 Astra." src="docs/gaussian-splatting/figures/cost-en.svg" width="100%">
 </picture>
 
-The line connects agents that scored higher than every cheaper alternative. Costs cover [recorded API tokens](history/gaussian-splatting/results/costs.csv) across all eight tasks and exclude GPU time, search, subscriptions and retesting. [Chart data](history/gaussian-splatting/results/frontier.csv) · [Method](history/gaussian-splatting/docs/PROTOCOL.md#ranking-and-estimated-cost)
+The line connects agents that scored higher than every cheaper alternative. Costs cover [recorded API tokens](results/gaussian-splatting/data/costs.csv) across all eight tasks and exclude GPU time, search, subscriptions and retesting. [Chart data](results/gaussian-splatting/data/frontier.csv) · [Method](results/gaussian-splatting/docs/PROTOCOL.md#ranking-and-estimated-cost)
 
 ## Key findings
 
-- **Agents can rethink computation.** For tttLRM, GPT-6.3 Astra [reused identical queries](history/gaussian-splatting/solutions/tttlrm-inference/gpt-6.3-astra/README.md) to reduce latency. Given a memory target, it [packed weights and decoded them in blocks](history/gaussian-splatting/solutions/tttlrm-memory/gpt-6.3-astra/README.md).
-- **Agents can improve the quality–efficiency trade-off.** Eight of 55 speed submissions passed, reached at least a 2× mean speedup on each seed and improved mean PSNR, SSIM and LPIPS. [See the analysis](history/gaussian-splatting/rsi3d/findings.py).
-- **Algorithmic improvements can generalize.** Four agents passed all five speed tasks and ran at least **2× faster** on every one of their 54 hidden scene–seed pairs. [See the measurements](history/gaussian-splatting/results/evidence.csv).
+- **Agents can rethink computation.** For tttLRM, GPT-6.3 Astra [reused identical queries](results/gaussian-splatting/solutions/tttlrm-inference/gpt-6.3-astra/README.md) to reduce latency. Given a memory target, it [packed weights and decoded them in blocks](results/gaussian-splatting/solutions/tttlrm-memory/gpt-6.3-astra/README.md).
+- **Agents can improve the quality–efficiency trade-off.** Eight of 55 speed submissions passed, reached at least a 2× mean speedup on each seed and improved mean PSNR, SSIM and LPIPS. [See the analysis](results/gaussian-splatting/rsi3d/findings.py).
+- **Algorithmic improvements can generalize.** Four agents passed all five speed tasks and ran at least **2× faster** on every one of their 54 hidden scene–seed pairs. [See the measurements](results/gaussian-splatting/data/evidence.csv).
 
 RSI-3D Bench isolates one capability needed for **recursive self-improvement (RSI)**. Agents improve an algorithm through experiments while their own model weights stay fixed.
 
@@ -36,24 +36,26 @@ RSI-3D Bench isolates one capability needed for **recursive self-improvement (RS
 
 ### Tasks
 
+Use the [official v1 tasks](tasks/gaussian-splatting/) for new experiments. `./rsi run` calibrates the local GPU and gives the agent its baseline measurements before the clock starts. Use `./rsi leaderboard` to verify published results.
+
 Agents edit code and run experiments on development scenes. We freeze each agent’s best qualifying revision and retest it on unseen scenes with three seeds. Each task links to its instructions, and each result to the best passing submission.
 
 | Task and budget | Goal | Best |
 | --- | --- | ---: |
-| [FastGS training](tasks/gaussian-splatting/fastgs-training/instruction.md) · 3&nbsp;h · [Code](baselines/gaussian-splatting/fastgs-train) | Train static scenes faster | [15.182×](history/gaussian-splatting/solutions/fastgs-training/gpt-6.3-astra/README.md) |
-| [FreeTimeGS training](tasks/gaussian-splatting/freetimegs-training/instruction.md) · 6&nbsp;h · [Code](baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/train) | Train moving scenes faster | [13.502×](history/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/README.md) |
-| [PERF-GS quality](tasks/gaussian-splatting/perf-gs-quality/instruction.md) · 2&nbsp;h · [Code](baselines/gaussian-splatting/perf-balanced/train) | Raise PSNR under a time cap | [+0.981 dB](history/gaussian-splatting/solutions/perf-gs-quality/gpt-6.3-astra/README.md) |
-| [Scaffold-GS rendering](tasks/gaussian-splatting/scaffold-rendering/instruction.md) · 1&nbsp;h · [Code](baselines/gaussian-splatting/Scaffold-GS) | Render from anchors faster | [16.691×](history/gaussian-splatting/solutions/scaffold-rendering/gpt-6.3-astra/README.md) |
-| [FastGS rendering](tasks/gaussian-splatting/fastgs-rendering/instruction.md) · 1&nbsp;h · [Code](baselines/gaussian-splatting/fastgs-render) | Render fixed scenes faster | [5.197×](history/gaussian-splatting/solutions/fastgs-rendering/gpt-6.3-astra/README.md) |
-| [OMG4 pruning](tasks/gaussian-splatting/omg4-pruning/instruction.md) · 2&nbsp;h · [Code](baselines/gaussian-splatting/dynamic/omg4/source) | Use fewer splats | [2.773×](history/gaussian-splatting/solutions/omg4-pruning/gpt-6.3-astra/README.md) |
-| [tttLRM inference](tasks/gaussian-splatting/tttlrm-inference/instruction.md) · 2&nbsp;h · [Code](baselines/gaussian-splatting/tttlrm/model.py) | Run a 16-view model faster | [3.835×](history/gaussian-splatting/solutions/tttlrm-inference/gpt-6.3-astra/README.md) |
-| [tttLRM memory](tasks/gaussian-splatting/tttlrm-memory/instruction.md) · 2&nbsp;h · [Code](baselines/gaussian-splatting/tttlrm/model.py) | Cut peak VRAM | [16.114×](history/gaussian-splatting/solutions/tttlrm-memory/gpt-6.2-astra/README.md) |
+| [FastGS training](tasks/gaussian-splatting/fastgs-training/instruction.md) · 3&nbsp;h · [Code](baselines/gaussian-splatting/fastgs-train) | Train static scenes faster | [15.182×](results/gaussian-splatting/solutions/fastgs-training/gpt-6.3-astra/README.md) |
+| [FreeTimeGS training](tasks/gaussian-splatting/freetimegs-training/instruction.md) · 6&nbsp;h · [Code](baselines/gaussian-splatting/dynamic/freetimegs/source/ftgspp/train) | Train moving scenes faster | [13.502×](results/gaussian-splatting/solutions/freetimegs-training/gpt-6.3-astra/README.md) |
+| [PERF-GS quality](tasks/gaussian-splatting/perf-gs-quality/instruction.md) · 2&nbsp;h · [Code](baselines/gaussian-splatting/perf-balanced/train) | Raise PSNR under a time cap | [+0.981 dB](results/gaussian-splatting/solutions/perf-gs-quality/gpt-6.3-astra/README.md) |
+| [Scaffold-GS rendering](tasks/gaussian-splatting/scaffold-rendering/instruction.md) · 1&nbsp;h · [Code](baselines/gaussian-splatting/Scaffold-GS) | Render from anchors faster | [16.691×](results/gaussian-splatting/solutions/scaffold-rendering/gpt-6.3-astra/README.md) |
+| [FastGS rendering](tasks/gaussian-splatting/fastgs-rendering/instruction.md) · 1&nbsp;h · [Code](baselines/gaussian-splatting/fastgs-render) | Render fixed scenes faster | [5.197×](results/gaussian-splatting/solutions/fastgs-rendering/gpt-6.3-astra/README.md) |
+| [OMG4 pruning](tasks/gaussian-splatting/omg4-pruning/instruction.md) · 2&nbsp;h · [Code](baselines/gaussian-splatting/dynamic/omg4/source) | Use fewer splats | [2.773×](results/gaussian-splatting/solutions/omg4-pruning/gpt-6.3-astra/README.md) |
+| [tttLRM inference](tasks/gaussian-splatting/tttlrm-inference/instruction.md) · 2&nbsp;h · [Code](baselines/gaussian-splatting/tttlrm/model.py) | Run a 16-view model faster | [3.835×](results/gaussian-splatting/solutions/tttlrm-inference/gpt-6.3-astra/README.md) |
+| [tttLRM memory](tasks/gaussian-splatting/tttlrm-memory/instruction.md) · 2&nbsp;h · [Code](baselines/gaussian-splatting/tttlrm/model.py) | Cut peak VRAM | [16.114×](results/gaussian-splatting/solutions/tttlrm-memory/gpt-6.2-astra/README.md) |
 
 GPT-6.3 Astra led seven tasks. GPT-6.2 Astra had the lowest peak GPU memory use. For pruning and memory, the ratio is the baseline Gaussian count or peak memory divided by the candidate’s.
 
 ### Leaderboard
 
-The score averages all eight tasks, including results that missed a constraint. **Passed** counts tasks that met every constraint. [Strict scores](history/gaussian-splatting/results/frontier.csv) give zero for a failed task.
+The score averages all eight tasks, including results that missed a constraint. **Passed** counts tasks that met every constraint. [Strict scores](results/gaussian-splatting/data/frontier.csv) give zero for a failed task.
 
 | Agent and framework | Score | Passed |
 | --- | ---: | ---: |
@@ -69,13 +71,13 @@ The score averages all eight tasks, including results that missed a constraint. 
 | LongCat 2.5 · Codex CLI | 14.71 | 7/8 |
 | Qwen4-Max · Codex CLI | 13.07 | 8/8 |
 
-[All 88 submissions](history/gaussian-splatting/solutions/README.md) · [Development trajectories](history/gaussian-splatting/results/trajectories.csv) · [Per-seed results](history/gaussian-splatting/results/results.csv) · [Scoring](history/gaussian-splatting/docs/PROTOCOL.md)
+[All 88 submissions](results/gaussian-splatting/solutions/README.md) · [Development trajectories](results/gaussian-splatting/data/trajectories.csv) · [Per-seed results](results/gaussian-splatting/data/results.csv) · [Scoring](results/gaussian-splatting/docs/PROTOCOL.md)
 
 ## Quickstart
 
 ### Verify the results on CPU
 
-Run these commands from the repository root with Python 3.10 or newer. The [results archive](history/gaussian-splatting/README.md) includes the measurements, so you can reproduce the leaderboard offline without a GPU, API key or dataset download.
+Run these commands from the repository root with Python 3.10 or newer. The [results archive](results/gaussian-splatting/README.md) includes the measurements, so you can reproduce the leaderboard offline without a GPU, API key or dataset download.
 
 ```bash
 ./rsi verify
