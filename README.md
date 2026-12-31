@@ -21,9 +21,7 @@
 
 ## News
 
-- **2026/12/31** · [Agentic GS Pose-Free](open-research/agentic-gs/README.md#agentic-gs-pose-free) reconstructs native scenes from unposed photos. The 1 s profile averaged 0.911 s and 29.090 dB PSNR.
-- **2026/12/31** · [Agentic GS Compact](open-research/agentic-gs/README.md#agentic-gs-compact) reconstructs and encodes photos at 0.5, 1 and 10 s budgets with file caps from 0.5 to 8 MB.
-- **2026/12/31** · [Agentic GS Stream](open-research/agentic-gs/README.md#agentic-gs-stream) reconstructs and encodes dynamic scenes at 30 Hz with seven budgets from 10 to 100 Mbps.
+- **2026/12/31** · Agentic GS now includes [Pose-Free](open-research/agentic-gs/README.md#agentic-gs-pose-free), [Compact](open-research/agentic-gs/README.md#agentic-gs-compact) and [Stream](open-research/agentic-gs/README.md#agentic-gs-stream).
 - **2026/12/30** · [RSI-3D Bench](bench/README.md) launches in preview with the Gaussian Splatting track, **8 tasks** and **11 agents**.
 - **2026/12/30** · [Agentic GS](open-research/agentic-gs/README.md) is the first project in [Open Research](#open-research).
 

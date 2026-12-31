@@ -21,9 +21,7 @@
 
 ## 项目动态
 
-- **2026/12/31** · [Agentic GS Pose-Free](open-research/agentic-gs/README.zh-CN.md#agentic-gs-pose-free) 从无位姿照片重建原生高斯模型。1 秒档平均耗时 0.911 秒，PSNR 为 29.090 dB。
-- **2026/12/31** · [Agentic GS Compact](open-research/agentic-gs/README.zh-CN.md#agentic-gs-compact) 从无位姿照片直接交付压缩场景，支持 0.5、1 和 10 秒三档，文件上限可选 0.5–8 MB。
-- **2026/12/31** · [Agentic GS Stream](open-research/agentic-gs/README.zh-CN.md#agentic-gs-stream) 发布。单卡以 30 Hz 重建并编码动态三维场景，支持 10–100 Mbps 七档码率。
+- **2026/12/31** · Agentic GS 发布 [Pose-Free](open-research/agentic-gs/README.zh-CN.md#agentic-gs-pose-free)、[Compact](open-research/agentic-gs/README.zh-CN.md#agentic-gs-compact) 和 [Stream](open-research/agentic-gs/README.zh-CN.md#agentic-gs-stream) 三个新版本。
 - **2026/12/30** · [RSI-3D Bench](bench/README.zh-CN.md) 发布预览版，首期高斯泼溅赛道收录 **11 个 Agent** 在 **8 项任务**上的结果。
 - **2026/12/30** · [开放研究](#开放研究)发布首个项目 [Agentic GS](open-research/agentic-gs/README.zh-CN.md)。
 
