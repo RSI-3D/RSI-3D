@@ -18,6 +18,10 @@ The 1 s model averaged 0.876 s of fitting and 29.125 dB PSNR across 13 developme
 
 At the 8 MB target, the compressed scenes averaged 7.814 MB and 29.263 dB PSNR across 13 development scenes at seed 0.
 
+### [Agentic GS Stream](https://github.com/RSI-3D/RSI-3D/tree/main/open-research/agentic-gs/variants/stream) · RSI-3D Team
+
+At 100 Mbps, six N3DV scenes averaged 33.02 dB PSNR, 20.28 ms for reconstruction and encoding and 0.665 ms for decoding. Times are steady-state measurements on one RTX 4090 with local delivery.
+
 [How Agentic GS developed](agentic-gs/study/README.md) · [Reproduce the results](agentic-gs/README.md#quickstart)
 
 <a id="open-questions"></a>
@@ -68,5 +72,6 @@ These are proposals for future study. Follow a reference link to inspect a possi
 
 - Agentic GS Fast · Reconstruction algorithm and evaluation
 - Agentic GS Light · Scene compression and quality evaluation
+- Agentic GS Stream · Online reconstruction, codec and evaluation
 
 [All credits](CONTRIBUTORS.md) · [How to contribute](../CONTRIBUTING.md)

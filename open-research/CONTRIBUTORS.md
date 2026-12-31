@@ -8,3 +8,5 @@
   Reconstruction algorithm and evaluation · 重建算法与评测
 - **[Agentic GS Light](./agentic-gs/README.md#agentic-gs-light)**<br>
   Scene compression and quality evaluation · 场景压缩与画质评测
+- **[Agentic GS Stream](https://github.com/RSI-3D/RSI-3D/tree/main/open-research/agentic-gs/variants/stream)**<br>
+  Online reconstruction, codec and evaluation · 在线重建、编解码与评测

@@ -21,6 +21,7 @@
 
 ## 项目动态
 
+- **2026/12/31** · [Agentic GS Stream](open-research/agentic-gs/README.zh-CN.md#agentic-gs-stream) 发布。单卡以 30 Hz 重建并编码动态三维场景，支持 10–100 Mbps 七档码率。
 - **2026/12/30** · [RSI-3D Bench](bench/README.zh-CN.md) 发布预览版，首期高斯泼溅赛道收录 **11 个 Agent** 在 **8 项任务**上的结果。
 - **2026/12/30** · [开放研究](#开放研究)发布首个项目 [Agentic GS](open-research/agentic-gs/README.zh-CN.md)。
 
@@ -196,7 +197,7 @@ AI Agent 能否自主改进三维视觉算法，并让改进在未见场景上�
 
 ### 研究项目
 
-[Agentic GS](open-research/agentic-gs/README.zh-CN.md) 从 RSI-3D Bench 的一份 FastGS 提交出发。Agent 借鉴多组实验的经验，开发了用于快速重建的 **Fast** 和用于场景压缩的 **Light**。
+[Agentic GS](open-research/agentic-gs/README.zh-CN.md) 从 RSI-3D Bench 的一份 FastGS 提交出发。Agent 借鉴多组实验的经验，开发了用于快速重建的 **Fast** 和用于场景压缩的 **Light**。**Stream** 从同步视频在线重建动态场景并传输高斯更新。
 
 <a href="open-research/agentic-gs/README.zh-CN.md">
 <picture>
@@ -207,7 +208,7 @@ AI Agent 能否自主改进三维视觉算法，并让改进在未见场景上�
 </picture>
 </a>
 
-[快速重建](open-research/agentic-gs/README.zh-CN.md#agentic-gs-fast) · [模型压缩](open-research/agentic-gs/README.zh-CN.md#agentic-gs-light) · [研究过程](open-research/agentic-gs/study/README.zh-CN.md) · [项目目录](open-research/README.zh-CN.md#研究项目) · [社区项目](open-research/community/README.zh-CN.md)
+[快速重建](open-research/agentic-gs/README.zh-CN.md#agentic-gs-fast) · [模型压缩](open-research/agentic-gs/README.zh-CN.md#agentic-gs-light) · [动态场景传输](open-research/agentic-gs/README.zh-CN.md#agentic-gs-stream) · [研究过程](open-research/agentic-gs/study/README.zh-CN.md) · [项目目录](open-research/README.zh-CN.md#研究项目) · [社区项目](open-research/community/README.zh-CN.md)
 
 <details>
 <summary>查看 Fast 和 Light 在 13 个开发场景上的表现</summary>
@@ -263,6 +264,7 @@ AI Agent 能否自主改进三维视觉算法，并让改进在未见场景上�
 ./rsi verify
 ./rsi leaderboard
 ./rsi open-research agentic-gs --reference --profiles fast light
+./rsi open-research agentic-gs stream --reference
 ```
 
 如果从 ZIP 解压后脚本缺少执行权限，先运行 `chmod +x rsi bench/rsi bench/tracks/gaussian-splatting/rsi`。

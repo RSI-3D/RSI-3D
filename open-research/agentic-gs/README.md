@@ -6,10 +6,10 @@
 <p align="center">
   <strong>English</strong>&nbsp;·&nbsp;<a href="README.zh-CN.md">中文</a>
   &emsp;<a href="../../README.md">RSI-3D</a> &nbsp;·&nbsp; <a href="study/README.md">Study</a> &nbsp;·&nbsp;
-  <a href="#agentic-gs-fast">Fast</a>&nbsp;·&nbsp;<a href="#agentic-gs-light">Light</a>&nbsp;·&nbsp;<a href="#quickstart">Run</a>&nbsp;·&nbsp;<a href="docs/VALIDATION.md">Validation</a>
+  <a href="#agentic-gs-fast">Fast</a>&nbsp;·&nbsp;<a href="#agentic-gs-light">Light</a>&nbsp;·&nbsp;<a href="#agentic-gs-stream">Stream</a>&nbsp;·&nbsp;<a href="#quickstart">Run</a>&nbsp;·&nbsp;<a href="docs/VALIDATION.md">Validation</a>
 </p>
 
-**Agentic GS** brings together two Gaussian Splatting methods. **Agentic GS Fast** reconstructs a scene from posed photos and a sparse point cloud with a **0.5, 1 or 10 second** training budget. **Agentic GS Light** starts from the 1 s Fast code. One fit per scene produces standalone files at **11 size targets from 0.4 to 10 MB**.
+**Agentic GS** covers static reconstruction, compression and dynamic streaming. **Agentic GS Fast** reconstructs a scene from posed photos and a sparse point cloud with a **0.5, 1 or 10 second** training budget. **Agentic GS Light** starts from the 1 s Fast code. One fit per scene produces standalone files at **11 size targets from 0.4 to 10 MB**.
 
 <a id="reconstruction-speed"></a>
 
@@ -72,6 +72,14 @@ This release uses [Solo17](reference/versions.json), the selected compression tr
 One MB equals 1,000,000 bytes. [Per-scene measurements](reference/compression.csv) · [Rate–distortion scoring](docs/PROTOCOL.md#agentic-gs-light)
 
 </details>
+
+## Agentic GS Stream
+
+The **100 Mbps** demo setting averaged **33.02 dB PSNR** and **0.0937 LPIPS** on six N3DV scenes. One RTX 4090 processes 17–20 synchronized views at 30 Hz. Steady-state reconstruction and encoding averaged **20.28 ms**, with **0.665 ms** for decoding. Local times exclude network transport. The client applies Gaussian updates without refitting.
+
+[Source and reproduction guide](variants/stream/README.md) · [Seven budgets from 10 to 100 Mbps](reference/stream.csv) · [Packet format](variants/stream/LGS1.md) · [Terms](variants/stream/NOTICE.md)
+
+From the repository root, run `./rsi open-research agentic-gs stream --reference` to verify the 42 recordings offline. The 13-scene results and static scene commands below cover Fast and Light.
 
 ## Reproduction
 
@@ -179,6 +187,7 @@ From the RSI-3D repository root, use the [custom task guide](../../bench/custom/
 | [variants/1s](variants/1s) | Quantized attributes, Walsh detail terms and coded residuals |
 | [variants/10s](variants/10s) | Longer optimization with a projected angular residual field |
 | [variants/light](variants/light) | Solo17 rate allocation, quantization-aware refinement, range coding and decoding |
+| [variants/stream](variants/stream) | Online reconstruction, rate allocation and the standalone LGS1 player |
 | [reference](reference) | Trial digests, input fingerprints and frozen measurements |
 
 The native packages require their matching renderers. A conventional Gaussian PLY does not contain their appearance fields.

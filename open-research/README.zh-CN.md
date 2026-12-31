@@ -18,6 +18,10 @@
 
 在 8 MB 的目标体积下，13 个开发场景平均占用 7.814 MB，平均 PSNR 为 29.263 dB，种子为 0。
 
+### [Agentic GS Stream](https://github.com/RSI-3D/RSI-3D/tree/main/open-research/agentic-gs/variants/stream) · RSI-3D Team
+
+100 Mbps 档在 N3DV 六景上平均 PSNR 为 33.02 dB。单张 RTX 4090 本机交付，稳态重建与编码平均 20.28 ms，解码平均 0.665 ms。
+
 [Agentic GS 研究过程](agentic-gs/study/README.zh-CN.md) · [复现实验](agentic-gs/README.zh-CN.md#快速开始)
 
 <a id="开放选题"></a>
@@ -68,5 +72,6 @@
 
 - Agentic GS Fast · 重建算法与评测
 - Agentic GS Light · 场景压缩与画质评测
+- Agentic GS Stream · 在线重建、编解码与评测
 
 [完整署名](CONTRIBUTORS.md) · [参与指南](../CONTRIBUTING.zh-CN.md)

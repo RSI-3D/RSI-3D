@@ -49,6 +49,13 @@
               "credits": [{"id": "rsi-3d", "role": ["Scene compression and quality evaluation", "场景压缩与画质评测"]}]
             },
             {
+              "id": "agentic-gs-stream", "title": ["Agentic GS Stream", "Agentic GS Stream"], "stage": "results",
+              "summary": ["Reconstruct and encode moving scenes at 30 Hz across seven budgets from 10 to 100 Mbps.", "以 30 Hz 重建和编码动态场景，支持 10–100 Mbps 七档码率。"],
+              "detail": ["At 100 Mbps, six N3DV scenes averaged 33.02 dB PSNR, 20.28 ms for reconstruction and encoding and 0.665 ms for decoding. Times are steady-state measurements on one RTX 4090 with local delivery.", "100 Mbps 档在 N3DV 六景上平均 PSNR 为 33.02 dB。单张 RTX 4090 本机交付，稳态重建与编码平均 20.28 ms，解码平均 0.665 ms。"],
+              "project": "https://github.com/RSI-3D/RSI-3D/tree/main/open-research/agentic-gs/variants/stream",
+              "credits": [{"id": "rsi-3d", "role": ["Online reconstruction, codec and evaluation", "在线重建、编解码与评测"]}]
+            },
+            {
               "id": "progressive-streaming", "title": ["Progressive Streaming", "渐进式传输"], "stage": "open",
               "summary": ["Which parts of a scene should arrive first on a slow connection?", "带宽有限时，先传输场景的哪些部分最有用？"],
               "detail": ["Fix the camera path and bandwidth. Measure time to the first usable view and the quality gained with each additional megabyte.", "固定相机路径与带宽，记录首个可用画面的等待时间，以及每多传输 1 MB 带来的画质提升。"]

@@ -9,7 +9,7 @@
 | 组件 | 适用范围 |
 | --- | --- |
 | 团队原创部分 | 版权所有 © 2026 RSI-3D Team。[授权范围](LICENSE.zh-CN.md)和[逐文件清单](LICENSES/scope.json)列明采用 Apache-2.0 的原创评测软件和采用 CC BY 4.0 的原创任务卡、文档与图表。评测环境内的[动态场景光栅器](bench/harness/gaussian-splatting/native/dynamic/fixed/LICENSE.md)另有条款。 |
-| FastGS、Scaffold-GS 与 Agentic GS | [FastGS 的 MIT 许可](open-research/agentic-gs/third_party/LICENSE-FastGS)适用于相应新增部分。继承的 [3DGS 代码](bench/docs/gaussian-splatting/notices/fastgs-training/LICENSE_ORIGINAL.md)保留非商业研究与评估限制。另见 [Scaffold-GS 许可](bench/docs/gaussian-splatting/notices/scaffold-rendering/LICENSE.md)、[Agentic GS 许可](open-research/agentic-gs/LICENSE.md)与 [Fast、Light 的来源和修改说明](open-research/agentic-gs/NOTICE.md)。 |
+| FastGS、Scaffold-GS 与 Agentic GS | [FastGS 的 MIT 许可](open-research/agentic-gs/third_party/LICENSE-FastGS)适用于相应新增部分。继承的 [3DGS 代码](bench/docs/gaussian-splatting/notices/fastgs-training/LICENSE_ORIGINAL.md)保留非商业研究与评估限制。另见 [Scaffold-GS 许可](bench/docs/gaussian-splatting/notices/scaffold-rendering/LICENSE.md)、[Agentic GS 许可](open-research/agentic-gs/LICENSE.md)与 [Agentic GS 各变体的来源和修改说明](open-research/agentic-gs/NOTICE.md)。 |
 | FreeTimeGS 与 OMG4 剪枝 | [FreeTimeGS++](bench/docs/gaussian-splatting/notices/freetimegs-training/LICENSE) 限非商业研究和教育用途，修改后的文件须醒目标明变更。剪枝任务采用项目实现，未附 OMG4 原版编解码器及作者权重。 |
 | PERF-GS | 同时查阅 [EA 许可](bench/docs/gaussian-splatting/notices/perf-gs-quality/LICENSE)和[第三方声明](bench/docs/gaussian-splatting/notices/perf-gs-quality/NOTICE.md)。随附的 [NVIDIA STBN 采样数据](bench/docs/gaussian-splatting/notices/perf-gs-quality/NVIDIA-STBN/License.txt)有非商业研究与评估限制。 |
 | tttLRM 推理与显存 | Adobe 对相应[源码](bench/docs/gaussian-splatting/notices/tttlrm/LICENSE.md)与[模型](bench/docs/gaussian-splatting/notices/tttlrm/checkpoint-card.md)的授权限于非商业学术研究和教学。 |

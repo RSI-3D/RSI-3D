@@ -1,0 +1,3 @@
+# Install the same PyTorch stack as Fast and Light, plus the N3DV video reader.
+-r ../../requirements-lock.txt
+opencv-python-headless==4.11.0.86

@@ -23,8 +23,8 @@ def build():
     p.add_argument(
         "--only",
         type=canonical_profile,
-        choices=(*VARIANTS, "fast"),
-        help="fast builds all three Fast budgets. light builds the Solo17 codec.",
+        choices=(*VARIANTS, "fast", "stream"),
+        help="Select Fast, Light or Stream. By default build Fast and Light.",
     )
     p.add_argument("--arch", default="89", help="CUDA SM, e.g. 89 for RTX 4090")
     p.add_argument("-j", "--jobs", default=2, type=int, help="parallel compiler processes")
@@ -34,6 +34,10 @@ def build():
     for tool in ("nvcc", "gcc", "g++"):
         if not shutil.which(tool):
             p.error(f"missing {tool} on PATH")
+    if args.only == "stream":
+        from variants.stream.build import build_stream
+
+        return build_stream(args.arch, args.jobs)
     spec = importlib.util.find_spec("torch")
     if not spec:
         p.error("Install CUDA-enabled PyTorch first")

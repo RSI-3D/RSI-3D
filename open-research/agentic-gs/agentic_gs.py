@@ -13,6 +13,7 @@ import tempfile
 import time
 
 from profiles import PROFILES, RATES, TRIAL, canonical_profile, check_codec
+from variants.stream.cli import add_stream_commands
 
 ROOT = Path(__file__).resolve().parent
 ENGINE = ROOT / "engine"
@@ -213,6 +214,7 @@ def inspect_scene(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     tasks = parser.add_subparsers(dest="task", required=True)
+    add_stream_commands(tasks)
     for name, help_text in [
         ("train", "Fit an Agentic GS Fast model at a chosen time budget"),
         ("compress", "Fit Agentic GS Light (Solo17) and encode standalone streams"),
@@ -281,7 +283,9 @@ def main():
     if args.scene:
         args.scene = args.scene.absolute()
     try:
-        if args.task in ("train", "compress"):
+        if args.task == "stream":
+            args.action(args)
+        elif args.task in ("train", "compress"):
             train(args)
         elif args.task == "inspect":
             inspect_scene(args)

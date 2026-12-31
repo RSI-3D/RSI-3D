@@ -6,10 +6,10 @@
 <p align="center">
   <a href="README.md">English</a>&nbsp;·&nbsp;<strong>中文</strong>
   &emsp;<a href="../../README.zh-CN.md">RSI-3D</a> &nbsp;·&nbsp; <a href="study/README.zh-CN.md">研究记录</a> &nbsp;·&nbsp;
-  <a href="#agentic-gs-fast">Fast</a>&nbsp;·&nbsp;<a href="#agentic-gs-light">Light</a>&nbsp;·&nbsp;<a href="#快速开始">运行</a>&nbsp;·&nbsp;<a href="docs/VALIDATION.md">复现</a>
+  <a href="#agentic-gs-fast">Fast</a>&nbsp;·&nbsp;<a href="#agentic-gs-light">Light</a>&nbsp;·&nbsp;<a href="#agentic-gs-stream">Stream</a>&nbsp;·&nbsp;<a href="#快速开始">运行</a>&nbsp;·&nbsp;<a href="docs/VALIDATION.md">复现</a>
 </p>
 
-**Agentic GS** 包含两项以高斯泼溅为基础的成果。**Agentic GS Fast** 用带位姿的照片和稀疏点云重建场景，训练时限可选 **0.5、1 或 10 秒**。**Agentic GS Light** 从 Fast 的 1 秒档代码出发，每个场景拟合一次，按 **0.4–10 MB** 的 11 个目标体积导出可独立解码的文件。
+**Agentic GS** 涵盖静态重建、模型压缩与动态场景传输。**Agentic GS Fast** 用带位姿的照片和稀疏点云重建场景，训练时限可选 **0.5、1 或 10 秒**。**Agentic GS Light** 从 Fast 的 1 秒档代码出发，每个场景拟合一次，按 **0.4–10 MB** 的 11 个目标体积导出可独立解码的文件。
 
 <a id="重建速度"></a>
 
@@ -72,6 +72,14 @@
 1 MB 按 1,000,000 字节计算。[逐景结果](reference/compression.csv) · [压缩计分协议](docs/PROTOCOL.md#agentic-gs-light)
 
 </details>
+
+## Agentic GS Stream
+
+**100 Mbps** 演示档在 N3DV 六景上平均达到 **33.02 dB PSNR** 和 **0.0937 LPIPS**。单张 RTX 4090 以 30 Hz 接收 17–20 路同步画面。稳态重建与编码平均耗时 **20.28 ms**，客户端解码 **0.665 ms**。网络传输耗时另计。客户端按包更新高斯，无需重新拟合。
+
+[复现指南与源码](variants/stream/README.zh-CN.md) · [10–100 Mbps 七档实测](reference/stream.csv) · [数据包格式](variants/stream/LGS1.md) · [使用条款](variants/stream/NOTICE.md)
+
+在仓库根目录运行 `./rsi open-research agentic-gs stream --reference`，即可离线核验 42 条码流。下文的 13 景实验与静态场景命令适用于 Fast 和 Light。
 
 ## 复现结果
 

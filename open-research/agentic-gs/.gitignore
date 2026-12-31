@@ -17,3 +17,4 @@ data/
 *.bin
 *.ply
 .DS_Store
+*.lgs1

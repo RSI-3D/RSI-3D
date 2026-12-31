@@ -160,7 +160,10 @@ def verify_public_inputs():
     registry = catalog.load()
     cases = [r for _, _, r in catalog.entries(registry)]
     done = {r["id"] for r in cases if r["stage"] == "results"}
-    check({"real-time-3d", "agentic-gs-light"} <= done, "Missing Agentic GS case")
+    check(
+        {"real-time-3d", "agentic-gs-light", "agentic-gs-stream"} <= done,
+        "Missing Agentic GS case",
+    )
     for path, content in research_index.outputs():
         check(
             path.read_text() == content,
@@ -215,6 +218,12 @@ def verify_workflows():
             for key in ("0.5s", "1s", "10s", "light-8000000")
         ),
         "Agentic GS archive does not cover 13 scenes",
+    )
+    stream = json.loads(cli("open-research", "agentic-gs", "stream", "--reference"))
+    check(
+        set(stream) == {"10", "16", "25", "30", "45", "70", "100"}
+        and all(r["scenes"] == 6 and r["frames"] == 1800 for r in stream.values()),
+        "Agentic GS Stream archive does not cover all 42 recordings",
     )
     with tempfile.TemporaryDirectory() as tmp:
         for template, scene, objective in [

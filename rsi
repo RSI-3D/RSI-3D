@@ -17,7 +17,9 @@ RSI-3D · Autonomous research in 3D vision
   ./rsi open-research agentic-gs --help
                                   Reconstruction, rendering and compression
   ./rsi open-research agentic-gs build
-                                  Compile Agentic GS in the active Python environment
+                                  Compile Fast and Light in the active Python environment
+  ./rsi open-research agentic-gs stream --help
+                                  Stream dynamic Gaussians at 10–100 Mbps
   ./rsi open-research agentic-gs --reference
                                   Tabulate the 13-scene study offline
   ./rsi verify                    Check code, benchmark records and project evidence
