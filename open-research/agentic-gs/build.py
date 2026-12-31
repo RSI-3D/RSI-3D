@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-from profiles import COMPACT, TRIAL, canonical_profile, expand_profiles
+from profiles import COMPACT, POSE_FREE, UNPOSED, TRIAL, canonical_profile, expand_profiles
 
 ROOT = Path(__file__).resolve().parent
 BOOT = ROOT / "engine/bootstrap"
@@ -18,16 +18,17 @@ KNN = ROOT / "third_party/simple-knn"
 VARIANTS = tuple(TRIAL)
 
 
-def build_compact(profile, arch, jobs):
+def build_unposed(profile, arch, jobs):
     """Assemble a private copy of the exact front end and GS kernels for one trial."""
-    base = ROOT / "variants" / "compact"
+    family = "pose-free" if profile in POSE_FREE else "compact"
+    base = ROOT / "variants" / family
     dest = ROOT / "build" / profile
     dest.parent.mkdir(exist_ok=True)
     if dest.is_symlink() or (dest.exists() and not (dest / ".compact-build").is_file()):
         raise ValueError(f"Refusing to replace an unrecognized build directory: {dest}")
     with tempfile.TemporaryDirectory(dir=dest.parent, prefix=".compile-") as tmp:
         tree = Path(tmp) / "stage"
-        for layer in ("common", profile.removeprefix("compact-")):
+        for layer in ("common", profile.removeprefix(family + "-")):
             shutil.copytree(base / layer, tree, dirs_exist_ok=True,
                             ignore=shutil.ignore_patterns("__pycache__", "*.o", "*.so"))
         # The frozen recipes compile sm_89 with six jobs by default. Only adjust
@@ -37,7 +38,14 @@ def build_compact(profile, arch, jobs):
         command = command.replace("ThreadPoolExecutor(6)", f"ThreadPoolExecutor({jobs})")
         recipe.write_text(command)
         subprocess.run([sys.executable, "-B", recipe], check=True)
-        for lib in ("fit.so", "inference.so", "libentropy.so", "libflashsfm.so"):
+        if profile in POSE_FREE:
+            subprocess.run(
+                ["nvcc", "-arch=sm_" + arch, "-O3", "-std=c++17", "-Xcompiler=-fPIC",
+                 "-I", KNN, "--shared", KNN / "simple_knn.cu", BOOT / "knn.cu",
+                 "-o", tree / "gs/knn.so"], check=True
+            )
+        extra = "knn.so" if profile in POSE_FREE else "libentropy.so"
+        for lib in ("fit.so", "inference.so", extra, "libflashsfm.so"):
             if not (tree / "gs" / lib).is_file():
                 raise RuntimeError(f"Missing {lib} for {profile}")
         (tree / ".compact-build").write_text(profile + "\n")
@@ -52,8 +60,8 @@ def build():
     p.add_argument(
         "--only",
         type=canonical_profile,
-        choices=(*VARIANTS, "fast", "stream", "compact", *COMPACT),
-        help="Select Fast, Light, Compact or Stream. By default build Fast and Light.",
+        choices=(*VARIANTS, "fast", "stream", "compact", "pose-free", *UNPOSED),
+        help="Select Fast, Light, Pose-Free, Compact or Stream. By default build Fast and Light.",
     )
     p.add_argument("--arch", default="89", help="CUDA SM, e.g. 89 for RTX 4090")
     p.add_argument("-j", "--jobs", default=2, type=int, help="parallel compiler processes")
@@ -73,9 +81,10 @@ def build():
     torch = Path(spec.origin).parent
     if not (torch / "lib/libtorch_cuda.so").exists():
         p.error("The selected Python has a CPU-only PyTorch installation")
-    if args.only in COMPACT or args.only == "compact":
-        for profile in COMPACT if args.only == "compact" else [args.only]:
-            build_compact(profile, args.arch, args.jobs)
+    families = {"compact": COMPACT, "pose-free": POSE_FREE}
+    if args.only in UNPOSED or args.only in families:
+        for profile in families.get(args.only, [args.only]):
+            build_unposed(profile, args.arch, args.jobs)
         return
     nvcc = ["nvcc", "-arch=sm_" + args.arch, "-O3", "-std=c++17", "-Xcompiler=-fPIC"]
     host = ["g++", "-std=c++17", "-fPIC"]

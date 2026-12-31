@@ -16,6 +16,7 @@ def study_link(project, zh):
     anchor = {
         "final": "#agentic-gs-fast",
         "compression": "#agentic-gs-light",
+        "pose-free": "#agentic-gs-pose-free",
         "compact": "#agentic-gs-compact",
         "": "",
     }

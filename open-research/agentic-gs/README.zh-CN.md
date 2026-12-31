@@ -6,10 +6,10 @@
 <p align="center">
   <a href="README.md">English</a>&nbsp;·&nbsp;<strong>中文</strong>
   &emsp;<a href="../../README.zh-CN.md">RSI-3D</a> &nbsp;·&nbsp; <a href="study/README.zh-CN.md">研究记录</a> &nbsp;·&nbsp;
-  <a href="#agentic-gs-fast">Fast</a>&nbsp;·&nbsp;<a href="#agentic-gs-light">Light</a>&nbsp;·&nbsp;<a href="#agentic-gs-compact">Compact</a>&nbsp;·&nbsp;<a href="#agentic-gs-stream">Stream</a>&nbsp;·&nbsp;<a href="#快速开始">运行</a>&nbsp;·&nbsp;<a href="docs/VALIDATION.md">复现</a>
+  <a href="#agentic-gs-fast">Fast</a>&nbsp;·&nbsp;<a href="#agentic-gs-light">Light</a>&nbsp;·&nbsp;<a href="#agentic-gs-pose-free">Pose-Free</a>&nbsp;·&nbsp;<a href="#agentic-gs-compact">Compact</a>&nbsp;·&nbsp;<a href="#agentic-gs-stream">Stream</a>&nbsp;·&nbsp;<a href="#快速开始">运行</a>&nbsp;·&nbsp;<a href="docs/VALIDATION.md">复现</a>
 </p>
 
-**Agentic GS** 涵盖静态重建、模型压缩与动态场景传输。**Agentic GS Fast** 用带位姿的照片和稀疏点云重建场景，训练时限可选 **0.5、1 或 10 秒**。**Agentic GS Light** 从 Fast 的 1 秒档代码出发，每个场景拟合一次，按 **0.4–10 MB** 的 11 个目标体积导出可独立解码的文件。**Compact** 用无位姿照片估计相机并在选定的时间与体积预算下独立编码。
+**Agentic GS** 涵盖静态重建、模型压缩与动态场景传输。**Agentic GS Fast** 用带位姿的照片和稀疏点云重建场景，训练时限可选 **0.5、1 或 10 秒**。**Agentic GS Light** 从 Fast 的 1 秒档代码出发，每个场景拟合一次，按 **0.4–10 MB** 的 11 个目标体积导出可独立解码的文件。**Pose-Free** 从无位姿照片重建原生高斯模型。**Compact** 从同样的输入出发，生成指定体积内的独立文件。
 
 <a id="重建速度"></a>
 
@@ -73,31 +73,47 @@
 
 </details>
 
-## Agentic GS Compact
+## Agentic GS Pose-Free
 
-**Compact 1 秒版**在 4 MB 上限下，平均用 **0.904 秒**交付 **3.945 MB** 的独立文件，平均 PSNR 为 **28.198 dB**。主计时包括上传、相机估计、重建和编码。每个体积独立从 RGB 重新拟合。
+只需一组有重叠视野的 RGB 照片。Pose-Free 自动估计相机并重建原生高斯模型，无需预先提供位姿或点云。下表为 13 个开发场景的均值，从 RGB 已在显存中开始计时。相机估计用时已计入重建总耗时。
 
-![Agentic GS Compact](docs/figures/compact-zh.png)
+| 预算 | 相机估计 | 重建总耗时 | 模型体积 | PSNR ↑ | SSIM ↑ | LPIPS ↓ | FPS ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 s | 0.257 s | 0.911 s | 276.91 MB | 29.090 dB | 0.8619 | 0.1487 | 1,269 |
+| 10 s | 0.585 s | 9.666 s | 299.32 MB | 29.699 dB | 0.8784 | 0.1249 | 1,570 |
 
-下表统一采用 **8 MB 上限**。每档覆盖 13 个开发场景和 42、0、1、2 四个种子，± 为四个种子均值之间的样本标准差。
+[源码](variants/pose-free) · [逐景记录](reference/pose-free.csv) · [使用与计时协议](docs/POSE_FREE.md) · [复现检查](docs/VALIDATION.md#pose-free)
 
-| 时间预算 | 版本 | 交付时间 | 实际体积 | PSNR ± SD ↑ | SSIM ↑ | LPIPS ↓ | FPS ↑ |
-|---|---|---:|---:|---:|---:|---:|---:|
-| 0.5 s | #131 | 0.461 s | 7.970 MB | 27.260 ± 0.059 | 0.7941 | 0.2855 | 3,243 |
-| 1 s | #89 | 0.901 s | 7.722 MB | 28.276 ± 0.012 | 0.8291 | 0.2431 | 2,925 |
-| 10 s | #97 | 9.330 s | 7.807 MB | 29.151 ± 0.011 | 0.8587 | 0.1922 | 2,622 |
-
-所有照片参与相机估计，只有训练视角参与外观拟合。0.5 秒档按各个种子、各个体积的 13 景均值判定，其余两档逐文件计时。781 次尝试共交付 780 份文件。1 秒档的 Room 8 MB 有一次重试，Treehill 4 MB 的 1.177 秒超时记录保留在均值中。
-
-[全部 15 个点](reference/compact-summary.csv) · [逐景测量](reference/compact.csv) · [协议和用法](docs/COMPACT.md) · [发布复核](docs/VALIDATION.md#compact)
-
-在本目录按[快速开始](#快速开始)安装基础依赖，准备一个只含 `images/` 照片目录的场景即可。可输入 JPEG 和 PNG。
+按[快速开始](#快速开始)安装基础环境。场景目录只需有一个存放 JPEG 或 PNG 照片的 `images/` 文件夹。
 
 ```bash
-python benchmark.py --reference --profiles compact --four-seeds
+python benchmark.py --reference --profiles pose-free
+python -m pip install -r requirements-compact.txt
+python build.py --only pose-free -j 4
+python agentic_gs.py pose-free --scene data/mip_nerf360/garden --seconds 1 --out runs/pose-free
+python agentic_gs.py evaluate --model runs/pose-free --scene data/mip_nerf360/garden --lpips
+python agentic_gs.py render --model runs/pose-free --out runs/pose-free-views
+```
+
+## Agentic GS Compact
+
+Compact 从无位姿照片直接生成可独立渲染的压缩文件。每个体积单独重建，计时包含 RGB 上传、相机估计、重建和编码。下表为 **8 MB 上限**下 13 个开发场景的均值。
+
+| 预算 | 交付时间 | 文件体积 | PSNR ↑ | SSIM ↑ | LPIPS ↓ | FPS ↑ |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.5 s | 0.461 s | 7.970 MB | 27.260 dB | 0.7941 | 0.2855 | 3,243 |
+| 1 s | 0.901 s | 7.722 MB | 28.276 dB | 0.8291 | 0.2431 | 2,925 |
+| 10 s | 9.330 s | 7.807 MB | 29.151 dB | 0.8587 | 0.1922 | 2,622 |
+
+0.5 秒档按每个体积的 13 景平均耗时判定，其他两档逐文件计时。两种方法均用全部照片估计相机，只用训练视角拟合外观。
+
+[源码](variants/compact) · [全部 15 个工作点](reference/compact-summary.csv) · [逐景记录](reference/compact.csv) · [使用与计时协议](docs/COMPACT.md) · [复现检查](docs/VALIDATION.md#compact)
+
+```bash
+python benchmark.py --reference --profiles compact
 python -m pip install -r requirements-compact.txt
 python build.py --only compact -j 4
-python agentic_gs.py compact --scene data/mip_nerf360/garden --seconds 1 --bytes 4000000 --seed 42 --out runs/compact
+python agentic_gs.py compact --scene data/mip_nerf360/garden --seconds 1 --bytes 4000000 --out runs/compact
 python agentic_gs.py evaluate --model runs/compact --scene data/mip_nerf360/garden --lpips
 python agentic_gs.py render --model runs/compact --out runs/compact-views
 ```

@@ -1,2 +1,2 @@
-# Add to the standard Agentic GS environment for Compact fitting only.
+# Add to the standard Agentic GS environment for Pose-Free and Compact fitting.
 pycolmap-cuda12==4.2.1

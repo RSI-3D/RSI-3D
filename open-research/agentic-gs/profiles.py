@@ -29,8 +29,8 @@ def expand_profiles(names):
 
 def check_codec(profile, trial):
     """Keep earlier Light streams away from the Solo17 decoder."""
-    if profile in COMPACT and trial != COMPACT[profile]:
-        raise ValueError("Compact trial differs from selected profile")
+    if profile in UNPOSED and trial != UNPOSED[profile]:
+        raise ValueError(f"{profile} trial differs from selected profile")
     if profile == "d6" or (profile == "light" and trial != TRIAL["light"]):
         raise ValueError("Use the matching archived decoder for earlier Light files")
 
@@ -39,3 +39,5 @@ def check_codec(profile, trial):
 COMPACT = {"compact-0.5s": 131, "compact-1s": 89, "compact-10s": 97}
 COMPACT_RATES = (500000, 1000000, 2000000, 4000000, 8000000)
 COMPACT_SEEDS = (42, 0, 1, 2)
+POSE_FREE = {"pose-free-1s": 143, "pose-free-10s": 134}
+UNPOSED = {**COMPACT, **POSE_FREE}

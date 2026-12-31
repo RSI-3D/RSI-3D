@@ -12,7 +12,7 @@ import tempfile
 import sys
 
 from agentic_gs import ROOT, dump, sha
-from profiles import COMPACT, COMPACT_RATES, PROFILES, RATES, TRIAL, canonical_profile, expand_profiles
+from profiles import COMPACT, COMPACT_RATES, POSE_FREE, UNPOSED, PROFILES, RATES, TRIAL, canonical_profile, expand_profiles
 
 REF = ROOT / "reference"
 SCENES = json.loads((REF / "scenes.json").read_text())
@@ -248,8 +248,8 @@ def main():
     p.add_argument("--data", type=Path, help="root of mip_nerf360, tandt and db")
     p.add_argument("--out", type=Path, help="run root, resumed when settings match")
     p.add_argument(
-        "--profiles", nargs="+", type=canonical_profile, choices=(*TRIAL, "fast", "compact", *COMPACT),
-        default=list(TRIAL), help="fast selects 0.5s, 1s and 10s. light selects Solo17. compact selects three unposed RGB budgets."
+        "--profiles", nargs="+", type=canonical_profile, choices=(*TRIAL, "fast", "compact", "pose-free", *UNPOSED),
+        default=list(TRIAL), help="fast selects 0.5s, 1s and 10s. light selects Solo17. pose-free and compact start from RGB."
     )
     p.add_argument("--scenes", nargs="+", choices=SCENES, default=list(SCENES))
     p.add_argument(
@@ -262,7 +262,7 @@ def main():
     )
     seed_choice = p.add_mutually_exclusive_group()
     seed_choice.add_argument("--seed", type=int)
-    seed_choice.add_argument("--four-seeds", action="store_true", help="Compact replay on 42, 0, 1 and 2")
+    seed_choice.add_argument("--four-seeds", action="store_true", help="Unposed replay on 42, 0, 1 and 2")
     p.add_argument("--quick", action="store_true", help="one sweep instead of three")
     p.add_argument("--no-lpips", action="store_true", help="skip LPIPS and composite scores")
     mode = p.add_mutually_exclusive_group()
@@ -274,19 +274,29 @@ def main():
     )
     mode.add_argument("--check-inputs", action="store_true", help="check published scene inputs on CPU")
     a = p.parse_args()
+    families = {"compact": COMPACT, "pose-free": POSE_FREE}
+    a.profiles = [x for n in a.profiles for x in families.get(n, expand_profiles([n]))]
+    compact = any(k in COMPACT for k in a.profiles)
+    native = any(k in POSE_FREE for k in a.profiles)
+    if compact and not all(k in COMPACT for k in a.profiles):
+        p.error("Run Compact separately from other profiles")
+    if native and (any(k not in POSE_FREE for k in a.profiles) or a.rates):
+        p.error("Run Pose-Free separately without --rates")
+    if a.four_seeds and not (compact or native):
+        p.error("--four-seeds applies only to Pose-Free and Compact")
     if a.seed is None:
         a.seed = 0
-    compact = any(k in COMPACT or k == "compact" for k in a.profiles)
-    if compact and not all(k in COMPACT or k == "compact" for k in a.profiles):
-        p.error("Run Compact separately from the posed profiles")
-    if a.four_seeds and not compact:
-        p.error("--four-seeds applies only to Compact")
-    a.profiles = [x for n in a.profiles for x in (COMPACT if n == "compact" else expand_profiles([n]))]
+        if a.reference and (compact or native):
+            a.four_seeds = True
     if a.rates is None:
         a.rates = COMPACT_RATES if compact else RATES
     for items in (a.profiles, a.scenes, a.rates):
         if len(set(items)) != len(items):
             p.error("Each profile, scene and target may appear only once")
+    if native:
+        from pose_benchmark import run
+
+        return run(a, SCENES, p)
     if compact:
         from compact_benchmark import run
 

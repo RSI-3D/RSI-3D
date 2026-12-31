@@ -6,10 +6,10 @@
 <p align="center">
   <strong>English</strong>&nbsp;·&nbsp;<a href="README.zh-CN.md">中文</a>
   &emsp;<a href="../../README.md">RSI-3D</a> &nbsp;·&nbsp; <a href="study/README.md">Study</a> &nbsp;·&nbsp;
-  <a href="#agentic-gs-fast">Fast</a>&nbsp;·&nbsp;<a href="#agentic-gs-light">Light</a>&nbsp;·&nbsp;<a href="#agentic-gs-compact">Compact</a>&nbsp;·&nbsp;<a href="#agentic-gs-stream">Stream</a>&nbsp;·&nbsp;<a href="#quickstart">Run</a>&nbsp;·&nbsp;<a href="docs/VALIDATION.md">Validation</a>
+  <a href="#agentic-gs-fast">Fast</a>&nbsp;·&nbsp;<a href="#agentic-gs-light">Light</a>&nbsp;·&nbsp;<a href="#agentic-gs-pose-free">Pose-Free</a>&nbsp;·&nbsp;<a href="#agentic-gs-compact">Compact</a>&nbsp;·&nbsp;<a href="#agentic-gs-stream">Stream</a>&nbsp;·&nbsp;<a href="#quickstart">Run</a>&nbsp;·&nbsp;<a href="docs/VALIDATION.md">Validation</a>
 </p>
 
-**Agentic GS** covers static reconstruction, compression and dynamic streaming. **Agentic GS Fast** reconstructs a scene from posed photos and a sparse point cloud with a **0.5, 1 or 10 second** training budget. **Agentic GS Light** starts from the 1 s Fast code. One fit per scene produces standalone files at **11 size targets from 0.4 to 10 MB**. **Compact** starts from unposed RGB photos and delivers an independent file at the selected time and size budget.
+**Agentic GS** covers static reconstruction, compression and dynamic streaming. **Agentic GS Fast** reconstructs a scene from posed photos and a sparse point cloud with a **0.5, 1 or 10 second** training budget. **Agentic GS Light** starts from the 1 s Fast code. One fit per scene produces standalone files at **11 size targets from 0.4 to 10 MB**. **Pose-Free** estimates cameras and fits a native scene from unposed photos. **Compact** takes the same input and produces a standalone file under a size limit.
 
 <a id="reconstruction-speed"></a>
 
@@ -73,31 +73,47 @@ One MB equals 1,000,000 bytes. [Per-scene measurements](reference/compression.cs
 
 </details>
 
-## Agentic GS Compact
+## Agentic GS Pose-Free
 
-From decoded photos to a compressed file, **Compact 1 s** averaged **0.904 s**, **3.945 MB** and **28.198 dB** at the 4 MB target. This includes upload, camera recovery, fitting and encoding. Each time and size pair starts independently from RGB.
+Pose-Free estimates cameras and reconstructs a native Gaussian model from overlapping RGB photos. It needs no input poses or point cloud. The table averages 13 development scenes. Timing starts with RGB on the GPU and includes camera estimation.
 
-![Agentic GS Compact](docs/figures/compact-en.png)
+| Budget | Pose estimation | Total time | Model size | PSNR ↑ | SSIM ↑ | LPIPS ↓ | FPS ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 s | 0.257 s | 0.911 s | 276.91 MB | 29.090 dB | 0.8619 | 0.1487 | 1,269 |
+| 10 s | 0.585 s | 9.666 s | 299.32 MB | 29.699 dB | 0.8784 | 0.1249 | 1,570 |
 
-At the **8 MB cap**, each row covers the same 13 development scenes and seeds 42, 0, 1 and 2. The error term is the sample SD across seed means.
+[Source](variants/pose-free) · [Scene measurements](reference/pose-free.csv) · [Usage and timing](docs/POSE_FREE.md) · [Release checks](docs/VALIDATION.md#pose-free)
 
-| Budget | Trial | File time | Size | PSNR ± SD ↑ | SSIM ↑ | LPIPS ↓ | FPS ↑ |
-|---|---|---:|---:|---:|---:|---:|---:|
-| 0.5 s | #131 | 0.461 s | 7.970 MB | 27.260 ± 0.059 | 0.7941 | 0.2855 | 3,243 |
-| 1 s | #89 | 0.901 s | 7.722 MB | 28.276 ± 0.012 | 0.8291 | 0.2431 | 2,925 |
-| 10 s | #97 | 9.330 s | 7.807 MB | 29.151 ± 0.011 | 0.8587 | 0.1922 | 2,622 |
-
-All images participate in camera estimation. Only training views supply appearance. The 0.5 s target applies to the 13-scene mean per size and seed. The other budgets apply per file. Of 781 attempts, 780 delivered files. One 1 s fit on Room at 8 MB required a retry. A 4 MB Treehill fit took 1.177 s and remains in the table.
-
-[All 15 points](reference/compact-summary.csv) · [Scene measurements](reference/compact.csv) · [Protocol and usage](docs/COMPACT.md) · [Release checks](docs/VALIDATION.md#compact)
-
-Run the commands below in this directory after installing the [standard dependencies](#quickstart). Supply a scene directory containing only an `images/` folder of JPEG or PNG photos.
+Install the [standard dependencies](#quickstart) first. The scene directory only needs an `images/` folder of JPEG or PNG photos.
 
 ```bash
-python benchmark.py --reference --profiles compact --four-seeds
+python benchmark.py --reference --profiles pose-free
+python -m pip install -r requirements-compact.txt
+python build.py --only pose-free -j 4
+python agentic_gs.py pose-free --scene data/mip_nerf360/garden --seconds 1 --out runs/pose-free
+python agentic_gs.py evaluate --model runs/pose-free --scene data/mip_nerf360/garden --lpips
+python agentic_gs.py render --model runs/pose-free --out runs/pose-free-views
+```
+
+## Agentic GS Compact
+
+Compact turns unposed photos into a standalone compressed scene. Each file size gets an independent fit. Timing includes RGB upload, camera estimation, fitting and encoding. Results below average 13 development scenes at the **8 MB cap**.
+
+| Budget | Delivery | File size | PSNR ↑ | SSIM ↑ | LPIPS ↓ | FPS ↑ |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.5 s | 0.461 s | 7.970 MB | 27.260 dB | 0.7941 | 0.2855 | 3,243 |
+| 1 s | 0.901 s | 7.722 MB | 28.276 dB | 0.8291 | 0.2431 | 2,925 |
+| 10 s | 9.330 s | 7.807 MB | 29.151 dB | 0.8587 | 0.1922 | 2,622 |
+
+The 0.5 s budget applies to the 13-scene mean at each size. The other budgets apply per file. Both unposed pipelines use all photos for camera estimation and only training views for appearance fitting.
+
+[Source](variants/compact) · [All 15 points](reference/compact-summary.csv) · [Scene measurements](reference/compact.csv) · [Usage and timing](docs/COMPACT.md) · [Release checks](docs/VALIDATION.md#compact)
+
+```bash
+python benchmark.py --reference --profiles compact
 python -m pip install -r requirements-compact.txt
 python build.py --only compact -j 4
-python agentic_gs.py compact --scene data/mip_nerf360/garden --seconds 1 --bytes 4000000 --seed 42 --out runs/compact
+python agentic_gs.py compact --scene data/mip_nerf360/garden --seconds 1 --bytes 4000000 --out runs/compact
 python agentic_gs.py evaluate --model runs/compact --scene data/mip_nerf360/garden --lpips
 python agentic_gs.py render --model runs/compact --out runs/compact-views
 ```
@@ -216,6 +232,7 @@ From the RSI-3D repository root, use the [custom task guide](../../bench/custom/
 | [variants/1s](variants/1s) | Quantized attributes, Walsh detail terms and coded residuals |
 | [variants/10s](variants/10s) | Longer optimization with a projected angular residual field |
 | [variants/light](variants/light) | Solo17 rate allocation, quantization-aware refinement, range coding and decoding |
+| [variants/pose-free](variants/pose-free) | Camera recovery and native Gaussian reconstruction from RGB |
 | [variants/compact](variants/compact) | Shared and budget-specific pose estimation, fitting and encoding |
 | [variants/stream](variants/stream) | Online reconstruction, rate allocation and the standalone LGS1 player |
 | [reference](reference) | Trial digests, input fingerprints and frozen measurements |

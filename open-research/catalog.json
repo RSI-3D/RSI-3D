@@ -22,9 +22,11 @@
               "detail": ["Measure the delay for each frame and check how well moving details hold up in a new view.", "记录每一帧的延迟，在新视角下检查运动细节。"]
             },
             {
-              "id": "pose-free", "title": ["Pose-Free", "无位姿重建"], "stage": "open",
-              "summary": ["How can we recover camera poses and scene geometry from unordered photos?", "如何从无序照片中估计相机位姿并重建场景？"],
-              "detail": ["Shuffle the same photos and compare camera alignment and novel-view quality across runs.", "打乱同一组照片的顺序，比较不同轮次的相机对齐误差与新视角画质。"]
+              "id": "pose-free", "title": ["Agentic GS Pose-Free", "Agentic GS Pose-Free"], "stage": "results",
+              "summary": ["Recover cameras and reconstruct native Gaussian scenes directly from RGB photos.", "从 RGB 照片估计相机并重建原生高斯模型。"],
+              "detail": ["Across 13 development scenes, the 1 s profile averaged 0.911 s and 29.090 dB PSNR. The 10 s profile averaged 9.666 s and 29.699 dB. Timing starts with RGB on the GPU.", "在 13 个开发场景上，1 秒档平均耗时 0.911 秒，PSNR 为 29.090 dB。10 秒档为 9.666 秒、29.699 dB。从 RGB 已在显存中开始计时。"],
+              "project": "agentic-gs#pose-free",
+              "credits": [{"id": "rsi-3d", "role": ["Camera estimation, reconstruction and evaluation", "相机估计、重建与评测"]}]
             },
             {
               "id": "sparse-view-3d", "title": ["Sparse-View 3D", "稀疏视角三维重建"], "stage": "open",
@@ -58,7 +60,7 @@
             {
               "id": "agentic-gs-compact", "title": ["Agentic GS Compact", "Agentic GS Compact"], "stage": "results",
               "summary": ["Estimate camera poses, fit Gaussians and encode one independent file from RGB photos.", "用无位姿照片估计相机、拟合高斯并编码为独立文件。"],
-              "detail": ["With a 4 MB cap, the 1 s pipeline averaged 0.904 s from RGB upload to file delivery, 3.945 MB and 28.198 dB across 13 development scenes and four seeds.", "1 秒方案在 4 MB 上限下，从 RGB 上传到文件交付平均用时 0.904 秒。13 个开发场景四种子平均为 3.945 MB、28.198 dB。"],
+              "detail": ["With a 4 MB cap, the 1 s pipeline averaged 0.904 s from RGB upload to file delivery, 3.945 MB and 28.198 dB across 13 development scenes.", "1 秒方案在 4 MB 上限下，从 RGB 上传到文件交付平均用时 0.904 秒。13 个开发场景平均为 3.945 MB、28.198 dB。"],
               "project": "agentic-gs#compact",
               "credits": [{"id": "rsi-3d", "role": ["Unposed reconstruction and independent coding", "无位姿重建与独立编码"]}]
             },

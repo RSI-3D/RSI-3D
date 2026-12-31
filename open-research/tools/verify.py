@@ -160,7 +160,7 @@ def verify_public_inputs():
     registry = catalog.load()
     cases = [r for _, _, r in catalog.entries(registry)]
     done = {r["id"] for r in cases if r["stage"] == "results"}
-    check({"real-time-3d", "agentic-gs-light", "agentic-gs-stream", "agentic-gs-compact"} <= done, "Missing Agentic GS case")
+    check({"real-time-3d", "pose-free", "agentic-gs-light", "agentic-gs-stream", "agentic-gs-compact"} <= done, "Missing Agentic GS case")
     for path, content in research_index.outputs():
         check(
             path.read_text() == content,
@@ -186,7 +186,7 @@ def verify_public_inputs():
             source = (
                 CASE / "docs" if name in ("replay.csv", "reproduction.csv") else STUDY
             ) / name
-        if key in ("agentic-gs/data/compact.csv", "agentic-gs/data/compact-summary.csv"):
+        if key in ("agentic-gs/data/pose-free.csv", "agentic-gs/data/compact.csv", "agentic-gs/data/compact-summary.csv"):
             source = REFERENCE / name
         check(
             hashlib.sha256(source.read_bytes()).hexdigest() == frozen[key],
@@ -224,8 +224,12 @@ def verify_workflows():
         and all(r["scenes"] == 6 and r["frames"] == 1800 for r in stream.values()),
         "Agentic GS Stream archive does not cover all 42 recordings",
     )
+    native = json.loads(cli("open-research", "agentic-gs", "--reference", "--profiles", "pose-free"))
+    check({r["profile"]: r["trial"] for r in native} == {"pose-free-1s": 143, "pose-free-10s": 134}
+          and all(r["scenes"] == 13 and r["on_time"] == r["fits"] == 52 for r in native),
+          "Incomplete Pose-Free measurements")
     compact = json.loads(cli("open-research", "agentic-gs", "--reference",
-                             "--profiles", "compact", "--four-seeds"))
+                             "--profiles", "compact"))
     expected = read(REFERENCE / "compact-summary.csv")
     check(len(compact) == len(expected) == 15, "Incomplete Compact results")
     for point, archived in zip(compact, expected):

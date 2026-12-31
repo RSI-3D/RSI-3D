@@ -100,7 +100,7 @@
   <ul class="newsItems">
    <li>
     <time datetime="2026-12-31">2026/12/31</time>
-    <div><p><a href="#compact">Agentic GS Compact</a><span data-z=" 可从无位姿照片直接生成独立压缩文件。"> reconstructs and compresses scenes from unposed photos.</span></p></div>
+    <div><p><a href="#pose-free">Agentic GS Pose-Free</a><span data-z=" 和 "> and </span><a href="#compact">Compact</a><span data-z=" 均从无位姿照片重建场景，分别输出原生模型和压缩文件。"> recover cameras from photos and deliver native or compressed scenes.</span></p></div>
    </li>
    <li>
     <time datetime="2026-12-30">2026/12/30</time>
@@ -143,7 +143,7 @@
   <article>
    <div class="findingNumber">+0.342 <span>dB</span></div>
    <h3><a href="#budget-evidence"><span data-z="同样 10 秒，画质与帧率如何取舍？">Two ways to spend 10 seconds</span><svg><use href="#arrow"/></svg></a></h3>
-   <p data-z="在四个种子的配对测试中，原生 10 秒版的平均 PSNR 高出 0.342 dB。将 1 秒版延长到 10 秒训练，渲染帧率则高出 54.1%。">Across four paired seeds, the native 10 s build averaged 0.342 dB higher PSNR. The 1 s build trained for 10 s rendered 54.1% more frames per second.</p>
+   <p data-z="原生 10 秒版的平均 PSNR 高出 0.342 dB。将 1 秒版延长到 10 秒训练，渲染帧率则高出 54.1%。">The native 10 s build averaged 0.342 dB higher PSNR. The 1 s build trained for 10 s rendered 54.1% more frames per second.</p>
   </article>
   <article>
    <div class="findingNumber">29.263 <span data-z="dB · 8 MB 档">dB at 8 MB</span></div>
@@ -334,12 +334,25 @@
  </div>
  <p class="rdSynthesis" data-z="在 13 个开发场景上，2 MB 档平均为 1.951 MB、28.700 dB，8 MB 档平均为 7.814 MB、29.263 dB。">Across 13 development scenes, the 2 MB target averaged 1.951 MB and 28.700 dB. The 8 MB target averaged 7.814 MB and 29.263 dB.</p>
 </section>
+<section id="pose-free" class="wrap" aria-labelledby="poseFreeTitle">
+ <div class="studyTop">
+  <h2 id="poseFreeTitle">Agentic GS Pose-Free</h2>
+  <a class="file" href="data/pose-free.csv" download><svg><use href="#download"/></svg><span data-z="逐景记录">Scene measurements</span> CSV</a>
+ </div>
+ <p class="sectionLead" data-z="从 RGB 照片估计相机并重建原生高斯模型，无需输入位姿或点云。下表为 13 个开发场景的均值，计时从照片已在显存中开始，包含相机估计。">Pose-Free recovers cameras and reconstructs a native Gaussian model from RGB photos. Results average 13 development scenes. Total time starts with RGB on the GPU and includes camera estimation.</p>
+ <div class="tableWrap" role="region" aria-labelledby="poseFreeTitle" tabindex="0">
+  <table><thead><tr><th data-z="时间预算">Budget</th><th data-z="相机估计">Pose estimation</th><th data-z="重建总耗时">Total time</th><th data-z="模型体积">Model size</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>FPS ↑</th></tr></thead>
+   <tbody id="poseFreeValues"><!--pose-free-rows--></tbody>
+  </table>
+ </div>
+</section>
+
 <section id="compact" class="wrap" aria-labelledby="compactTitle">
  <div class="studyTop">
   <h2 id="compactTitle">Agentic GS Compact</h2>
   <a class="file" href="data/compact.csv" download><svg><use href="#download"/></svg><span data-z="逐景记录">Scene measurements</span> CSV</a>
  </div>
- <p class="sectionLead" data-z="从 RGB 上传到压缩文件交付，计时包含相机估计、重建和编码。每个体积独立从照片开始，均值覆盖 13 个开发场景和 4 个种子。">The clock runs from RGB upload through pose estimation, reconstruction and file delivery. Each size starts from photos. Means cover 13 development scenes and four seeds.</p>
+ <p class="sectionLead" data-z="每个体积独立重建，计时包含 RGB 上传、相机估计、重建和编码。下表为 13 个开发场景的均值。">Each file size gets an independent fit. Delivery includes RGB upload, camera estimation, reconstruction and encoding. Results average 13 development scenes.</p>
  <div class="compactBar">
   <label><span data-z="文件上限">File cap</span>
    <select id="compactCap"><option>0.5 MB</option><option>1 MB</option><option>2 MB</option><option>4 MB</option><option selected>8 MB</option></select>
@@ -347,11 +360,11 @@
   <a class="file" href="data/compact-summary.csv" download><span data-z="全部 15 个点">All 15 points</span> CSV</a>
  </div>
  <div class="tableWrap" role="region" aria-labelledby="compactTitle" tabindex="0">
-  <table><thead><tr><th data-z="时间预算">Budget</th><th data-z="交付时间">Delivery</th><th data-z="文件体积">Size</th><th>PSNR ± SD ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>FPS ↑</th></tr></thead>
+  <table><thead><tr><th data-z="时间预算">Budget</th><th data-z="交付时间">Delivery</th><th data-z="文件体积">Size</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>FPS ↑</th></tr></thead>
    <tbody id="compactValues" aria-live="polite"></tbody>
   </table>
  </div>
- <p class="compactNote" data-z="0.5 秒档按每个种子、每个体积的 13 景均值判定。其余两档逐文件计时。1 秒档中，Treehill 的 4 MB 文件用时 1.177 秒，Room 的 8 MB 文件重试了一次。">The 0.5 s budget applies to the 13-scene mean for each seed and size. Other budgets apply per file. At 1 s, Treehill took 1.177 s for 4 MB and Room needed a retry for 8 MB.</p>
+ <p class="compactNote" data-z="0.5 秒档按每个体积的 13 景均值判定。其余两档逐文件计时。1 秒档中，Treehill 的 4 MB 文件用时 1.177 秒，Room 的 8 MB 文件重试了一次。">The 0.5 s budget applies to the 13-scene mean for each size. Other budgets apply per file. At 1 s, Treehill took 1.177 s for 4 MB and Room needed a retry for 8 MB.</p>
  <script type="application/json" id="compactData"><!--compact-data--></script>
  <script>
  (() => {
@@ -368,7 +381,7 @@
        head.scope = "row";
        head.textContent = r.profile.slice(8, -1) + " s";
        tr.append(head);
-       const values = [fmt("file_s")+" s", fmt("mean_MB")+" MB", fmt("psnr")+" ± "+fmt("psnr_seed_sd"),
+       const values = [fmt("file_s")+" s", fmt("mean_MB")+" MB", fmt("psnr"),
                        fmt("ssim",4), fmt("lpips",4), fmt("fps",0)];
        for (const value of values) tr.insertCell().textContent = value;
      }
@@ -431,7 +444,7 @@
 <details><summary data-z="研发设置与适用范围">Research setup and scope</summary><div class="notes3">
 <div><h3 data-z="谁在做研究">Research setup</h3><p data-z="研究者设定问题、预算和指标，GPT-6.3 Astra（max）修改训练器与渲染器。Fast 的三个档位各用一张 RTX 4090 研发 6 小时。Light 在一张 RTX 4090 上连续研发 24 小时，允许公开检索。">Researchers set the goals, budgets and metrics. GPT-6.3 Astra (max) modified the trainer and renderer. Each Fast configuration had six hours on one RTX 4090. Light had 24 continuous hours on one RTX 4090. Public web search was available.</p></div>
 <div><h3 data-z="计时边界">What the clock measures</h3><p data-z="从公共输入准备完成到同步交付模型，包含新增计算。位姿估计、数据加载、初始点云等公共准备不计时。三档用时按 13 个场景的平均值报告。">The clock runs from prepared inputs to synchronized model delivery, including all added computation. Pose estimation, loading and shared initialization are excluded. We report the mean time over all 13 scenes for each budget.</p></div>
-<div><h3 data-z="如何解读结果">Scope of the results</h3><p data-z="13 个场景全部用于开发。主评测用种子 0，在 378 个留出视角上测量。只在前序 Bench 中做了隐藏场景测试。每组只研发一次，组间差异包含研发过程本身的随机性。四种子的延时对照只重复训练，未重复研发。">All 13 scenes were available during development. The main evaluation used 378 held-out views and seed 0. Only the original Bench used hidden scenes. We ran each research condition once. The four-seed time comparison repeats training with fixed code. It does not measure variation across research runs.</p></div>
+<div><h3 data-z="如何解读结果">Scope of the results</h3><p data-z="13 个场景全部用于开发。主评测用种子 0，在 378 个留出视角上测量。只在前序 Bench 中做了隐藏场景测试。每组只研发一次，组间差异包含研发过程本身的随机性。延时对照只重复训练，未重复研发。">All 13 scenes were available during development. The main evaluation used 378 held-out views and seed 0. Only the original Bench used hidden scenes. We ran each research condition once. The time comparison repeats training with fixed code. It does not measure variation across research runs.</p></div>
 </div>
 </details>
 <details id="reproduction"><summary data-z="开源代码复现结果">Reproducing the published results</summary>

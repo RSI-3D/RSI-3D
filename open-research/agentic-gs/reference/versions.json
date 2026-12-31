@@ -65,5 +65,21 @@
     "mode": "independent",
     "budget_ms": 10000,
     "timing_rule": "each scene and cap"
+  },
+  "pose-free-1s": {
+    "name": "Agentic GS Pose-Free",
+    "trial": 143,
+    "upstream_tree_sha256": "246754392dc711b097d364e86a4c687b1c91586f5944de1d8463f7e53299d4bf",
+    "budget_ms": 1000,
+    "mode": "native",
+    "timing_rule": "GPU-ready RGB to private GPU model, per scene"
+  },
+  "pose-free-10s": {
+    "name": "Agentic GS Pose-Free",
+    "trial": 134,
+    "upstream_tree_sha256": "fc2eadb80a92c8da9ad4228b6ea701494b24456f6c7c8618b07bc1792f87ae51",
+    "budget_ms": 10000,
+    "mode": "native",
+    "timing_rule": "GPU-ready RGB to private GPU model, per scene"
   }
 }

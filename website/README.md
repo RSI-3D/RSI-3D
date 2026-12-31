@@ -14,7 +14,7 @@ python3 website/build.py --media ../rsi-3d.github.io --verify
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/site
 ```
 
-Open [the local homepage](http://127.0.0.1:8000/), [Open Research directory](http://127.0.0.1:8000/cases.html), [Blog](http://127.0.0.1:8000/blog.html) or [Agentic GS](http://127.0.0.1:8000/agentic-gs/). The output defaults to `dist/site`. Use `--out` with a new directory for another build. The builder verifies each media file and stages the output before moving it into place. The optional `--verify` flag compares all 422 files with the 31 December 2026 preview.
+Open [the local homepage](http://127.0.0.1:8000/), [Open Research directory](http://127.0.0.1:8000/cases.html), [Blog](http://127.0.0.1:8000/blog.html) or [Agentic GS](http://127.0.0.1:8000/agentic-gs/). The output defaults to `dist/site`. Use `--out` with a new directory for another build. The builder verifies each media file and stages the output before moving it into place. The optional `--verify` flag compares all 423 files with the 31 December 2026 preview.
 
 Read *Why we started RSI-3D* in [English](http://127.0.0.1:8000/blog.html#blog/2026-12-30-why-rsi-3d) or [Chinese](http://127.0.0.1:8000/blog.html?lang=zh#blog/2026-12-30-why-rsi-3d). The build embeds the interactive charts, fonts and Garden comparison in `blog.html` for offline reading.
 

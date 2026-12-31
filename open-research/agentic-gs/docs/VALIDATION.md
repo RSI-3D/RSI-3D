@@ -46,8 +46,14 @@ The codec uses a shared fit and writes a self-contained stream for each target. 
 
 Run `python -m unittest discover -s tests` for the data, scoring and file checks. The SHA256SUMS manifest covers the source distribution. No photographs, binary models, compiled libraries or pretrained weights are included.
 
+## Pose-Free
+
+For [1 s and 10 s](POSE_FREE.md) the reference table contains 104 fits. We checked the upstream revisions, scene inputs, camera counts, serialized sizes, per-view quality averages and consistency flags. All fits met their respective time budgets. The [source manifest](../reference/pose-free-sources.csv) identifies the components for each build.
+
+On Garden the public CLI reproduced the input digest at seed 42. The 1 s and 10 s smoke tests took 0.899 s and 9.612 s and reached 28.399 dB and 29.085 dB. All 24 views in each fresh fit were byte-identical across three shuffled render sweeps. The first view also matched a separate process. Replaying the two archived native packages with the public renderer reproduced all 48 original RGB8 hashes. These checks use one scene and do not replace the reported 13-scene measurements.
+
 ## Compact
 
-The [four-seed study](COMPACT.md) includes 780 files from 13 development scenes, 15 operating points and four seeds. The host verified 22,680 view scores. All delivered files and a separate aborted attempt are accounted for in the [per-scene table](../reference/compact.csv). The 1 s profile has one late file at 4 MB and one retry at 8 MB. The [summary](../reference/compact-summary.csv) keeps the late file and reports the number of seeds meeting every measured limit after delivery.
+The [Compact study](COMPACT.md) includes 780 files from 13 development scenes, 15 operating points and four seeds. The host verified 22,680 view scores. All delivered files and a separate aborted attempt are accounted for in the [per-scene table](../reference/compact.csv). The 1 s profile has one late file at 4 MB and one retry at 8 MB. The [summary](../reference/compact-summary.csv) keeps the late file and reports the number of seeds meeting every measured limit after delivery.
 
 The public launcher was tested separately on Garden at seed 42. All three [fresh fits](compact-reproduction.csv) matched the original input digest. Their first decoded frames agreed with independent rendering. Three shuffled sweeps agreed on all 24 views of each new file. The compiled release also [rendered 15 archived Garden files](compact-replay.csv), covering all budgets and targets at seed 42. All 360 RGB8 frame digests matched. These release checks are separate from the four-seed performance measurements.

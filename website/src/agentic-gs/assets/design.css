@@ -1819,8 +1819,8 @@ footer .dataSources a:is(:hover,:focus-visible){color:#fff;text-decoration:under
   footer .dataSources a{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;white-space:normal}
 }
 
-#compact{padding-block:clamp(32px,5vw,70px);border-top:1px solid var(--rule)}
+#pose-free,#compact{padding-block:clamp(32px,5vw,70px);border-top:1px solid var(--rule)}
 #compact .compactBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
 #compact select{font:inherit;font-weight:550;color:var(--blue);border:0;border-bottom:1px solid var(--rule);background:transparent;padding:6px 2px;margin-left:8px}
-#compact table{font-variant-numeric:tabular-nums}
+#pose-free table,#compact table{font-variant-numeric:tabular-nums}
 #compact .compactNote{margin-top:16px;line-height:1.6;font-size:14px;color:var(--sub)}

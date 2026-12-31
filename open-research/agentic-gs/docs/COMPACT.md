@@ -1,12 +1,12 @@
 # Agentic GS Compact
 
-[Project](../README.md#agentic-gs-compact) · [中文](../README.zh-CN.md#agentic-gs-compact) · [Scene records](../reference/compact.csv) · [Four-seed means](../reference/compact-summary.csv)
+[Project](../README.md#agentic-gs-compact) · [中文](../README.zh-CN.md#agentic-gs-compact) · [Scene records](../reference/compact.csv) · [Summary](../reference/compact-summary.csv)
 
 Compact turns unposed RGB photos into one standalone scene at a selected time and file budget. Camera estimation runs inside the timed interval. For a different size, rerun from the photos. The decoder uses the delivered bytes and a query camera. No photographs, sparse reconstruction or learned scene state accompany the file.
 
 ## Run on photographs
 
-From `open-research/agentic-gs`, use the [standard environment](../README.md#quickstart) with Python 3.10, CUDA 12.6, PyTorch 2.4.0 and a 24 GB RTX 4090. The optional Compact fitting dependency is pycolmap-cuda12 4.2.1. Compiling just Compact skips Fast's nearest-neighbor initializer. The commands below assume a fresh environment.
+From `open-research/agentic-gs`, use the [standard environment](../README.md#quickstart) with Python 3.10, CUDA 12.6, PyTorch 2.4.0 and a 24 GB RTX 4090. The shared Pose-Free and Compact fitting dependency is pycolmap-cuda12 4.2.1. Compiling just Compact skips Fast's nearest-neighbor initializer. The commands below assume a fresh environment.
 
 ```sh
 python -m pip install -r requirements-lock.txt -r requirements-compact.txt

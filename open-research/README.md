@@ -14,6 +14,10 @@ Each project defines its own experiment. Only official tasks contribute to the [
 
 The 1 s model averaged 0.876 s of fitting and 29.125 dB PSNR across 13 development scenes at seed 0. Timing starts after the inputs are ready.
 
+### [Agentic GS Pose-Free](agentic-gs/README.md#agentic-gs-pose-free) · RSI-3D Team
+
+Across 13 development scenes, the 1 s profile averaged 0.911 s and 29.090 dB PSNR. The 10 s profile averaged 9.666 s and 29.699 dB. Timing starts with RGB on the GPU.
+
 ### [Agentic GS Light](agentic-gs/README.md#agentic-gs-light) · RSI-3D Team
 
 At the 8 MB target, the compressed scenes averaged 7.814 MB and 29.263 dB PSNR across 13 development scenes at seed 0.
@@ -24,7 +28,7 @@ At 100 Mbps, six N3DV scenes averaged 33.02 dB PSNR, 20.28 ms for reconstruction
 
 ### [Agentic GS Compact](agentic-gs/README.md#agentic-gs-compact) · RSI-3D Team
 
-With a 4 MB cap, the 1 s pipeline averaged 0.904 s from RGB upload to file delivery, 3.945 MB and 28.198 dB across 13 development scenes and four seeds.
+With a 4 MB cap, the 1 s pipeline averaged 0.904 s from RGB upload to file delivery, 3.945 MB and 28.198 dB across 13 development scenes.
 
 [How Agentic GS developed](agentic-gs/study/README.md) · [Reproduce the results](agentic-gs/README.md#quickstart)
 
@@ -39,7 +43,6 @@ These are proposals for future study. Follow a reference link to inspect a possi
 | Topic | Research question | Reference |
 | --- | --- | --- |
 | Real-Time 4D | Can a moving scene be reconstructed in real time without looking ahead? | — |
-| Pose-Free | How can we recover camera poses and scene geometry from unordered photos? | — |
 | Sparse-View 3D | How much detail can a few calibrated views recover? | — |
 | Sparse-View 4D | How few cameras can capture fast motion without ghosting? | — |
 | Progressive Streaming | Which parts of a scene should arrive first on a slow connection? | — |
@@ -75,6 +78,7 @@ These are proposals for future study. Follow a reference link to inspect a possi
 **RSI-3D Team**
 
 - Agentic GS Fast · Reconstruction algorithm and evaluation
+- Agentic GS Pose-Free · Camera estimation, reconstruction and evaluation
 - Agentic GS Light · Scene compression and quality evaluation
 - Agentic GS Stream · Online reconstruction, codec and evaluation
 - Agentic GS Compact · Unposed reconstruction and independent coding

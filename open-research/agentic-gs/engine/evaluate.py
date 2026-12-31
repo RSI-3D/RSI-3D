@@ -123,7 +123,7 @@ def score(pred, target, window, loss):
 def run(profile, package, poses, scene=None, images=None, lpips=False, repeats=3):
     if not poses:
         raise ValueError("Empty camera list")
-    if profile.startswith("compact-"):
+    if profile.startswith(("compact-", "pose-free-")):
         from compact import compact_camera
 
         cameras = [compact_camera(row) for row in poses]

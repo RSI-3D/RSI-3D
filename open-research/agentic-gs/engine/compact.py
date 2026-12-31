@@ -116,7 +116,7 @@ def worker(role, directory, seed, seconds, target):
                OMP_NUM_THREADS="2" if role == "render" else "4",
                OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", RSI_FIT_LIMIT=str(seconds),
                RSI_E2E_SECONDS=str(seconds))
-    if role != "render":
+    if role != "render" and target is not None:
         env.update(PRODUCT_MODE="single", RD_TARGET_BYTES=str(target), RD_LEVELS=json.dumps([target]))
     with tempfile.TemporaryDirectory() as scratch, contextlib.ExitStack() as owned:
         parent, child = socket.socketpair()
@@ -140,8 +140,9 @@ def worker(role, directory, seed, seconds, target):
 def receive(link, mem, stack, cap):
     import torch
 
-    info = rsi_package.parse(bytes(recv(link, rsi_package.PACKET)))
-    if (len(info.fields) != 1 or next(iter(info.fields.values()))["dtype"] != "uint8"
+    descriptor = bytes(recv(link, rsi_package.PACKET))
+    info = rsi_package.parse(descriptor)
+    if cap is not None and (len(info.fields) != 1 or next(iter(info.fields.values()))["dtype"] != "uint8"
             or not 0 < info.size <= cap):
         raise ValueError("Unexpected encoded scene buffer")
     shared, handle = stack.enter_context(mem.export(info.size))
@@ -152,6 +153,8 @@ def receive(link, mem, stack, cap):
     expect(link, b"F")
     mem.copy(private.data_ptr(), shared, info.size, torch.cuda.current_stream().cuda_stream)
     mem.call("cuCtxSynchronize")
+    if cap is None:
+        return descriptor, info, private
     return private.cpu().numpy().tobytes(), info.count
 
 

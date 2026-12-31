@@ -12,7 +12,7 @@ import sys
 import tempfile
 import time
 
-from profiles import COMPACT, COMPACT_RATES, PROFILES, RATES, TRIAL, canonical_profile, check_codec
+from profiles import COMPACT, COMPACT_RATES, POSE_FREE, UNPOSED, PROFILES, RATES, TRIAL, canonical_profile, check_codec
 from variants.stream.cli import add_stream_commands
 
 ROOT = Path(__file__).resolve().parent
@@ -43,13 +43,17 @@ def sha(path):
 
 
 def check_build(profile, training):
-    if profile in COMPACT:
+    if profile in UNPOSED:
         src = ROOT / "build" / profile / "gs"
-        libs = ["inference.so", "libentropy.so"]
+        libs = ["inference.so"]
+        if profile in COMPACT:
+            libs.append("libentropy.so")
+        elif training:
+            libs.append("knn.so")
         if training:
             libs += ["libflashsfm.so", "fit.so"]
         if any(not (src / name).is_file() for name in libs):
-            raise ValueError(f"Build Compact first with python build.py --only {profile}")
+            raise ValueError(f"Build this profile first with python build.py --only {profile}")
         return
     if profile not in TRIAL:
         raise ValueError("Unknown profile")
@@ -167,19 +171,19 @@ def render(args):
     if args.task == "evaluate":
         if args.out is None and not (args.model / "fit.json").is_file():
             raise ValueError("For a raw model give --out metrics.json")
-        if profile in COMPACT:
+        if profile in UNPOSED:
             from compact import photo_split
 
             if not (args.model / "fit.json").is_file():
-                raise ValueError("Compact evaluation needs its run directory and estimated cameras")
+                raise ValueError("Unposed evaluation needs its run directory and estimated cameras")
             meta = json.loads((args.model / "fit.json").read_text())
             poses = json.loads((args.model / "cameras.json").read_text())
             aliases, _, _, held = photo_split(args.scene, meta["seed"])
             if meta["all_views"] or [cam["name"] for cam in poses] != [aliases[n] for n in held]:
-                raise ValueError("Compact evaluation requires matching held-out images")
+                raise ValueError("Unposed evaluation requires matching held-out images")
         else:
             _, poses = scene_split(args.scene)
-        if profile not in COMPACT and (args.model / "fit.json").exists():
+        if profile not in UNPOSED and (args.model / "fit.json").exists():
             meta = json.loads((args.model / "fit.json").read_text())
             if meta["all_views"] or poses != json.loads((args.model / "cameras.json").read_text()):
                 raise ValueError("Evaluation requires the matching held-out split")
@@ -202,11 +206,11 @@ def render(args):
     if args.task == "evaluate":
         if (args.model / "fit.json").exists():
             row["model_hashes"] = meta["hashes"]
-        if profile in COMPACT:
+        if profile in UNPOSED:
             first_hash = row["per_view"][poses[0]["name"]]["rgb_sha256"]
             row["first_frame_matches"] = first_hash == meta["first_rgb_sha256"]
             if not row["first_frame_matches"] or row["identical_rgb"] is False:
-                raise ValueError("Compact independent rendering mismatch")
+                raise ValueError("Independent rendering mismatch")
         dest = args.out or args.model / "metrics.json"
         dump(dest, row)
     print(json.dumps({k: v for k, v in row.items() if k != "per_view"}, indent=2))
@@ -245,6 +249,7 @@ def main():
     add_stream_commands(tasks)
     for name, help_text in [
         ("train", "Fit an Agentic GS Fast model at a chosen time budget"),
+        ("pose-free", "Estimate poses and fit a native Gaussian model from RGB photos"),
         ("compact", "Estimate poses and deliver one size-limited scene from RGB photos"),
         ("compress", "Fit Agentic GS Light (Solo17) and encode standalone streams"),
         ("evaluate", "Compute held-out metrics and synchronized render FPS"),
@@ -254,14 +259,16 @@ def main():
         cmd = tasks.add_parser(name, help=help_text)
         cmd.set_defaults(scene=None, lpips=False, quick=(name == "render"))
         if name != "render":
-            cmd.add_argument("--scene", type=Path, required=True, help="root with images/" if name == "compact" else "scene root")
-        if name in ("train", "compress", "compact"):
+            cmd.add_argument("--scene", type=Path, required=True, help="root with images/" if name in ("compact", "pose-free") else "scene root")
+        if name in ("train", "compress", "compact", "pose-free"):
             cmd.add_argument("--seed", type=int, default=0)
             cmd.add_argument(
                 "--all-views", action="store_true", help="fit all cameras for custom rendering only"
             )
             cmd.add_argument("--out", type=Path, required=True, help="new run directory")
-            if name == "compact":
+            if name == "pose-free":
+                cmd.add_argument("--seconds", choices=(1, 10), type=int, default=1)
+            elif name == "compact":
                 cmd.add_argument("--seconds", choices=(0.5, 1, 10), type=float, default=1)
                 cmd.add_argument("--bytes", dest="target", choices=COMPACT_RATES, type=int, default=4000000)
             elif name == "train":
@@ -288,7 +295,7 @@ def main():
             cmd.add_argument(
                 "--profile",
                 type=canonical_profile,
-                choices=(*TRIAL, *COMPACT),
+                choices=(*TRIAL, *UNPOSED),
                 help="required for raw reconstruction packages",
             )
             if name == "evaluate":
@@ -306,7 +313,7 @@ def main():
         else:
             cmd.add_argument("--out", type=Path, help="write the held-out camera list as JSON")
     args = parser.parse_args()
-    if args.task in ("compress", "train", "compact") and not 0 <= args.seed < 2**32:
+    if args.task in ("compress", "train", "compact", "pose-free") and not 0 <= args.seed < 2**32:
         parser.error("Use a seed in [0, 2^32)")
     if args.task == "compress" and args.rates and len(args.rates) != len(set(args.rates)):
         parser.error("Choose distinct rate targets")
@@ -317,6 +324,12 @@ def main():
     try:
         if args.task == "stream":
             args.action(args)
+        elif args.task == "pose-free":
+            import pose_free
+
+            args.profile = f"pose-free-{args.seconds}s"
+            check_build(args.profile, True)
+            pose_free.fit(args, POSE_FREE[args.profile], ROOT / "build" / args.profile)
         elif args.task == "compact":
             import compact
 

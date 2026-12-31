@@ -14,6 +14,10 @@
 
 在 13 个开发场景上，1 秒版平均拟合时间为 0.876 秒，平均 PSNR 为 29.125 dB。使用种子 0，从输入就绪后开始计时。
 
+### [Agentic GS Pose-Free](agentic-gs/README.zh-CN.md#agentic-gs-pose-free) · RSI-3D Team
+
+在 13 个开发场景上，1 秒档平均耗时 0.911 秒，PSNR 为 29.090 dB。10 秒档为 9.666 秒、29.699 dB。从 RGB 已在显存中开始计时。
+
 ### [Agentic GS Light](agentic-gs/README.zh-CN.md#agentic-gs-light) · RSI-3D Team
 
 在 8 MB 的目标体积下，13 个开发场景平均占用 7.814 MB，平均 PSNR 为 29.263 dB，种子为 0。
@@ -24,7 +28,7 @@
 
 ### [Agentic GS Compact](agentic-gs/README.zh-CN.md#agentic-gs-compact) · RSI-3D Team
 
-1 秒方案在 4 MB 上限下，从 RGB 上传到文件交付平均用时 0.904 秒。13 个开发场景四种子平均为 3.945 MB、28.198 dB。
+1 秒方案在 4 MB 上限下，从 RGB 上传到文件交付平均用时 0.904 秒。13 个开发场景平均为 3.945 MB、28.198 dB。
 
 [Agentic GS 研究过程](agentic-gs/study/README.zh-CN.md) · [复现实验](agentic-gs/README.zh-CN.md#快速开始)
 
@@ -39,7 +43,6 @@
 | 选题 | 研究问题 | 参考实现 |
 | --- | --- | --- |
 | 实时四维重建 | 只用当前和过去的视频帧，能否实时重建动态场景？ | — |
-| 无位姿重建 | 如何从无序照片中估计相机位姿并重建场景？ | — |
 | 稀疏视角三维重建 | 只用少量已标定的视角，能还原多少场景细节？ | — |
 | 稀疏视角四维重建 | 减少相机数量后，怎样避免快速运动的物体出现重影？ | — |
 | 渐进式传输 | 带宽有限时，先传输场景的哪些部分最有用？ | — |
@@ -75,6 +78,7 @@
 **RSI-3D Team**
 
 - Agentic GS Fast · 重建算法与评测
+- Agentic GS Pose-Free · 相机估计、重建与评测
 - Agentic GS Light · 场景压缩与画质评测
 - Agentic GS Stream · 在线重建、编解码与评测
 - Agentic GS Compact · 无位姿重建与独立编码

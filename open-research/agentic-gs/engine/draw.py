@@ -14,7 +14,10 @@ def load(profile, package):
         import independent
 
         return independent.prepare(package.read_bytes())[1]
-    sys.path.insert(0, str(root / "variants" / profile))
+    if profile.startswith("pose-free-"):
+        sys.path.insert(0, str(root / "build" / profile / "gs"))
+    else:
+        sys.path.insert(0, str(root / "variants" / profile))
     if profile == "light":
         import rd_codec
 

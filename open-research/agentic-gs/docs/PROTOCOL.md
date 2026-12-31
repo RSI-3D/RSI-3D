@@ -116,6 +116,10 @@ For a batch, output directories are `OUT/SCENE/PROFILE` and `OUT/SCENE/light-BYT
 - For a mismatch in the point-cloud checksum, verify the exact binary COLMAP files and original image filenames. The release reads `points3D.bin` directly. For a shape mismatch, verify the original `images` folder.
 - The host checks package sizes and hashes for normal runs. Use trusted local model files and camera inputs, since rendering executes native CUDA and C++ code.
 
+## Agentic GS Pose-Free
+
+See the [native RGB protocol](POSE_FREE.md#measurement-protocol) for the camera split and GPU delivery timer. Pose-Free excludes input upload. Compact includes it.
+
 ## Agentic GS Compact
 
-See the [unposed RGB protocol](COMPACT.md#measurement-protocol) for the four-seed split, timing, independent file targets, and unsuccessful attempts.
+See the [unposed RGB protocol](COMPACT.md#measurement-protocol) for the image split, timing, independent file targets, and unsuccessful attempts.

@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+from statistics import fmean, harmonic_mean
 import sys
 import tempfile
 import zipfile
@@ -28,6 +29,29 @@ def compact(data):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace(
         "<", r"\u003c"
     )
+
+
+def pose_free_rows(path):
+    """Render native results directly from the published scene measurements."""
+    with path.open() as handle:
+        rows = list(csv.DictReader(handle))
+    parts = []
+    for profile, budget in (("pose-free-1s", 1), ("pose-free-10s", 10)):
+        group = [r for r in rows if r["profile"] == profile]
+        if len(group) != 52 or len({(r["scene"], r["seed"]) for r in group}) != 52:
+            raise ValueError(f"Incomplete Pose-Free measurements for {profile}")
+
+        def mean(metric):
+            return fmean(float(r[metric]) for r in group)
+
+        fps = harmonic_mean(float(r["fps"]) for r in group)
+        parts.append(
+            f'<tr><th scope="row">{budget} s</th><td>{mean("camera_s"):.3f} s</td>'
+            f'<td>{mean("seconds"):.3f} s</td><td>{mean("model_bytes") / 1e6:.2f} MB</td>'
+            f'<td>{mean("psnr"):.3f}</td><td>{mean("ssim"):.4f}</td>'
+            f'<td>{mean("lpips"):.4f}</td><td>{fps:.0f}</td></tr>'
+        )
+    return "".join(parts)
 
 
 def copy_media(source, target):
@@ -91,8 +115,8 @@ def assemble(target, source, repository, *, pages=False):
         shutil.copyfile(file, data / file.name)
     for name in ("reproduction.csv", "replay.csv"):
         shutil.copyfile(CASE / "docs" / name, data / name)
-    # Generate the interactive Compact measurements from the public replay table.
-    for name in ("compact.csv", "compact-summary.csv"):
+    # Both RGB variants use the same public scene measurements as the offline CLI.
+    for name in ("pose-free.csv", "compact.csv", "compact-summary.csv"):
         shutil.copyfile(CASE / "reference" / name, data / name)
     with (data / "compact-summary.csv").open() as handle:
         points = list(csv.DictReader(handle))
@@ -100,7 +124,9 @@ def assemble(target, source, repository, *, pages=False):
         raise ValueError("Incomplete Compact release grid")
     page = target / "agentic-gs/index.html"
     payload = compact(points).replace("<", "\\u003c")
-    page.write_text(page.read_text().replace("<!--compact-data-->", payload))
+    native = pose_free_rows(data / "pose-free.csv")
+    page.write_text(page.read_text().replace("<!--pose-free-rows-->", native)
+                    .replace("<!--compact-data-->", payload))
     for name in forms.FORMS:
         shutil.copyfile(ROOT / "open-research/submissions" / f"{name}.md", target / f"{name}.md")
     guides = {}
