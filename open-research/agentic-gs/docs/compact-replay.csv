@@ -1,0 +1,16 @@
+profile,seed,scene,target_bytes,matched,total
+compact-0.5s,42,garden,500000,24,24
+compact-0.5s,42,garden,1000000,24,24
+compact-0.5s,42,garden,2000000,24,24
+compact-0.5s,42,garden,4000000,24,24
+compact-0.5s,42,garden,8000000,24,24
+compact-1s,42,garden,500000,24,24
+compact-1s,42,garden,1000000,24,24
+compact-1s,42,garden,2000000,24,24
+compact-1s,42,garden,4000000,24,24
+compact-1s,42,garden,8000000,24,24
+compact-10s,42,garden,500000,24,24
+compact-10s,42,garden,1000000,24,24
+compact-10s,42,garden,2000000,24,24
+compact-10s,42,garden,4000000,24,24
+compact-10s,42,garden,8000000,24,24

@@ -12,7 +12,7 @@ import tempfile
 import sys
 
 from agentic_gs import ROOT, dump, sha
-from profiles import PROFILES, RATES, TRIAL, canonical_profile, expand_profiles
+from profiles import COMPACT, COMPACT_RATES, PROFILES, RATES, TRIAL, canonical_profile, expand_profiles
 
 REF = ROOT / "reference"
 SCENES = json.loads((REF / "scenes.json").read_text())
@@ -248,8 +248,8 @@ def main():
     p.add_argument("--data", type=Path, help="root of mip_nerf360, tandt and db")
     p.add_argument("--out", type=Path, help="run root, resumed when settings match")
     p.add_argument(
-        "--profiles", nargs="+", type=canonical_profile, choices=(*TRIAL, "fast"),
-        default=list(TRIAL), help="fast selects 0.5s, 1s and 10s. light selects Solo17."
+        "--profiles", nargs="+", type=canonical_profile, choices=(*TRIAL, "fast", "compact", *COMPACT),
+        default=list(TRIAL), help="fast selects 0.5s, 1s and 10s. light selects Solo17. compact selects three unposed RGB budgets."
     )
     p.add_argument("--scenes", nargs="+", choices=SCENES, default=list(SCENES))
     p.add_argument(
@@ -257,10 +257,12 @@ def main():
         type=int,
         nargs="+",
         choices=RATES,
-        default=RATES,
-        help="Agentic GS Light target sizes in bytes (default all 11 rates)",
+        default=None,
+        help="Target bytes (default all 11 Light rates or 5 Compact rates)",
     )
-    p.add_argument("--seed", type=int, default=0)
+    seed_choice = p.add_mutually_exclusive_group()
+    seed_choice.add_argument("--seed", type=int)
+    seed_choice.add_argument("--four-seeds", action="store_true", help="Compact replay on 42, 0, 1 and 2")
     p.add_argument("--quick", action="store_true", help="one sweep instead of three")
     p.add_argument("--no-lpips", action="store_true", help="skip LPIPS and composite scores")
     mode = p.add_mutually_exclusive_group()
@@ -272,10 +274,23 @@ def main():
     )
     mode.add_argument("--check-inputs", action="store_true", help="check published scene inputs on CPU")
     a = p.parse_args()
-    a.profiles = expand_profiles(a.profiles)
+    if a.seed is None:
+        a.seed = 0
+    compact = any(k in COMPACT or k == "compact" for k in a.profiles)
+    if compact and not all(k in COMPACT or k == "compact" for k in a.profiles):
+        p.error("Run Compact separately from the posed profiles")
+    if a.four_seeds and not compact:
+        p.error("--four-seeds applies only to Compact")
+    a.profiles = [x for n in a.profiles for x in (COMPACT if n == "compact" else expand_profiles([n]))]
+    if a.rates is None:
+        a.rates = COMPACT_RATES if compact else RATES
     for items in (a.profiles, a.scenes, a.rates):
         if len(set(items)) != len(items):
             p.error("Each profile, scene and target may appear only once")
+    if compact:
+        from compact_benchmark import run
+
+        return run(a, SCENES, p)
     if a.check_inputs:
         from agentic_gs import inspect_input
 

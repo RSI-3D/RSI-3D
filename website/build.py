@@ -2,6 +2,7 @@
 
 import argparse
 import base64
+import csv
 from contextlib import ExitStack
 import hashlib
 import json
@@ -90,6 +91,16 @@ def assemble(target, source, repository, *, pages=False):
         shutil.copyfile(file, data / file.name)
     for name in ("reproduction.csv", "replay.csv"):
         shutil.copyfile(CASE / "docs" / name, data / name)
+    # Generate the interactive Compact measurements from the public replay table.
+    for name in ("compact.csv", "compact-summary.csv"):
+        shutil.copyfile(CASE / "reference" / name, data / name)
+    with (data / "compact-summary.csv").open() as handle:
+        points = list(csv.DictReader(handle))
+    if len(points) != 15 or any(int(r["files"]) != 52 for r in points):
+        raise ValueError("Incomplete Compact release grid")
+    page = target / "agentic-gs/index.html"
+    payload = compact(points).replace("<", "\\u003c")
+    page.write_text(page.read_text().replace("<!--compact-data-->", payload))
     for name in forms.FORMS:
         shutil.copyfile(ROOT / "open-research/submissions" / f"{name}.md", target / f"{name}.md")
     guides = {}

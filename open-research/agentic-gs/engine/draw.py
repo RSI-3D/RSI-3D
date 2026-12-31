@@ -8,7 +8,13 @@ from frame_wire import render
 
 
 def load(profile, package):
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "variants" / profile))
+    root = Path(__file__).resolve().parents[1]
+    if profile.startswith("compact-"):
+        sys.path.insert(0, str(root / "build" / profile / "gs"))
+        import independent
+
+        return independent.prepare(package.read_bytes())[1]
+    sys.path.insert(0, str(root / "variants" / profile))
     if profile == "light":
         import rd_codec
 

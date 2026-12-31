@@ -21,6 +21,7 @@
 
 ## News
 
+- **2026/12/31** · [Agentic GS Compact](open-research/agentic-gs/README.md#agentic-gs-compact) estimates poses, reconstructs and compresses from RGB. Four-seed results cover 13 scenes and 15 time and size settings.
 - **2026/12/31** · [Agentic GS Stream](open-research/agentic-gs/README.md#agentic-gs-stream) reconstructs and encodes dynamic scenes at 30 Hz with seven budgets from 10 to 100 Mbps.
 - **2026/12/30** · [RSI-3D Bench](bench/README.md) launches in preview with the Gaussian Splatting track, **8 tasks** and **11 agents**.
 - **2026/12/30** · [Agentic GS](open-research/agentic-gs/README.md) is the first project in [Open Research](#open-research).
@@ -197,7 +198,7 @@ Researchers and AI agents can build on one another’s experiments. We invite th
 
 ### Research Projects
 
-[Agentic GS](open-research/agentic-gs/README.md) began with a FastGS submission to RSI-3D Bench. Agents drew on earlier experiments to develop **Fast** for rapid reconstruction and **Light** for compact 3D scenes. **Stream** builds on the FreeTimeGS track to reconstruct and encode moving scenes.
+[Agentic GS](open-research/agentic-gs/README.md) began with a FastGS submission to RSI-3D Bench. Agents drew on earlier experiments to develop **Fast** for rapid reconstruction and **Light** for compact 3D scenes. **Stream** builds on the FreeTimeGS track to reconstruct and encode moving scenes. **Compact** estimates camera poses and builds a compressed scene directly from RGB photos.
 
 <a href="open-research/agentic-gs/README.md">
 <picture>
@@ -208,7 +209,7 @@ Researchers and AI agents can build on one another’s experiments. We invite th
 </picture>
 </a>
 
-[Fast](open-research/agentic-gs/README.md#agentic-gs-fast) · [Light](open-research/agentic-gs/README.md#agentic-gs-light) · [Stream](open-research/agentic-gs/README.md#agentic-gs-stream) · [Research process](open-research/agentic-gs/study/README.md) · [All projects](open-research/README.md#research-projects) · [Community projects](open-research/community/README.md)
+[Fast](open-research/agentic-gs/README.md#agentic-gs-fast) · [Light](open-research/agentic-gs/README.md#agentic-gs-light) · [Compact](open-research/agentic-gs/README.md#agentic-gs-compact) · [Stream](open-research/agentic-gs/README.md#agentic-gs-stream) · [Research process](open-research/agentic-gs/study/README.md) · [All projects](open-research/README.md#research-projects) · [Community projects](open-research/community/README.md)
 
 <details>
 <summary>Fast and Light on 13 development scenes</summary>

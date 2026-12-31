@@ -6,10 +6,10 @@
 <p align="center">
   <strong>English</strong>&nbsp;·&nbsp;<a href="README.zh-CN.md">中文</a>
   &emsp;<a href="../../README.md">RSI-3D</a> &nbsp;·&nbsp; <a href="study/README.md">Study</a> &nbsp;·&nbsp;
-  <a href="#agentic-gs-fast">Fast</a>&nbsp;·&nbsp;<a href="#agentic-gs-light">Light</a>&nbsp;·&nbsp;<a href="#agentic-gs-stream">Stream</a>&nbsp;·&nbsp;<a href="#quickstart">Run</a>&nbsp;·&nbsp;<a href="docs/VALIDATION.md">Validation</a>
+  <a href="#agentic-gs-fast">Fast</a>&nbsp;·&nbsp;<a href="#agentic-gs-light">Light</a>&nbsp;·&nbsp;<a href="#agentic-gs-compact">Compact</a>&nbsp;·&nbsp;<a href="#agentic-gs-stream">Stream</a>&nbsp;·&nbsp;<a href="#quickstart">Run</a>&nbsp;·&nbsp;<a href="docs/VALIDATION.md">Validation</a>
 </p>
 
-**Agentic GS** covers static reconstruction, compression and dynamic streaming. **Agentic GS Fast** reconstructs a scene from posed photos and a sparse point cloud with a **0.5, 1 or 10 second** training budget. **Agentic GS Light** starts from the 1 s Fast code. One fit per scene produces standalone files at **11 size targets from 0.4 to 10 MB**.
+**Agentic GS** covers static reconstruction, compression and dynamic streaming. **Agentic GS Fast** reconstructs a scene from posed photos and a sparse point cloud with a **0.5, 1 or 10 second** training budget. **Agentic GS Light** starts from the 1 s Fast code. One fit per scene produces standalone files at **11 size targets from 0.4 to 10 MB**. **Compact** starts from unposed RGB photos and delivers an independent file at the selected time and size budget.
 
 <a id="reconstruction-speed"></a>
 
@@ -73,6 +73,35 @@ One MB equals 1,000,000 bytes. [Per-scene measurements](reference/compression.cs
 
 </details>
 
+## Agentic GS Compact
+
+From decoded photos to a compressed file, **Compact 1 s** averaged **0.904 s**, **3.945 MB** and **28.198 dB** at the 4 MB target. This includes upload, camera recovery, fitting and encoding. Each time and size pair starts independently from RGB.
+
+![Agentic GS Compact](docs/figures/compact-en.png)
+
+At the **8 MB cap**, each row covers the same 13 development scenes and seeds 42, 0, 1 and 2. The error term is the sample SD across seed means.
+
+| Budget | Trial | File time | Size | PSNR ± SD ↑ | SSIM ↑ | LPIPS ↓ | FPS ↑ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 0.5 s | #131 | 0.461 s | 7.970 MB | 27.260 ± 0.059 | 0.7941 | 0.2855 | 3,243 |
+| 1 s | #89 | 0.901 s | 7.722 MB | 28.276 ± 0.012 | 0.8291 | 0.2431 | 2,925 |
+| 10 s | #97 | 9.330 s | 7.807 MB | 29.151 ± 0.011 | 0.8587 | 0.1922 | 2,622 |
+
+All images participate in camera estimation. Only training views supply appearance. The 0.5 s target applies to the 13-scene mean per size and seed. The other budgets apply per file. Of 781 attempts, 780 delivered files. One 1 s fit on Room at 8 MB required a retry. A 4 MB Treehill fit took 1.177 s and remains in the table.
+
+[All 15 points](reference/compact-summary.csv) · [Scene measurements](reference/compact.csv) · [Protocol and usage](docs/COMPACT.md) · [Release checks](docs/VALIDATION.md#compact)
+
+Run the commands below in this directory after installing the [standard dependencies](#quickstart). Supply a scene directory containing only an `images/` folder of JPEG or PNG photos.
+
+```bash
+python benchmark.py --reference --profiles compact --four-seeds
+python -m pip install -r requirements-compact.txt
+python build.py --only compact -j 4
+python agentic_gs.py compact --scene data/mip_nerf360/garden --seconds 1 --bytes 4000000 --seed 42 --out runs/compact
+python agentic_gs.py evaluate --model runs/compact --scene data/mip_nerf360/garden --lpips
+python agentic_gs.py render --model runs/compact --out runs/compact-views
+```
+
 ## Agentic GS Stream
 
 The **100 Mbps** demo setting averaged **33.02 dB PSNR** and **0.0937 LPIPS** on six N3DV scenes. One RTX 4090 processes 17–20 synchronized views at 30 Hz. Steady-state reconstruction and encoding averaged **20.28 ms**, with **0.665 ms** for decoding. Local times exclude network transport. The client applies Gaussian updates without refitting.
@@ -83,7 +112,7 @@ From the repository root, run `./rsi open-research agentic-gs stream --reference
 
 ## Reproduction
 
-The plots show the original seed-0 measurements on 13 development scenes. New Fast fits reproduced the three mean PSNR values within **0.010 dB**. Decoding all 143 Light files reproduced all 4,158 archived RGB frames exactly.
+The Fast and Light plots show the original seed-0 measurements on 13 development scenes. New Fast fits reproduced the three mean PSNR values within **0.010 dB**. Decoding all 143 Light files reproduced all 4,158 archived RGB frames exactly.
 
 [Fresh fits](docs/reproduction.csv) · [Archived renders](docs/replay.csv) · [Validation report](docs/VALIDATION.md) · [Data and timing](docs/PROTOCOL.md)
 
@@ -187,6 +216,7 @@ From the RSI-3D repository root, use the [custom task guide](../../bench/custom/
 | [variants/1s](variants/1s) | Quantized attributes, Walsh detail terms and coded residuals |
 | [variants/10s](variants/10s) | Longer optimization with a projected angular residual field |
 | [variants/light](variants/light) | Solo17 rate allocation, quantization-aware refinement, range coding and decoding |
+| [variants/compact](variants/compact) | Shared and budget-specific pose estimation, fitting and encoding |
 | [variants/stream](variants/stream) | Online reconstruction, rate allocation and the standalone LGS1 player |
 | [reference](reference) | Trial digests, input fingerprints and frozen measurements |
 

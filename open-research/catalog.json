@@ -56,6 +56,13 @@
               "credits": [{"id": "rsi-3d", "role": ["Online reconstruction, codec and evaluation", "在线重建、编解码与评测"]}]
             },
             {
+              "id": "agentic-gs-compact", "title": ["Agentic GS Compact", "Agentic GS Compact"], "stage": "results",
+              "summary": ["Estimate camera poses, fit Gaussians and encode one independent file from RGB photos.", "用无位姿照片估计相机、拟合高斯并编码为独立文件。"],
+              "detail": ["With a 4 MB cap, the 1 s pipeline averaged 0.904 s from RGB upload to file delivery, 3.945 MB and 28.198 dB across 13 development scenes and four seeds.", "1 秒方案在 4 MB 上限下，从 RGB 上传到文件交付平均用时 0.904 秒。13 个开发场景四种子平均为 3.945 MB、28.198 dB。"],
+              "project": "agentic-gs#compact",
+              "credits": [{"id": "rsi-3d", "role": ["Unposed reconstruction and independent coding", "无位姿重建与独立编码"]}]
+            },
+            {
               "id": "progressive-streaming", "title": ["Progressive Streaming", "渐进式传输"], "stage": "open",
               "summary": ["Which parts of a scene should arrive first on a slow connection?", "带宽有限时，先传输场景的哪些部分最有用？"],
               "detail": ["Fix the camera path and bandwidth. Measure time to the first usable view and the quality gained with each additional megabyte.", "固定相机路径与带宽，记录首个可用画面的等待时间，以及每多传输 1 MB 带来的画质提升。"]

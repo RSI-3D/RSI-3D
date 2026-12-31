@@ -99,10 +99,14 @@
   <h2 id="newsHeading" data-z="项目动态">News</h2>
   <ul class="newsItems">
    <li>
+    <time datetime="2026-12-31">2026/12/31</time>
+    <div><p><a href="#compact">Agentic GS Compact</a><span data-z=" 可从无位姿照片直接生成独立压缩文件。"> reconstructs and compresses scenes from unposed photos.</span></p></div>
+   </li>
+   <li>
     <time datetime="2026-12-30">2026/12/30</time>
     <div>
      <p><span data-z="首批发布两项成果，">Our first release pairs </span><a href="#performance">Agentic GS Fast</a><span data-z=" 用于快速重建，"> for 3D reconstruction with </span><a href="#compression">Agentic GS Light</a><span data-z=" 用于模型压缩。"> for compression.</span></p>
-     <p class="roadmap"><span data-z="后续将探索 4D 实时重建、无位姿高效重建（Unposed）和稀疏视角重建。">We plan to explore real-time 4D reconstruction, efficient unposed reconstruction and sparse-view reconstruction.</span></p>
+     <p class="roadmap"><span data-z="后续将探索 4D 实时重建和稀疏视角重建。">We plan to explore real-time 4D reconstruction and sparse-view reconstruction.</span></p>
     </div>
    </li>
   </ul>
@@ -329,6 +333,50 @@
   <div><h3><i>03</i><span data-z="按档编码">Encode each size</span></h3><p data-z="按目标体积分配几何和外观精度，将量化参数、颜色码本和校正数据编码到同一文件。">Light allocates precision between geometry and appearance, then packs the quantized parameters, color codebook and corrections into one file.</p></div>
  </div>
  <p class="rdSynthesis" data-z="在 13 个开发场景上，2 MB 档平均为 1.951 MB、28.700 dB，8 MB 档平均为 7.814 MB、29.263 dB。">Across 13 development scenes, the 2 MB target averaged 1.951 MB and 28.700 dB. The 8 MB target averaged 7.814 MB and 29.263 dB.</p>
+</section>
+<section id="compact" class="wrap" aria-labelledby="compactTitle">
+ <div class="studyTop">
+  <h2 id="compactTitle">Agentic GS Compact</h2>
+  <a class="file" href="data/compact.csv" download><svg><use href="#download"/></svg><span data-z="逐景记录">Scene measurements</span> CSV</a>
+ </div>
+ <p class="sectionLead" data-z="从 RGB 上传到压缩文件交付，计时包含相机估计、重建和编码。每个体积独立从照片开始，均值覆盖 13 个开发场景和 4 个种子。">The clock runs from RGB upload through pose estimation, reconstruction and file delivery. Each size starts from photos. Means cover 13 development scenes and four seeds.</p>
+ <div class="compactBar">
+  <label><span data-z="文件上限">File cap</span>
+   <select id="compactCap"><option>0.5 MB</option><option>1 MB</option><option>2 MB</option><option>4 MB</option><option selected>8 MB</option></select>
+  </label>
+  <a class="file" href="data/compact-summary.csv" download><span data-z="全部 15 个点">All 15 points</span> CSV</a>
+ </div>
+ <div class="tableWrap" role="region" aria-labelledby="compactTitle" tabindex="0">
+  <table><thead><tr><th data-z="时间预算">Budget</th><th data-z="交付时间">Delivery</th><th data-z="文件体积">Size</th><th>PSNR ± SD ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>FPS ↑</th></tr></thead>
+   <tbody id="compactValues" aria-live="polite"></tbody>
+  </table>
+ </div>
+ <p class="compactNote" data-z="0.5 秒档按每个种子、每个体积的 13 景均值判定。其余两档逐文件计时。1 秒档中，Treehill 的 4 MB 文件用时 1.177 秒，Room 的 8 MB 文件重试了一次。">The 0.5 s budget applies to the 13-scene mean for each seed and size. Other budgets apply per file. At 1 s, Treehill took 1.177 s for 4 MB and Room needed a retry for 8 MB.</p>
+ <script type="application/json" id="compactData"><!--compact-data--></script>
+ <script>
+ (() => {
+   const rows = JSON.parse(document.getElementById("compactData").textContent);
+   const select = document.getElementById("compactCap");
+   const host = document.getElementById("compactValues");
+   function showCompact() {
+     const cap = parseFloat(select.value) * 1e6;
+     host.replaceChildren();
+     for (const r of rows.filter(row => Number(row.target_bytes) === cap)) {
+       const fmt = (k, n=3) => Number(r[k]).toFixed(n);
+       const tr = host.insertRow();
+       const head = document.createElement("th");
+       head.scope = "row";
+       head.textContent = r.profile.slice(8, -1) + " s";
+       tr.append(head);
+       const values = [fmt("file_s")+" s", fmt("mean_MB")+" MB", fmt("psnr")+" ± "+fmt("psnr_seed_sd"),
+                       fmt("ssim",4), fmt("lpips",4), fmt("fps",0)];
+       for (const value of values) tr.insertCell().textContent = value;
+     }
+   }
+   select.addEventListener("change", showCompact);
+   showCompact();
+ })();
+ </script>
 </section>
 <section id="training" class="wrap" aria-labelledby="trainingTitle">
  <div class="trainingHead">

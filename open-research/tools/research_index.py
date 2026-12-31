@@ -16,6 +16,7 @@ def study_link(project, zh):
     anchor = {
         "final": "#agentic-gs-fast",
         "compression": "#agentic-gs-light",
+        "compact": "#agentic-gs-compact",
         "": "",
     }
     return f"{path}/{guide}{anchor[section]}"

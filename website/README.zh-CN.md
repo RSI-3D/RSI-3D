@@ -14,7 +14,7 @@ python3 website/build.py --media ../rsi-3d.github.io --verify
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/site
 ```
 
-打开[本地首页](http://127.0.0.1:8000/?lang=zh)、[开放研究目录](http://127.0.0.1:8000/cases.html?lang=zh)、[博客](http://127.0.0.1:8000/blog.html?lang=zh)或 [Agentic GS](http://127.0.0.1:8000/agentic-gs/?lang=zh)。脚本先校验全部 354 份素材，完成构建后再写入 `dist/site`。通过 `--out` 指定新的输出目录。`--verify` 会逐文件核对 2026 年 12 月 30 日预览版的 420 个文件。
+打开[本地首页](http://127.0.0.1:8000/?lang=zh)、[开放研究目录](http://127.0.0.1:8000/cases.html?lang=zh)、[博客](http://127.0.0.1:8000/blog.html?lang=zh)或 [Agentic GS](http://127.0.0.1:8000/agentic-gs/?lang=zh)。脚本先校验全部 354 份素材，完成构建后再写入 `dist/site`。通过 `--out` 指定新的输出目录。`--verify` 会逐文件核对 2026 年 12 月 31 日预览版的 422 个文件。
 
 直接打开[中文首篇](http://127.0.0.1:8000/blog.html?lang=zh#blog/2026-12-30-why-rsi-3d)或[英文首篇](http://127.0.0.1:8000/blog.html#blog/2026-12-30-why-rsi-3d)。构建时会把交互图表、字体和 Garden 对照图嵌入 `blog.html`，本地阅读无需联网。
 

@@ -6,10 +6,10 @@
 <p align="center">
   <a href="README.md">English</a>&nbsp;·&nbsp;<strong>中文</strong>
   &emsp;<a href="../../README.zh-CN.md">RSI-3D</a> &nbsp;·&nbsp; <a href="study/README.zh-CN.md">研究记录</a> &nbsp;·&nbsp;
-  <a href="#agentic-gs-fast">Fast</a>&nbsp;·&nbsp;<a href="#agentic-gs-light">Light</a>&nbsp;·&nbsp;<a href="#agentic-gs-stream">Stream</a>&nbsp;·&nbsp;<a href="#快速开始">运行</a>&nbsp;·&nbsp;<a href="docs/VALIDATION.md">复现</a>
+  <a href="#agentic-gs-fast">Fast</a>&nbsp;·&nbsp;<a href="#agentic-gs-light">Light</a>&nbsp;·&nbsp;<a href="#agentic-gs-compact">Compact</a>&nbsp;·&nbsp;<a href="#agentic-gs-stream">Stream</a>&nbsp;·&nbsp;<a href="#快速开始">运行</a>&nbsp;·&nbsp;<a href="docs/VALIDATION.md">复现</a>
 </p>
 
-**Agentic GS** 涵盖静态重建、模型压缩与动态场景传输。**Agentic GS Fast** 用带位姿的照片和稀疏点云重建场景，训练时限可选 **0.5、1 或 10 秒**。**Agentic GS Light** 从 Fast 的 1 秒档代码出发，每个场景拟合一次，按 **0.4–10 MB** 的 11 个目标体积导出可独立解码的文件。
+**Agentic GS** 涵盖静态重建、模型压缩与动态场景传输。**Agentic GS Fast** 用带位姿的照片和稀疏点云重建场景，训练时限可选 **0.5、1 或 10 秒**。**Agentic GS Light** 从 Fast 的 1 秒档代码出发，每个场景拟合一次，按 **0.4–10 MB** 的 11 个目标体积导出可独立解码的文件。**Compact** 用无位姿照片估计相机并在选定的时间与体积预算下独立编码。
 
 <a id="重建速度"></a>
 
@@ -73,6 +73,35 @@
 
 </details>
 
+## Agentic GS Compact
+
+**Compact 1 秒版**在 4 MB 上限下，平均用 **0.904 秒**交付 **3.945 MB** 的独立文件，平均 PSNR 为 **28.198 dB**。主计时包括上传、相机估计、重建和编码。每个体积独立从 RGB 重新拟合。
+
+![Agentic GS Compact](docs/figures/compact-zh.png)
+
+下表统一采用 **8 MB 上限**。每档覆盖 13 个开发场景和 42、0、1、2 四个种子，± 为四个种子均值之间的样本标准差。
+
+| 时间预算 | 版本 | 交付时间 | 实际体积 | PSNR ± SD ↑ | SSIM ↑ | LPIPS ↓ | FPS ↑ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 0.5 s | #131 | 0.461 s | 7.970 MB | 27.260 ± 0.059 | 0.7941 | 0.2855 | 3,243 |
+| 1 s | #89 | 0.901 s | 7.722 MB | 28.276 ± 0.012 | 0.8291 | 0.2431 | 2,925 |
+| 10 s | #97 | 9.330 s | 7.807 MB | 29.151 ± 0.011 | 0.8587 | 0.1922 | 2,622 |
+
+所有照片参与相机估计，只有训练视角参与外观拟合。0.5 秒档按各个种子、各个体积的 13 景均值判定，其余两档逐文件计时。781 次尝试共交付 780 份文件。1 秒档的 Room 8 MB 有一次重试，Treehill 4 MB 的 1.177 秒超时记录保留在均值中。
+
+[全部 15 个点](reference/compact-summary.csv) · [逐景测量](reference/compact.csv) · [协议和用法](docs/COMPACT.md) · [发布复核](docs/VALIDATION.md#compact)
+
+在本目录按[快速开始](#快速开始)安装基础依赖，准备一个只含 `images/` 照片目录的场景即可。可输入 JPEG 和 PNG。
+
+```bash
+python benchmark.py --reference --profiles compact --four-seeds
+python -m pip install -r requirements-compact.txt
+python build.py --only compact -j 4
+python agentic_gs.py compact --scene data/mip_nerf360/garden --seconds 1 --bytes 4000000 --seed 42 --out runs/compact
+python agentic_gs.py evaluate --model runs/compact --scene data/mip_nerf360/garden --lpips
+python agentic_gs.py render --model runs/compact --out runs/compact-views
+```
+
 ## Agentic GS Stream
 
 **100 Mbps** 演示档在 N3DV 六景上平均达到 **33.02 dB PSNR** 和 **0.0937 LPIPS**。单张 RTX 4090 以 30 Hz 接收 17–20 路同步画面。稳态重建与编码平均耗时 **20.28 ms**，客户端解码 **0.665 ms**。网络传输耗时另计。客户端按包更新高斯，无需重新拟合。
@@ -83,7 +112,7 @@
 
 ## 复现结果
 
-图中报告 13 个开发场景、种子 0 的原始测量。Fast 三档重训的平均 PSNR 与定稿值最多相差 **0.010 dB**。Light 的 143 份文件共 4,158 帧，解码结果逐像素匹配。
+Fast 和 Light 图中报告 13 个开发场景、种子 0 的原始测量。Fast 三档重训的平均 PSNR 与定稿值最多相差 **0.010 dB**。Light 的 143 份文件共 4,158 帧，解码结果逐像素匹配。
 
 [逐景重训结果](docs/reproduction.csv) · [存档回放核对](docs/replay.csv) · [验证报告](docs/VALIDATION.md) · [数据与计时协议](docs/PROTOCOL.md)
 

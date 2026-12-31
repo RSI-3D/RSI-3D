@@ -22,6 +22,10 @@ At the 8 MB target, the compressed scenes averaged 7.814 MB and 29.263 dB PSNR a
 
 At 100 Mbps, six N3DV scenes averaged 33.02 dB PSNR, 20.28 ms for reconstruction and encoding and 0.665 ms for decoding. Times are steady-state measurements on one RTX 4090 with local delivery.
 
+### [Agentic GS Compact](agentic-gs/README.md#agentic-gs-compact) · RSI-3D Team
+
+With a 4 MB cap, the 1 s pipeline averaged 0.904 s from RGB upload to file delivery, 3.945 MB and 28.198 dB across 13 development scenes and four seeds.
+
 [How Agentic GS developed](agentic-gs/study/README.md) · [Reproduce the results](agentic-gs/README.md#quickstart)
 
 <a id="open-questions"></a>
@@ -73,5 +77,6 @@ These are proposals for future study. Follow a reference link to inspect a possi
 - Agentic GS Fast · Reconstruction algorithm and evaluation
 - Agentic GS Light · Scene compression and quality evaluation
 - Agentic GS Stream · Online reconstruction, codec and evaluation
+- Agentic GS Compact · Unposed reconstruction and independent coding
 
 [All credits](CONTRIBUTORS.md) · [How to contribute](../CONTRIBUTING.md)

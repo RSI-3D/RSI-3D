@@ -41,5 +41,29 @@
       70,
       100
     ]
+  },
+  "compact-0.5s": {
+    "name": "Agentic GS Compact",
+    "trial": 131,
+    "upstream_tree_sha256": "7f6f11b36bb570ed30cba2dce824ef147030195be1a1518145c23eb99ff92fab",
+    "mode": "independent",
+    "budget_ms": 500,
+    "timing_rule": "13-scene mean at each cap"
+  },
+  "compact-1s": {
+    "name": "Agentic GS Compact",
+    "trial": 89,
+    "upstream_tree_sha256": "9fdbaf71f66a9f7874b693b76db438ad64305ef3cdcf2bed050956cfa02922fe",
+    "mode": "independent",
+    "budget_ms": 1000,
+    "timing_rule": "each scene and cap"
+  },
+  "compact-10s": {
+    "name": "Agentic GS Compact",
+    "trial": 97,
+    "upstream_tree_sha256": "62825371060105927a061d208318f434e57061f4818f8c00061a70e883415949",
+    "mode": "independent",
+    "budget_ms": 10000,
+    "timing_rule": "each scene and cap"
   }
 }
